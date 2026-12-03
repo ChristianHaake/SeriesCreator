@@ -18,7 +18,7 @@ async function shellMetrics(page: import('@playwright/test').Page) {
 }
 
 test('drives the editor by touch without stranding the layout', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   expect(await page.evaluate(() => 'ontouchstart' in window)).toBe(true);
 
   await page.getByRole('button', { name: 'Preview', exact: true }).tap();
@@ -45,7 +45,7 @@ test('drives the editor by touch without stranding the layout', async ({ page })
 });
 
 test('opens and dismisses the confirmation dialog by touch', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByRole('button', { name: '2. Episodes' }).tap();
   await page.getByRole('button', { name: 'Rename Season' }).tap();
 
@@ -57,7 +57,7 @@ test('opens and dismisses the confirmation dialog by touch', async ({ page }) =>
 });
 
 test('keeps interactive controls large enough to tap', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   const undersized = await page.evaluate(() => {
     const results: { label: string; w: number; h: number }[] = [];
@@ -83,14 +83,14 @@ test('keeps interactive controls large enough to tap', async ({ page }) => {
 });
 
 test('collapses secondary actions behind a menu, keeping Save reachable', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   const menu = page.locator('#header-actions-menu');
   // A closed popover must not render: it would sit over the toggle and eat taps.
   await expect(menu).toBeHidden();
 
   // Save is deliberately outside the menu — no accounts, no server copy.
-  await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save project file', exact: true })).toBeVisible();
 
   const editorTop = await page.evaluate(() =>
     document.querySelector('.editor-sidebar')!.getBoundingClientRect().top / window.innerHeight);

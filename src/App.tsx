@@ -11,9 +11,10 @@ import { AppHeader } from './components/AppHeader';
 import type { ProjectImportFailure } from './components/AppHeader';
 import { AppFooter } from './components/AppFooter';
 import { ExampleGallery } from './components/ExampleGallery';
+import { MethodIntro } from './components/MethodIntro';
 import { ConfirmDialog } from './components/ConfirmDialog';
-import { useTranslation } from './i18n';
-import { contentPages, isContentPath } from './content';
+import { useTranslation, type TranslationKey } from './i18n';
+import { isContentPath } from './content';
 import {
   isProjectFileSizeWithinLimit,
   makeExportBaseName,
@@ -25,6 +26,8 @@ import { exportProjectToHtml } from './domain/exportHtml';
 import { getExampleProjects, type ExampleProjectId } from './domain/exampleProjects';
 import { attachExampleImages } from './domain/exampleImageAssets';
 import { displayCompletion } from './domain/completion';
+import { getSeoMetadata } from './seo/metadata';
+import { languages, localizedPath, parsePublicRoute } from './seo/routes';
 import './index.css';
 
 // Loaded on demand so the markdown renderer stays out of the editor bundle.
@@ -33,24 +36,15 @@ const ContentPage = lazy(() => import('./components/ContentPage'));
 type PreviewTab = 'EPISODEN' | 'DETAILS' | 'QUELLEN';
 type MobilePanel = 'editor' | 'preview';
 type StatusTone = 'success' | 'error' | 'info';
-type AppStatus = { message: string; tone: StatusTone } | null;
-type PendingAction = { message: string; confirmLabel: string; run: () => void };
+type AppStatus = { key: TranslationKey; tone: StatusTone } | null;
+type PendingAction = { messageKey: TranslationKey; confirmLabelKey: TranslationKey; run: () => void };
 const previewTabOrder: PreviewTab[] = ['EPISODEN', 'DETAILS', 'QUELLEN'];
 
 function App() {
   const { t, locale } = useTranslation();
-  // Import validation finishes asynchronously. Read translations at completion
-  // time so a language switch while the worker is running cannot leave the
-  // replacement confirmation or success status in the previous language.
-  const latestTranslationRef = useRef(t);
-  useEffect(() => {
-    latestTranslationRef.current = t;
-  }, [t]);
   const [status, setStatus] = useState<AppStatus>(null);
   const [importStatus, setImportStatus] = useState<'importing' | ProjectImportFailure | null>(null);
-  const store = useProjectStore(() =>
-    setStatus({ message: t.msgSaveFailed, tone: 'error' }),
-  );
+  const store = useProjectStore(() => setStatus({ key: 'msgSaveFailed', tone: 'error' }));
   const { data, replaceData, resetData, restoreFailed, persistenceBlocked, projectRevision, storageConflict } = store;
   const exampleLoadRevision = useRef(0);
   const [isPrinting, setIsPrinting] = useState(false);
@@ -78,31 +72,83 @@ function App() {
   const [activeTab, setActiveTab] = useState<PreviewTab>('EPISODEN');
   const [showPresentation, setShowPresentation] = useState(false);
   const presentationLauncherRef = useRef<HTMLButtonElement>(null);
-  const [showExamples, setShowExamples] = useState(false);
-  const [currentPath, setCurrentPath] = useState(window.location.pathname.replace(/\/+$/, "") || "/");
+  const [currentPath, setCurrentPath] = useState(() =>
+    parsePublicRoute(window.location.pathname)?.path ?? (window.location.pathname.replace(/\/+$/, '') || '/'),
+  );
   const [mobilePanel, setMobilePanel] = useState<MobilePanel>('editor');
   // Pending destructive action awaiting confirmation in the dialog.
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
   const examples = useMemo(() => getExampleProjects(locale), [locale]);
 
+  const openExamples = () => {
+    if (currentPath !== '/beispiele') {
+      window.history.pushState(null, '', localizedPath('/beispiele', locale));
+      setCurrentPath('/beispiele');
+    }
+  };
+
   useEffect(() => {
-    const handlePopState = () => setCurrentPath(window.location.pathname.replace(/\/+$/, "") || "/");
+    const handlePopState = () => {
+      const path = parsePublicRoute(window.location.pathname)?.path
+        ?? (window.location.pathname.replace(/\/+$/, '') || '/');
+      setCurrentPath(path);
+      if (path !== '/beispiele') exampleLoadRevision.current += 1;
+    };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Keep the tab title on the current page and the description in the current
-  // language. The og:/twitter: tags stay static — social scrapers read the
-  // served HTML and never run this.
   useEffect(() => {
-    const page = isContentPath(currentPath) ? contentPages[locale][currentPath] : null;
-    document.title = page
-      ? `${page.title} · SeriesCreator`
-      : currentPath === '/' ? 'SeriesCreator' : `${t.notFoundTitle} · SeriesCreator`;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', t.metaDescription);
-  }, [currentPath, locale, t.metaDescription, t.notFoundTitle]);
+    const handleInternalLink = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest('a[href]');
+      if (!(anchor instanceof HTMLAnchorElement) || anchor.hasAttribute('download') || anchor.target) return;
+      const url = new URL(anchor.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.hash) return;
+      const route = parsePublicRoute(url.pathname);
+      if (!route) return;
+      event.preventDefault();
+      window.history.pushState(null, '', url.pathname);
+      setCurrentPath(route.path);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      if (route.path !== '/beispiele') exampleLoadRevision.current += 1;
+    };
+    document.addEventListener('click', handleInternalLink);
+    return () => document.removeEventListener('click', handleInternalLink);
+  }, []);
+
+  const closeExamples = () => {
+    exampleLoadRevision.current += 1;
+    if (currentPath === '/beispiele') {
+      window.history.replaceState(null, '', localizedPath('/', locale));
+      setCurrentPath('/');
+    }
+  };
+
+  // Keep client-side navigation aligned with the metadata in prerendered HTML.
+  useEffect(() => {
+    const route = parsePublicRoute(window.location.pathname);
+    const page = route ? getSeoMetadata(locale, route.path) : null;
+    document.title = page?.title ?? `${t.notFoundTitle} · SeriesCreator`;
+    const updateMeta = (selector: string, value: string) =>
+      document.querySelector(selector)?.setAttribute('content', value);
+    updateMeta('meta[name="description"]', page?.description ?? t.notFoundBody);
+    updateMeta('meta[property="og:title"]', document.title);
+    updateMeta('meta[property="og:description"]', page?.description ?? t.notFoundBody);
+    updateMeta('meta[property="og:url"]', route ? `https://seriescreator.haak3.de${localizedPath(route.path, locale)}` : window.location.href);
+    updateMeta('meta[name="twitter:title"]', document.title);
+    updateMeta('meta[name="twitter:description"]', page?.description ?? t.notFoundBody);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical && route) canonical.href = `https://seriescreator.haak3.de${localizedPath(route.path, locale)}`;
+    for (const language of languages) {
+      const alternate = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${language}"]`);
+      if (alternate && route) alternate.href = `https://seriescreator.haak3.de${localizedPath(route.path, language)}`;
+    }
+    updateMeta('meta[name="robots"]', route ? 'index,follow' : 'noindex');
+  }, [currentPath, locale, t.notFoundBody, t.notFoundTitle]);
 
 
   // A saved project that could not be restored is kept under a backup key; say
@@ -120,7 +166,8 @@ function App() {
     invalidJson: t.importErrorInvalidJson,
     readFailed: t.msgImportReadFailed,
   }[importStatus]);
-  const visibleStatus: AppStatus = (storageConflict ? { message: t.msgStorageConflict, tone: 'error' } : null) ?? status
+  const visibleStatus = (storageConflict ? { message: t.msgStorageConflict, tone: 'error' as const } : null)
+    ?? (status ? { message: t[status.key], tone: status.tone } : null)
     ?? (importMessage ? { message: importMessage, tone: importStatus === 'importing' ? 'info' : 'error' } : null)
     ?? (restoreFailed
       ? {
@@ -134,9 +181,9 @@ function App() {
   const activeSeason = data.seasons.find(s => s.id === activeSeasonId) || data.seasons[0];
   const completion = displayCompletion(data);
 
-  const showStatus = (message: string, tone: StatusTone = 'success') => {
+  const showStatus = (key: TranslationKey, tone: StatusTone = 'success') => {
     setImportStatus(null);
-    setStatus({ message, tone });
+    setStatus({ key, tone });
   };
 
   const handlePreviewTabKeyDown = (
@@ -173,27 +220,27 @@ function App() {
   };
 
   const handleExport = () => {
-    if (missingImageAlt) { showStatus(t.msgMissingImageAlt, 'error'); return; }
+    if (missingImageAlt) { showStatus('msgMissingImageAlt', 'error'); return; }
     try {
       flushSync(() => setIsPrinting(true));
       window.print();
-      showStatus(t.msgPrintStarted, 'info');
+      showStatus('msgPrintStarted', 'info');
     } catch {
       setIsPrinting(false);
-      showStatus(t.msgExportFailed, 'error');
+      showStatus('msgExportFailed', 'error');
     }
   };
 
   const handleHtmlExport = () => {
-    if (missingImageAlt) { showStatus(t.msgMissingImageAlt, 'error'); return; }
+    if (missingImageAlt) { showStatus('msgMissingImageAlt', 'error'); return; }
     try {
       const htmlContent = exportProjectToHtml(data, t, locale);
       const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-      const filename = `${makeExportBaseName(data.title, 'SeriesCreator-Praesentation')}.html`;
+      const filename = `${makeExportBaseName(data.title, `SeriesCreator-${t.exportPresentation}`)}.html`;
       downloadBlob(blob, filename);
-      showStatus(t.msgHtmlExportSuccess, 'success');
+      showStatus('msgHtmlExportSuccess', 'success');
     } catch {
-      showStatus(t.msgExportFailed, 'error');
+      showStatus('msgExportFailed', 'error');
     }
   };
 
@@ -210,16 +257,16 @@ function App() {
         setActiveSeasonId(exampleProject.seasons[0]?.id || '');
         setActiveTab('EPISODEN');
         setMobilePanel('preview');
-        setShowExamples(false);
-        if (saved) showStatus(latestTranslationRef.current.msgExampleLoaded, 'success');
+        closeExamples();
+        if (saved) showStatus('msgExampleLoaded', 'success');
       } catch {
-        if (revision === exampleLoadRevision.current) showStatus(latestTranslationRef.current.msgExampleLoadFailed, 'error');
+        if (revision === exampleLoadRevision.current) showStatus('msgExampleLoadFailed', 'error');
       }
     };
 
     setPendingAction({
-      message: t.confirmLoadExample,
-      confirmLabel: t.btnLoadExample,
+      messageKey: 'confirmLoadExample',
+      confirmLabelKey: 'btnLoadExample',
       run: () => { void loadExample(); },
     });
   };
@@ -234,7 +281,7 @@ function App() {
   }
 
   // Anything that is neither the editor nor a content route is a dead link.
-  if (currentPath !== '/' && !isContentPath(currentPath)) {
+  if (currentPath !== '/' && currentPath !== '/beispiele' && !isContentPath(currentPath)) {
     return (
       <div className="app-shell app-shell--content-route">
         <a className="skip-link" href="#main-content">{t.skipToContent}</a>
@@ -246,7 +293,7 @@ function App() {
             <p><a className="content-page__back" href="/">{t.backToApp}</a></p>
           </div>
         </main>
-        <AppFooter />
+        <AppFooter onShowExamples={openExamples} />
       </div>
     );
   }
@@ -261,7 +308,27 @@ function App() {
         <Suspense fallback={<main id="main-content" tabIndex={-1} className="content-page" aria-busy="true" />}>
           <ContentPage pathname={currentPath} />
         </Suspense>
-        <AppFooter />
+        <AppFooter onShowExamples={openExamples} />
+      </div>
+    );
+  }
+
+  if (currentPath === '/beispiele') {
+    return (
+      <div className="app-shell app-shell--content-route">
+        <a className="skip-link" href="#main-content">{t.skipToContent}</a>
+        <AppHeader />
+        <ExampleGallery examples={examples} onChoose={handleExampleChoose} onClose={closeExamples} standalone />
+        {pendingAction && (
+          <ConfirmDialog
+            message={t[pendingAction.messageKey]}
+            confirmLabel={t[pendingAction.confirmLabelKey]}
+            destructive
+            onConfirm={() => { pendingAction.run(); setPendingAction(null); }}
+            onCancel={() => setPendingAction(null)}
+          />
+        )}
+        <AppFooter onShowExamples={openExamples} />
       </div>
     );
   }
@@ -270,63 +337,56 @@ function App() {
     <div className={`app-shell app-shell--mobile-${mobilePanel}`}>
       <a className="skip-link" href="#editor-panel">{t.skipToEditor}</a>
       <AppHeader
+        isHome
         onExport={() => {
           try {
             if (!isProjectFileSizeWithinLimit(data)) {
-              showStatus(t.msgProjectTooLarge, 'error');
+              showStatus('msgProjectTooLarge', 'error');
               return;
             }
             const blob = new Blob([serializeProject(data)], {
               type: PROJECT_FILE_MIME_TYPE,
             });
             downloadBlob(blob, makeProjectFilename(data.title, t.projectFileFallbackName));
-            showStatus(t.msgExportSuccess, 'success');
+            showStatus('msgExportSuccess', 'success');
           } catch {
-            showStatus(t.msgExportFailed, 'error');
+            showStatus('msgExportFailed', 'error');
           }
         }}
         onHtmlExport={handleHtmlExport}
         onPrint={handleExport}
         onImportValidated={(importedData) => {
-          const importTranslation = latestTranslationRef.current;
           setImportStatus(null);
           setPendingAction({
-            message: importTranslation.confirmImport,
-            confirmLabel: importTranslation.btnLoadImport,
+            messageKey: 'confirmImport',
+            confirmLabelKey: 'btnLoadImport',
             run: () => {
               exampleLoadRevision.current += 1;
               const saved = replaceData(importedData, true);
               setActiveSeasonId(importedData.seasons[0]?.id || '');
-              if (saved) showStatus(latestTranslationRef.current.msgImportSuccess, 'success');
+              if (saved) showStatus('msgImportSuccess', 'success');
             },
           });
         }}
         onImportStart={() => { setStatus(null); setImportStatus('importing'); }}
         onImportFailure={(failure) => { setStatus(null); setImportStatus(failure); }}
-        onShowExamples={() => setShowExamples(true)}
+        onShowExamples={openExamples}
         onReset={() => setPendingAction({
-          message: t.confirmReset,
-          confirmLabel: t.btnDelete,
+          messageKey: 'confirmReset',
+          confirmLabelKey: 'btnDelete',
           run: () => { exampleLoadRevision.current += 1; resetData(); },
         })}
       />
       {pendingAction && (
         <ConfirmDialog
-          message={pendingAction.message}
-          confirmLabel={pendingAction.confirmLabel}
+          message={t[pendingAction.messageKey]}
+          confirmLabel={t[pendingAction.confirmLabelKey]}
           destructive
           onConfirm={() => {
             pendingAction.run();
             setPendingAction(null);
           }}
           onCancel={() => setPendingAction(null)}
-        />
-      )}
-      {showExamples && (
-        <ExampleGallery
-          examples={examples}
-          onChoose={handleExampleChoose}
-          onClose={() => { exampleLoadRevision.current += 1; setShowExamples(false); }}
         />
       )}
       <div
@@ -395,12 +455,12 @@ function App() {
 
         <section className="streaming-hero" style={{ backgroundImage: data.coverUrl ? `url(${data.coverUrl})` : 'none', backgroundColor: data.coverUrl ? 'transparent' : '#222' }}>
           <div className="streaming-hero-content">
-            <h1 className="streaming-title">{data.title || t.titlePlaceholder}</h1>
+            <h2 className="streaming-title">{data.title || t.titlePlaceholder}</h2>
             
             <div className="streaming-meta">
               <span className="completion-score">{t.completionMeta} {completion}%</span>
               <span>{new Date().getFullYear()}</span>
-              <span className="age-rating">{data.ageRating || "Klasse"}</span>
+              <span className="age-rating">{data.ageRating || t.lblAge}</span>
               <span>{data.seasons.length} {data.seasons.length === 1 ? t.season : t.seasonPlural}</span>
             </div>
 
@@ -410,7 +470,7 @@ function App() {
 
             <div className="streaming-actions">
               <button ref={presentationLauncherRef} type="button" className="btn-play" onClick={() => {
-                if (missingImageAlt) showStatus(t.msgMissingImageAlt, 'error');
+                if (missingImageAlt) showStatus('msgMissingImageAlt', 'error');
                 else setShowPresentation(true);
               }}>
                 <Presentation aria-hidden="true" size={24} strokeWidth={2.5} /> {t.btnPlay}
@@ -504,9 +564,10 @@ function App() {
             </div>
           )}
         </section>
+        <MethodIntro />
         </main>
       </div>
-      <AppFooter />
+      <AppFooter onShowExamples={openExamples} />
     </div>
   );
 }

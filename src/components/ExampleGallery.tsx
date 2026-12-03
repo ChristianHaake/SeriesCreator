@@ -2,21 +2,27 @@ import { Check, Play, X } from 'lucide-react';
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import type { ExampleProject, ExampleProjectId } from '../domain/exampleProjects';
 import { useTranslation } from '../i18n';
+import { localizedPath } from '../seo/routes';
 
 interface Props {
   examples: ExampleProject[];
   onChoose: (id: ExampleProjectId) => void;
   onClose: () => void;
+  standalone?: boolean;
 }
 
-export function ExampleGallery({ examples, onChoose, onClose }: Props) {
-  const { t } = useTranslation();
+export function ExampleGallery({ examples, onChoose, onClose, standalone = false }: Props) {
+  const { t, locale } = useTranslation();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const restoreFocusTimerRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
+    if (standalone) {
+      document.getElementById('main-content')?.focus();
+      return;
+    }
     // A restore queued by a previous cleanup would land while the dialog is
     // still open (StrictMode runs mount → cleanup → mount in development) and
     // pull focus back out to the trigger.
@@ -34,7 +40,7 @@ export function ExampleGallery({ examples, onChoose, onClose }: Props) {
       const previousFocus = previousFocusRef.current;
       restoreFocusTimerRef.current = window.setTimeout(() => previousFocus?.focus(), 0);
     };
-  }, []);
+  }, [standalone]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === 'Escape') {
@@ -62,25 +68,32 @@ export function ExampleGallery({ examples, onChoose, onClose }: Props) {
     focusable[nextIndex].focus();
   }
 
+  const Container = standalone ? 'main' : 'div';
+  const Panel = standalone ? 'div' : 'section';
+
   return (
-    <div
-      className="example-gallery"
-      onKeyDown={handleKeyDown}
-      role="presentation"
+    <Container
+      className={`example-gallery${standalone ? ' example-gallery--page' : ''}`}
+      id={standalone ? 'main-content' : undefined}
+      onKeyDown={standalone ? undefined : handleKeyDown}
+      role={standalone ? undefined : 'presentation'}
+      tabIndex={standalone ? -1 : undefined}
     >
-      <section
+      <Panel
         className="example-gallery__dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="example-gallery-title"
-        ref={dialogRef}
+        role={standalone ? undefined : 'dialog'}
+        aria-modal={standalone ? undefined : 'true'}
+        aria-labelledby={standalone ? undefined : 'example-gallery-title'}
+        ref={(element) => { dialogRef.current = element; }}
       >
         <header className="example-gallery__header">
           <div>
-            <h2 id="example-gallery-title">{t.exampleGalleryTitle}</h2>
+            {standalone
+              ? <h1 id="example-gallery-title">{t.exampleGalleryTitle}</h1>
+              : <h2 id="example-gallery-title">{t.exampleGalleryTitle}</h2>}
             <p>{t.exampleGalleryIntro}</p>
           </div>
-          <button
+          {standalone ? <a className="content-page__back" href={localizedPath('/', locale)}>{t.backToApp}</a> : <button
             type="button"
             className="ui-icon-button"
             onClick={onClose}
@@ -89,7 +102,7 @@ export function ExampleGallery({ examples, onChoose, onClose }: Props) {
             ref={closeButtonRef}
           >
             <X aria-hidden="true" size={18} />
-          </button>
+          </button>}
         </header>
 
         <div className="example-gallery__list">
@@ -148,7 +161,7 @@ export function ExampleGallery({ examples, onChoose, onClose }: Props) {
             </article>
           ))}
         </div>
-      </section>
-    </div>
+      </Panel>
+    </Container>
   );
 }

@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'https://127.0.0.1:4193';
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: false,
@@ -8,13 +10,15 @@ export default defineConfig({
   workers: 1,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4193',
+    baseURL,
     locale: 'en-US',
+    ignoreHTTPSErrors: true,
     trace: 'retain-on-failure',
   },
-  webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4193',
-    url: 'http://127.0.0.1:4193',
+  webServer: process.env.PLAYWRIGHT_BASE_URL ? undefined : {
+    command: 'npx wrangler dev --local --local-protocol https --ip 127.0.0.1 --port 4193',
+    url: 'https://127.0.0.1:4193',
+    ignoreHTTPSErrors: true,
     reuseExistingServer: false,
     timeout: 30_000,
   },

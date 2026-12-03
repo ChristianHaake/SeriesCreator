@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('preserves a noisy portrait JPEG cover through a project export and import', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const jpeg = await page.evaluate(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 1920;
@@ -48,10 +48,10 @@ test('preserves a noisy portrait JPEG cover through a project export and import'
   expect(encodedLength).toBeLessThanOrEqual(1_500_000);
 
   const projectDownload = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('button', { name: 'Save project file', exact: true }).click();
   const projectPath = await (await projectDownload).path();
   const projectFile = await readFile(projectPath!);
-  await page.getByRole('button', { name: 'New / Clear' }).click();
+  await clickHeaderAction(page, 'New / Clear');
   await page.locator('dialog.confirm-dialog').getByRole('button', { name: 'Delete', exact: true }).click();
   await page.locator('input[type="file"][aria-label="Load"]').setInputFiles({
     name: 'noisy-portrait.seriescreator',
@@ -66,17 +66,17 @@ test('preserves a noisy portrait JPEG cover through a project export and import'
 
 test('keeps the last edit across immediate Help navigation and clears an unreadable backup on confirmed reset', async ({ page }) => {
   const corrupt = '{"title":"damaged project"';
-  await page.goto('/');
+  await page.goto('/en');
   await page.evaluate((value) => window.localStorage.setItem('series_creator_data', value), corrupt);
   await page.reload();
   await expect(page.locator('.app-status')).toContainText('could not be opened');
   await page.getByLabel('Series Title').fill('Last edit before leaving');
   await page.getByRole('link', { name: 'Help' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Help');
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.getByLabel('Series Title')).toHaveValue('Last edit before leaving');
 
-  await page.getByRole('button', { name: 'New / Clear' }).click();
+  await clickHeaderAction(page, 'New / Clear');
   await page.locator('dialog.confirm-dialog').getByRole('button', { name: 'Delete', exact: true }).click();
   await expect.poll(() => page.evaluate(() => window.localStorage.getItem('series_creator_data.unreadable'))).toBeNull();
 });
@@ -86,17 +86,17 @@ test('keeps the editor usable when the localStorage getter is blocked', async ({
     configurable: true,
     get() { throw new Error('storage blocked'); },
   }));
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.getByLabel('Series Title')).toBeVisible();
   await page.getByLabel('Series Title').fill('Editable without storage');
   await expect(page.locator('.app-status')).toContainText('storage is blocked or full');
 });
 
 test('warns both tabs about an external edit and does not overwrite the other tab snapshot', async ({ page, context }) => {
-  await page.goto('/');
+  await page.goto('/en');
   const otherPage = await context.newPage();
   await otherPage.setViewportSize({ width: 1500, height: 900 });
-  await otherPage.goto('/');
+  await otherPage.goto('/en');
 
   await page.getByLabel('Series Title').fill('First tab snapshot');
   await expect.poll(() => page.evaluate(() => {
@@ -115,7 +115,7 @@ test('warns both tabs about an external edit and does not overwrite the other ta
 });
 
 test('opens an exported HTML file and advances once per Space press', async ({ page }, testInfo) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByLabel('Series Title').fill('Tokenizer export');
   await page.getByLabel('Description').fill('<!--<script>');
   await page.getByRole('button', { name: '2. Episodes' }).click();
@@ -142,19 +142,19 @@ test('opens an exported HTML file and advances once per Space press', async ({ p
 });
 
 test('serves localized support pages with the outbound contribution link', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   for (const [locale, title] of [
     ['en', 'Support'],
     ['de', 'Unterstützung'],
   ] as const) {
     await page.evaluate((value) => window.localStorage.setItem('series-creator-locale', value), locale);
-    await page.goto('/');
-    await page.goto('/unterstuetzung');
+    await page.goto(locale === 'de' ? '/' : '/en');
+    await page.goto(locale === 'de' ? '/unterstuetzung' : '/en/unterstuetzung');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.locator('.markdown-content').getByRole('link', { name: /Buy Me a Coffee/i })).toHaveAttribute(
       'href',
       'https://buymeacoffee.com/haake',
     );
-    expect(new URL(page.url()).pathname).toBe('/unterstuetzung');
+    expect(new URL(page.url()).pathname).toBe(locale === 'de' ? '/unterstuetzung' : '/en/unterstuetzung');
   }
 });

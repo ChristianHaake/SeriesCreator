@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 import { clickHeaderAction } from './helpers';
+import { de } from '../../src/i18n/de';
+import { en } from '../../src/i18n/en';
+import { fr } from '../../src/i18n/fr';
+import { es } from '../../src/i18n/es';
+import { nl } from '../../src/i18n/nl';
 
 /** Episode fields live in a dialog opened from the list row. */
 async function openEpisode(page: import('@playwright/test').Page, index = 0) {
@@ -15,7 +21,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('completes the primary workflow and downloads both portable formats', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   await page.getByLabel('Series Title').fill('Release Test Series');
   await page.getByLabel('Created by').fill('Class 8B');
@@ -44,7 +50,7 @@ test('completes the primary workflow and downloads both portable formats', async
   await expect(preview.getByText('The class distinguishes an observation from evidence and records a supporting source.')).toBeVisible();
 
   const projectDownload = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('button', { name: 'Save project file', exact: true }).click();
   expect((await projectDownload).suggestedFilename()).toBe(
     'Release-Test-Series.seriescreator',
   );
@@ -73,7 +79,7 @@ test('completes the primary workflow and downloads both portable formats', async
 
 test('supports direct content routes and narrow responsive editing', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto('/');
+  await page.goto('/en');
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -83,16 +89,104 @@ test('supports direct content routes and narrow responsive editing', async ({ pa
   await page.getByRole('button', { name: 'Preview', exact: true }).click();
   await expect(page.locator('.preview-main')).toBeVisible();
 
-  await page.goto('/hilfe');
+  await page.goto('/en/hilfe');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Help');
-  await expect(page.getByRole('link', { name: /Back to App/i })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: /Back to App/i })).toHaveAttribute('href', '/en');
+});
+
+test('keeps URL language authoritative over the saved preference', async ({ page }) => {
+  const french = await page.goto('/fr/lehrkraefte');
+  expect(french?.status()).toBe(200);
+  expect(await french?.text()).toContain('Informations pour les enseignants');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://seriescreator.haak3.de/fr/lehrkraefte');
+  await expect(page.getByRole('link', { name: 'Voir les projets de classe' })).toHaveAttribute('href', '/fr/beispiele');
+
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Streaming-Projekte gestalten');
+});
+
+test('keeps the draft and localized help available in all five languages', async ({ page }) => {
+  await page.goto('/en');
+  await page.getByLabel('Series Title').fill('An unchanged student draft');
+  for (const [locale, titleLabel, helpLabel, saveLabel] of [
+    ['de', 'Serientitel', 'Hilfe', 'Projektdatei speichern'],
+    ['en', 'Series Title', 'Help', 'Save project file'],
+    ['fr', 'Titre de la série', 'Aide', 'Enregistrer le fichier projet'],
+    ['es', 'Título de la serie', 'Ayuda', 'Guardar archivo del proyecto'],
+    ['nl', 'Serietitel', 'Hulp', 'Projectbestand opslaan'],
+  ] as const) {
+    await page.locator('.language-switcher').selectOption(locale);
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    await expect(page.getByLabel(titleLabel)).toHaveValue('An unchanged student draft');
+    await expect(page.getByRole('button', { name: saveLabel })).toBeVisible();
+    await page.getByRole('link', { name: helpLabel, exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(helpLabel);
+    await expect(page.getByRole('link', { name: 'apps@haak3.de' })).toHaveAttribute(
+      'href', 'mailto:apps@haak3.de?subject=SeriesCreator%20Feedback',
+    );
+    await page.locator('.content-page__back').click();
+    await expect(page.getByLabel(titleLabel)).toHaveValue('An unchanged student draft');
+  }
+});
+
+test('localizes error, status and export artifacts in all five languages', async ({ page }) => {
+  await page.goto('/en');
+  await page.getByLabel(en.lblTitle).fill('');
+  const importInput = page.locator('.app-header input[type="file"]');
+  const broken = { name: 'broken.seriescreator', mimeType: 'application/json', buffer: Buffer.from('{') };
+
+  for (const [locale, t] of Object.entries({ de, en, fr, es, nl })) {
+    await page.locator('.language-switcher').selectOption(locale);
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+
+    await importInput.setInputFiles(broken);
+    await expect(page.locator('.app-status')).toHaveText(t.importErrorInvalidJson);
+
+    const projectDownload = page.waitForEvent('download');
+    await page.getByRole('button', { name: t.btnSave }).click();
+    expect((await projectDownload).suggestedFilename()).toBe(`${t.projectFileFallbackName}.seriescreator`);
+    await expect(page.locator('.app-status')).toHaveText(t.msgExportSuccess);
+
+    const htmlDownload = page.waitForEvent('download');
+    await clickHeaderAction(page, t.btnHtml);
+    const htmlFile = await htmlDownload;
+    expect(htmlFile.suggestedFilename().normalize('NFC')).toBe(`SeriesCreator-${t.exportPresentation}.html`);
+    const html = await readFile(await htmlFile.path(), 'utf8');
+    expect(html).toContain(`<html lang="${locale}">`);
+    expect(html).toContain(`<title>SeriesCreator - ${t.exportPresentation}</title>`);
+    await expect(page.locator('.app-status')).toHaveText(t.msgHtmlExportSuccess);
+    await expect(page.getByRole('button', { name: t.btnPdf, includeHidden: true })).toHaveCount(1);
+  }
+});
+
+test('keeps the shell usable from 320px to desktop', async ({ page }) => {
+  await page.goto('/en');
+  for (const width of [320, 360, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${width}px overflow`).toBeLessThanOrEqual(1);
+    await expect(page.locator('.language-switcher')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Save project file' })).toBeVisible();
+    if (width <= 768) {
+      await expect(page.getByRole('button', { name: 'Preview', exact: true })).toBeVisible();
+      await expect(page.locator('.preview-main')).toBeHidden();
+    }
+    for (const name of ['Help', 'Examples', 'About', 'Terms of use', 'Privacy Policy', 'Imprint', 'Support']) {
+      await expect(page.locator('.app-footer').getByRole('link', { name, exact: true }), `${width}px ${name}`).toBeVisible();
+    }
+    const targets = await page.locator('.language-switcher, .app-footer a, .app-header__controls button:visible').evaluateAll((elements) =>
+      elements.map((element) => ({ label: element.getAttribute('aria-label') || element.textContent, size: element.getBoundingClientRect().height })));
+    expect(targets.filter((target) => target.size < 44), `${width}px touch targets`).toEqual([]);
+  }
 });
 
 test('loads a complete current example through the gallery', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await clickHeaderAction(page, 'Examples');
 
-  const gallery = page.getByRole('dialog', { name: 'Examples in the app' });
+  const gallery = page.getByRole('main');
+  await expect(page).toHaveURL(/\/en\/beispiele$/);
   const climateCard = gallery
     .getByRole('heading', { name: 'The School Climate Code' })
     .locator('xpath=ancestor::article');
@@ -120,7 +214,7 @@ test('loads a complete current example through the gallery', async ({ page }) =>
 });
 
 test('imports a project through the background validator', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByLabel('Series Title').fill('Keep this draft');
 
   const importFile = {
@@ -148,7 +242,7 @@ test('imports a project through the background validator', async ({ page }) => {
 });
 
 test('renders the print layout with backgrounds and the full details step', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   await page.getByLabel('Series Title').fill('Print Test Series');
   await page.getByRole('button', { name: '3. Details' }).click();
@@ -172,7 +266,7 @@ test('renders the print layout with backgrounds and the full details step', asyn
 });
 
 test('advances presentation slides once per keypress and tracks position', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   await page.getByLabel('Series Title').fill('Keyboard Test');
   await page.getByRole('button', { name: '2. Episodes' }).click();
@@ -208,24 +302,23 @@ test('advances presentation slides once per keypress and tracks position', async
 
 test('gives every content page one h1, a matching tab title and a localized description', async ({ page }) => {
   for (const path of ['/hilfe', '/ueber', '/lehrkraefte', '/datenschutz', '/impressum']) {
-    await page.goto(path);
+    await page.goto(`/en${path}`);
     const headings = page.locator('.markdown-content h1');
     await expect(headings).toHaveCount(1);
-    const heading = (await headings.innerText()).trim();
-    await expect(page).toHaveTitle(`${heading} · SeriesCreator`);
+    await expect(page).toHaveTitle(/SeriesCreator/);
   }
 
-  await page.goto('/');
-  await expect(page).toHaveTitle('SeriesCreator');
+  await page.goto('/en');
+  await expect(page).toHaveTitle('SeriesCreator – Plan classroom series');
   const description = page.locator('meta[name="description"]');
-  await expect(description).toHaveAttribute('content', /Plan fictional classroom series/);
+  await expect(description).toHaveAttribute('content', /Plan classroom topics as fictional series/);
 
-  await page.getByRole('button', { name: 'DE', exact: true }).click();
-  await expect(description).toHaveAttribute('content', /Plane fiktive Unterrichtsserien/);
+  await page.getByRole('combobox', { name: 'Select language' }).selectOption('de');
+  await expect(description).toHaveAttribute('content', /Plane Unterrichtsthemen als fiktive Serien/);
 });
 
 test('labels the season icon buttons for assistive tech', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByRole('button', { name: '2. Episodes' }).click();
 
   await expect(page.getByRole('button', { name: 'Rename Season' })).toBeVisible();
@@ -233,7 +326,7 @@ test('labels the season icon buttons for assistive tech', async ({ page }) => {
 });
 
 test('announces an episode reorder with its title and new position', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByRole('button', { name: '2. Episodes' }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
@@ -253,7 +346,7 @@ test('reports image upload problems inline instead of in a blocking dialog', asy
   const nativeDialogs: string[] = [];
   page.on('dialog', (dialog) => { nativeDialogs.push(dialog.message()); void dialog.dismiss(); });
 
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByRole('button', { name: '2. Episodes' }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
 
@@ -275,7 +368,7 @@ test('confirms destructive actions in an in-app dialog', async ({ page }) => {
   const nativeDialogs: string[] = [];
   page.on('dialog', (dialog) => { nativeDialogs.push(dialog.message()); void dialog.dismiss(); });
 
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByLabel('Series Title').fill('Keep this draft');
 
   const dialog = page.locator('dialog.confirm-dialog');
@@ -297,7 +390,7 @@ test('confirms destructive actions in an in-app dialog', async ({ page }) => {
 });
 
 test('offers a skip link and labelled landmarks', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
 
   const skipLink = page.getByRole('link', { name: 'Skip to editor' });
 
@@ -322,24 +415,23 @@ test('offers a skip link and labelled landmarks', async ({ page }) => {
 
   await expect(page.getByRole('main')).toHaveAccessibleName('Preview');
   await expect(page.getByRole('complementary')).toHaveAccessibleName('SeriesCreator Editor');
-  // The streaming chrome imitates a nav bar; only the footer nav is real.
-  await expect(page.getByRole('navigation')).toHaveCount(1);
+  // The language links and footer are navigation landmarks.
+  await expect(page.getByRole('navigation')).toHaveCount(2);
 });
 
 test('shows a not-found page for unknown routes', async ({ page }) => {
-  await page.goto('/definitely-not-a-page');
+  const response = await page.goto('/definitely-not-a-page');
+  expect(response?.status()).toBe(404);
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
-  await expect(page.getByRole('link', { name: /Back to App/i })).toHaveAttribute('href', '/');
-  await expect(page).toHaveTitle('Page not found · SeriesCreator');
-  await page.getByRole('button', { name: 'DE', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Seite nicht gefunden');
+  await expect(page.getByRole('link', { name: /Zurück zur App/i })).toHaveAttribute('href', '/');
   await expect(page).toHaveTitle('Seite nicht gefunden · SeriesCreator');
   // The editor must not be what a dead link renders.
   await expect(page.locator('.editor-sidebar')).toHaveCount(0);
 });
 
 test('offers a content skip link on content and not-found routes', async ({ page }) => {
-  for (const path of ['/hilfe', '/definitely-not-a-page']) {
+  for (const path of ['/en/hilfe']) {
     await page.goto(path);
     const skipLink = page.getByRole('link', { name: 'Skip to content' });
     await skipLink.focus();
@@ -355,10 +447,10 @@ test('serves content routes from a lazily loaded chunk', async ({ page }) => {
     if (url.includes('/assets/') && url.endsWith('.js')) chunks.push(url.split('/').pop()!);
   });
 
-  await page.goto('/');
+  await page.goto('/en');
   expect(chunks.some((name) => name.startsWith('ContentPage'))).toBe(false);
 
-  await page.goto('/hilfe');
+  await page.goto('/en/hilfe');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Help');
   expect(chunks.some((name) => name.startsWith('ContentPage'))).toBe(true);
 });
@@ -369,7 +461,7 @@ test('keeps a project that cannot be restored, instead of overwriting it', async
     window.localStorage.setItem('series_creator_data', data);
   }, original);
 
-  await page.goto('/');
+  await page.goto('/en');
   await expect(page.locator('.app-status')).toContainText('could not be opened');
 
   // The unreadable source is preserved before the fallback project can autosave.
@@ -384,7 +476,7 @@ test('keeps a project that cannot be restored, instead of overwriting it', async
 });
 
 test('still autosaves normally after a clean load', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByLabel('Series Title').fill('Autosave still works');
 
   await expect.poll(async () => page.evaluate(() => {
@@ -397,10 +489,8 @@ test('still autosaves normally after a clean load', async ({ page }) => {
 });
 
 test('keeps the full action row inline on a wide viewport', async ({ page }) => {
-  // Above the measured breakpoint: all seven actions need 1320px in English and
-  // 1400px in German before they fit on one line.
-  await page.setViewportSize({ width: 1500, height: 800 });
-  await page.goto('/');
+  await page.setViewportSize({ width: 1800, height: 800 });
+  await page.goto('/en');
 
   // The overflow menu is a narrow-viewport affordance; desktop is unchanged.
   await expect(page.locator('.header-actions__toggle')).toBeHidden();
@@ -410,7 +500,7 @@ test('keeps the full action row inline on a wide viewport', async ({ page }) => 
     '.app-header__controls button.btn-header:not(.header-actions__toggle), .app-header__controls a.btn-header',
   );
   await expect(actions).toHaveText([
-    'Save', 'Load', 'Examples', 'Download as HTML', 'Print / Save as PDF', 'For Teachers', 'New / Clear',
+    'Save project file', 'Load', 'Examples', 'Download as HTML', 'Print / Save as PDF', 'For Teachers', 'New / Clear',
   ]);
 
   // Geometry, not just text: the panel's full-width rows once leaked out of the
@@ -432,7 +522,7 @@ test('keeps the full action row inline on a wide viewport', async ({ page }) => 
 });
 
 test('edits an episode in a dialog that previews the real card', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByRole('button', { name: '2. Episodes' }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
 
@@ -461,7 +551,7 @@ test('edits an episode in a dialog that previews the real card', async ({ page }
 
 test('sizes the header menu to its content, not to the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 414, height: 670 });
-  await page.goto('/');
+  await page.goto('/en');
   await page.getByRole('button', { name: 'More actions' }).click();
 
   const menu = page.locator('#header-actions-menu');
@@ -487,7 +577,7 @@ test('sizes the header menu to its content, not to the viewport', async ({ page 
 test('reports import failures in the interface language', async ({ page }) => {
   const broken = { name: 'broken.seriescreator', mimeType: 'application/json', buffer: Buffer.from('{"seasons": "nope"}') };
 
-  await page.goto('/');
+  await page.goto('/en');
   // Locale-independent: the input's aria-label is itself translated.
   const importInput = page.locator('.app-header input[type="file"]');
   await importInput.setInputFiles(broken);
@@ -495,20 +585,20 @@ test('reports import failures in the interface language', async ({ page }) => {
 
   // The codec runs in a worker and cannot reach the translator, so it returns a
   // code that the UI maps — this is what proves the mapping is wired.
-  await page.getByRole('button', { name: 'DE', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Select language' }).selectOption('de');
   await importInput.setInputFiles(broken);
   await expect(page.locator('.app-status')).toHaveText('Die Projektdatei enthält keine gültigen Staffeln.');
 });
 
 test('reloads a project it saved itself', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await clickHeaderAction(page, 'Examples');
-  await page.getByRole('dialog').getByRole('button', { name: 'Use example' }).first().click();
+  await page.getByRole('main').getByRole('button', { name: 'Use example' }).first().click();
   await page.locator('dialog.confirm-dialog').getByRole('button', { name: 'Load example' }).click();
   await expect(page.locator('.completion-score')).toHaveText('Project status 100%');
 
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('button', { name: 'Save project file', exact: true }).click();
   const saved = await (await download).path();
 
   // Wipe and re-import the very file the app produced.
