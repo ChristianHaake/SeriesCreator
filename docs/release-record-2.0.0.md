@@ -142,6 +142,26 @@ The merge gate is a fresh CI run for the dependency update. Production
 deployment and Search Console sitemap submission remain deferred for the
 manual redesign review.
 
+## Production and search visibility observation (2026-12-04)
+
+CI run 106 passed the complete release gate and dependency audit; PR #60 was
+merged to `main`. Subsequent read-only checks found the SEO build already live
+at `https://seriescreator.haak3.de/`. The deployment path and exact time were
+not verified in the initial response check. A later read-only Wrangler query
+showed production Worker version `898bcca8-0699-434d-98c5-00a5424d044d`
+at 100%, with deployment time 2026-12-03 23:33:07 UTC and source `wrangler`;
+the trigger was not independently verified. `npm run smoke:production` passed
+all checked routes, canonical HTML, security headers, sitemap, HTTP 404 and
+example asset. Stage still sent
+`X-Robots-Tag: noindex`; production did not.
+
+The existing Search Console property accepted `/sitemap.xml` with status
+**Success** and 50 discovered URLs. Five representative URLs passed live URL
+inspection for fetch, indexability and self-declared canonical. The indexing
+report still reflected the pre-release crawl; Core Web Vitals had insufficient
+real-user data. Exact results and the delayed follow-up are in
+`docs/seo-search-console.md`.
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive
@@ -150,9 +170,9 @@ technology, exports, legal review and final production smoke results here.
 The redesign candidate still needs actual smartphone and tablet checks,
 manual Safari/Firefox print checks, screenreader and zoom checks, a direct
 Stage browser walkthrough, native-language review of all five translations,
-operator review of all legal translations, and PR review. Zero of five
-language versions have completed the manual release review. Production
-deployment is not approved by the automated results alone.
+and operator review of all legal translations. Zero of five language versions
+have completed the manual release review. The observed production deployment
+does not constitute approval of these open checks.
 
 ## Accepted limitations
 

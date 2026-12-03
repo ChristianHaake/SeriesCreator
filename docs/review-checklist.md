@@ -63,8 +63,9 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 - [x] Bisherige deutsche URLs bleiben erhalten; unbekannte URLs liefern im lokalen Cloudflare-Server HTTP 404.
 - [x] Sitemap, `robots.txt`-Verweis und Stage-`noindex` sind im Build und lokalem Cloudflare-Server geprüft.
 - [x] Search-Console-Property und Ausgangswerte sind in `docs/seo-search-console.md` dokumentiert.
-- [ ] Produktions-Sitemap in Search Console eingereicht und erfolgreich gelesen.
-- [ ] Ausgewählte Produktions-URLs per URL-Prüfung validiert; Core-Web-Vitals-Bericht nach dem Release geprüft.
+- [x] Produktions-Sitemap in Search Console eingereicht und erfolgreich gelesen (50 entdeckte URLs).
+- [x] Fünf Produktions-URLs im Google-Live-Test als indexierbar mit passendem Canonical validiert; Core-Web-Vitals-Bericht geprüft (noch keine Nutzungsdaten).
+- [ ] Neue Sprach- und Inhaltsseiten nach Googles erneutem Crawl tatsächlich indexiert und Google-Canonicals bestätigt.
 
 ## Engineering and release
 
@@ -76,7 +77,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 - [x] Bereits sichtbare Status- und Fehlermeldungen wechseln mit der Oberflächensprache.
 - [x] Stage-Deploy, Commit-Smoke und automatisierte fünfsprachige Stage-Flows abgeschlossen.
 - [ ] Manuelle fünfsprachige Stage-Abnahme auf Zielgeräten abgeschlossen.
-- [ ] Production-Smoke für den Redesign-Release auf der endgültigen URL bestanden.
+- [x] Production-Smoke für den Redesign-Release auf der endgültigen URL bestanden (2026-12-04).
 - [x] HTML revalidiert; gebaute Assets und Beispielbilder werden immutable gecacht.
 - [x] README, Paketmetadaten und Lizenz nennen GPL-3.0-only.
 - [x] Abhängigkeits-Audit meldet keine bekannte Schwachstelle.
@@ -87,9 +88,10 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 ## Release verdict
 
-Die automatisierten Gates sind die technische Freigabe. Die Veröffentlichung
-bleibt blockiert, bis die offenen manuellen Punkte abgeschlossen oder durch den
-Betreiber ausdrücklich als akzeptierte Einschränkung dokumentiert sind.
+Die automatisierten Gates sind die technische Freigabe. Die Produktion
+lieferte am 2026-12-04 bereits den SEO-Build aus; der Auslieferungsweg wurde
+hier nicht verifiziert. Die offenen manuellen Punkte sind weiterhin keine
+abgeschlossene Release-Abnahme.
 
 Offene manuelle Punkte, Prüfergebnisse und akzeptierte Einschränkungen stehen
 in `release-record-2.0.0.md`.
