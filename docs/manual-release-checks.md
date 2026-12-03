@@ -49,7 +49,7 @@ iPad behavior.
 ## Legal and production
 
 - [ ] Operator reviewed imprint, privacy and terms
-- [ ] Production smoke passes on the final URL
+- [x] Production smoke passes on the final URL (2026-12-04; see release record)
 - [ ] Cloudflare Web Analytics behavior matches the privacy notice
 - [ ] Final deployment serves the intended version and current security headers
 
