@@ -24,7 +24,7 @@ async function openHeaderMenu(user: ReturnType<typeof userEvent.setup>) {
 }
 
 function renderApp(path = '/') {
-  window.history.pushState({}, '', path);
+  window.history.pushState({}, '', path === '/' || path === '/beispiele' || path === '/lehrkraefte' ? `/en${path === '/' ? '' : path}` : path);
   window.localStorage.setItem('series-creator-locale', 'en');
 
   return render(
@@ -149,8 +149,8 @@ describe('App', () => {
 
   it('opens the local example gallery from its direct route', () => {
     renderApp('/beispiele');
-    expect(screen.getByRole('dialog', { name: 'Examples in the app' })).toBeInTheDocument();
-    expect(document.title).toBe('Examples in the app · SeriesCreator');
+    expect(screen.getByRole('main')).toContainElement(screen.getByRole('heading', { level: 1, name: 'Examples in the app' }));
+    expect(document.title).toBe('Classroom project examples · SeriesCreator');
   });
 
   it('keeps an unsaved draft while opening help and returning', async () => {
@@ -261,7 +261,7 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', { name: 'The Netflix Method' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Assessing academic deepening' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /back to app/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /back to app/i })).toHaveAttribute('href', '/en');
   });
 
   it('renders a not-found page for unknown routes', async () => {
@@ -376,21 +376,15 @@ describe('App', () => {
     const examplesButton = screen.getByRole('button', { name: 'Examples' });
     await user.click(examplesButton);
 
-    const dialog = screen.getByRole('dialog', { name: 'Examples in the app' });
-    const closeButton = within(dialog).getByRole('button', { name: 'Close examples' });
-    expect(closeButton).toHaveFocus();
-    expect(within(dialog).getByRole('heading', { name: 'The School Climate Code' })).toBeInTheDocument();
-    expect(within(dialog).getByRole('heading', { name: 'The Weimar File' })).toBeInTheDocument();
-    expect(within(dialog).getAllByText('Social media copy').length).toBeGreaterThan(0);
-    expect(within(dialog).getAllByText('Image prompts').length).toBeGreaterThan(0);
-    expect(within(dialog).getAllByText(/#SeriesCreator/).length).toBeGreaterThan(0);
-
-    await user.tab({ shift: true });
-    expect(dialog).toContainElement(document.activeElement as HTMLElement);
-
-    await user.keyboard('{Escape}');
-    expect(screen.queryByRole('dialog', { name: 'Examples in the app' })).not.toBeInTheDocument();
-    await waitFor(() => expect(examplesButton).toHaveFocus());
+    const main = screen.getByRole('main');
+    expect(within(main).getByRole('heading', { level: 1, name: 'Examples in the app' })).toBeInTheDocument();
+    expect(within(main).getByRole('heading', { name: 'The School Climate Code' })).toBeInTheDocument();
+    expect(within(main).getByRole('heading', { name: 'The Weimar File' })).toBeInTheDocument();
+    expect(within(main).getAllByText('Social media copy').length).toBeGreaterThan(0);
+    expect(within(main).getAllByText('Image prompts').length).toBeGreaterThan(0);
+    expect(within(main).getAllByText(/#SeriesCreator/).length).toBeGreaterThan(0);
+    await user.click(within(main).getByRole('link', { name: /Back to App/i }));
+    expect(screen.getByLabelText('Series Title')).toBeInTheDocument();
   });
 
   it('loads the school climate example into the editor and preview', async () => {
@@ -399,8 +393,8 @@ describe('App', () => {
 
     await openHeaderMenu(user);
     await user.click(screen.getByRole('button', { name: 'Examples' }));
-    const dialog = screen.getByRole('dialog', { name: 'Examples in the app' });
-    const climateCard = within(dialog).getByRole('heading', { name: 'The School Climate Code' }).closest('article');
+    const main = screen.getByRole('main');
+    const climateCard = within(main).getByRole('heading', { name: 'The School Climate Code' }).closest('article');
     expect(climateCard).not.toBeNull();
     await user.click(within(climateCard!).getByRole('button', { name: 'Use example' }));
 
@@ -430,8 +424,8 @@ describe('App', () => {
 
     await openHeaderMenu(user);
     await user.click(screen.getByRole('button', { name: 'Examples' }));
-    const dialog = screen.getByRole('dialog', { name: 'Examples in the app' });
-    const weimarCard = within(dialog).getByRole('heading', { name: 'The Weimar File' }).closest('article');
+    const main = screen.getByRole('main');
+    const weimarCard = within(main).getByRole('heading', { name: 'The Weimar File' }).closest('article');
     expect(weimarCard).not.toBeNull();
     await user.click(within(weimarCard!).getByRole('button', { name: 'Use example' }));
     await user.click(await screen.findByRole('button', { name: 'Load example' }));
@@ -450,7 +444,7 @@ describe('App', () => {
   it('keeps a persistence error visible after confirming an import', async () => {
     const user = userEvent.setup();
     renderApp();
-    const writes = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('quota'); });
+    const writes = vi.spyOn(Object.getPrototypeOf(window.localStorage) as Storage, 'setItem').mockImplementation(() => { throw new Error('quota'); });
     try {
       const input = screen.getByLabelText('Load', { selector: 'input' });
       await user.upload(input, new File([serializeProject({ ...initialProjectData, title: 'Unsaved import' })], 'import.seriescreator', { type: 'application/json' }));
@@ -485,7 +479,7 @@ describe('App', () => {
     await user.click(screen.getAllByRole('button', { name: 'Use example' })[0]);
     await user.click(screen.getByRole('button', { name: 'Load example' }));
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
-    await user.click(screen.getByRole('button', { name: 'Close examples' }));
+    await user.click(screen.getByRole('link', { name: /Back to App/i }));
     await openHeaderMenu(user);
     await user.click(screen.getByRole('button', { name: 'New / Clear' }));
     await user.click(screen.getByRole('button', { name: 'Delete' }));

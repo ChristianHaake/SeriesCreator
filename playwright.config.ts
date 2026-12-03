@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:4193';
+const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'https://127.0.0.1:4193';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -12,11 +12,13 @@ export default defineConfig({
   use: {
     baseURL,
     locale: 'en-US',
+    ignoreHTTPSErrors: true,
     trace: 'retain-on-failure',
   },
   webServer: process.env.PLAYWRIGHT_BASE_URL ? undefined : {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4193',
-    url: 'http://127.0.0.1:4193',
+    command: 'npx wrangler dev --local --local-protocol https --ip 127.0.0.1 --port 4193',
+    url: 'https://127.0.0.1:4193',
+    ignoreHTTPSErrors: true,
     reuseExistingServer: false,
     timeout: 30_000,
   },

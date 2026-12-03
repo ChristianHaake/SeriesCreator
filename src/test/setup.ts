@@ -1,4 +1,7 @@
 import '@testing-library/jest-dom/vitest';
+import { beforeEach } from 'vitest';
+
+beforeEach(() => window.history.replaceState(null, '', '/en'));
 
 class TestStorage implements Storage {
   private values = new Map<string, string>();

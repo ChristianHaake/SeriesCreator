@@ -6,7 +6,7 @@ export default defineConfig({
     exclude: [...configDefaults.exclude, 'tests/e2e/**'],
     environmentOptions: {
       jsdom: {
-        url: 'http://localhost/',
+        url: 'http://localhost/en',
       },
     },
     globals: true,

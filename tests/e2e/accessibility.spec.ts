@@ -36,16 +36,16 @@ for (const locale of ['en', 'de', 'fr', 'es', 'nl'] as const) {
     });
 
     test('the editor has no accessibility violations', async ({ page }) => {
-      await page.goto('/');
+      await page.goto(locale === 'de' ? '/' : `/${locale}`);
       const results = await audit(page).analyze();
       expect(results.violations).toEqual([]);
     });
 
     test('the editor with a loaded example has no accessibility violations', async ({ page }) => {
-      await page.goto('/');
+      await page.goto(locale === 'de' ? '/' : `/${locale}`);
       await clickHeaderAction(page, dictionaries[locale].btnExamples);
       await page
-        .getByRole('dialog')
+        .getByRole('main')
         .getByRole('button', { name: dictionaries[locale].btnUseExample })
         .first()
         .click();
@@ -61,7 +61,7 @@ for (const locale of ['en', 'de', 'fr', 'es', 'nl'] as const) {
 
     test('the content pages have no accessibility violations', async ({ page }) => {
       for (const route of CONTENT_ROUTES) {
-        await page.goto(route);
+        await page.goto(locale === 'de' ? route : `/${locale}${route}`);
         const results = await audit(page).analyze();
         expect(results.violations, `${route} (${locale})`).toEqual([]);
       }
@@ -79,7 +79,7 @@ test.describe('interactive surfaces', () => {
       window.localStorage.clear();
       window.localStorage.setItem('series-creator-locale', 'en');
     });
-    await page.goto('/');
+    await page.goto('/en');
   });
 
   test('presentation mode has no accessibility violations', async ({ page }) => {
@@ -110,7 +110,7 @@ test.describe('interactive surfaces', () => {
 
   test('the example gallery has no accessibility violations', async ({ page }) => {
     await clickHeaderAction(page, 'Examples');
-    await expect(page.getByRole('dialog', { name: 'Examples in the app' })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('heading', { name: 'Examples in the app' })).toBeVisible();
 
     const results = await audit(page).analyze();
     expect(results.violations).toEqual([]);

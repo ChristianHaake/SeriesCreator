@@ -11,6 +11,7 @@ const routes = [
   '/verantwortungsvoll', '/unterstuetzung', '/nutzungsbedingungen',
   '/datenschutz', '/impressum',
 ];
+const languageRoutes = ['/en', '/fr/lehrkraefte', '/es/beispiele', '/nl/hilfe'];
 const exampleAssetPath = '/example-assets/school-climate-code-cover.jpg';
 const rootSecurityHeaders = {
   'content-security-policy': [
@@ -46,8 +47,11 @@ for (const route of routes) {
 
   if (route === '/') {
     const html = await response.text();
-    if (!html.includes('<title>SeriesCreator</title>')) {
+    if (!html.includes('<title>SeriesCreator – Unterrichtsserien planen</title>')) {
       throw new Error('Root document does not identify SeriesCreator.');
+    }
+    if (!html.includes('<h1>') || !html.includes('rel="canonical" href="https://seriescreator.haak3.de/"')) {
+      throw new Error('Root document lacks prerendered SEO content.');
     }
 
     if (!html.includes(`<meta name="app-version" content="${version}"`)) {
@@ -72,6 +76,30 @@ for (const route of routes) {
 
   console.log(`ok ${response.status} ${new URL(route, baseUrl)}`);
 }
+
+for (const route of languageRoutes) {
+  const response = await fetch(new URL(route, baseUrl));
+  const html = await response.text();
+  if (response.status !== 200 || !html.includes('<h1>') || !html.includes(`rel="canonical" href="https://seriescreator.haak3.de${route}"`)) {
+    throw new Error(`${route} is not served as prerendered canonical HTML.`);
+  }
+  if (baseUrl.hostname.startsWith('stage.') && response.headers.get('x-robots-tag') !== 'noindex') {
+    throw new Error(`${route} is indexable on Stage.`);
+  }
+  console.log(`ok ${response.status} ${new URL(route, baseUrl)}`);
+}
+
+const sitemap = await fetch(new URL('/sitemap.xml', baseUrl));
+const sitemapXml = await sitemap.text();
+if (sitemap.status !== 200 || !sitemapXml.includes('<loc>https://seriescreator.haak3.de/</loc>') || !sitemapXml.includes('hreflang="nl"')) {
+  throw new Error('The sitemap is missing canonical language URLs.');
+}
+const missing = await fetch(new URL('/definitely-not-a-page', baseUrl));
+if (missing.status !== 404 || !(await missing.text()).includes('noindex')) {
+  throw new Error('Unknown URLs must return a noindex HTTP 404.');
+}
+console.log(`ok ${sitemap.status} ${new URL('/sitemap.xml', baseUrl)}`);
+console.log(`ok ${missing.status} ${new URL('/definitely-not-a-page', baseUrl)}`);
 
 const exampleAssetResponse = await fetch(new URL(exampleAssetPath, baseUrl), { redirect: 'follow' });
 if (!exampleAssetResponse.ok) {

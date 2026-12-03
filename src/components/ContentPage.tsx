@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { contentPages, type ContentPath } from '../content';
 import { useTranslation } from '../i18n';
+import { localizedPath, parsePublicRoute } from '../seo/routes';
 
 /**
  * Default-exported and loaded on demand: react-markdown and its remark/micromark
@@ -18,7 +19,7 @@ export default function ContentPage({ pathname }: { pathname: ContentPath }) {
 
   return (
     <main ref={mainRef} id="main-content" tabIndex={-1} className="content-page">
-      <a href="/" className="content-page__back">{t.backToApp}</a>
+      <a href={localizedPath('/', locale)} className="content-page__back">{t.backToApp}</a>
       <div className="markdown-content">
         <h1>{page.title}</h1>
         <ReactMarkdown
@@ -26,7 +27,8 @@ export default function ContentPage({ pathname }: { pathname: ContentPath }) {
           components={{
             a: ({ href, ...props }) => {
               const external = href?.startsWith('https://') || href?.startsWith('http://');
-              return <a href={href} {...props} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} />;
+              const route = href?.startsWith('/') ? parsePublicRoute(new URL(href, window.location.origin).pathname) : null;
+              return <a href={route ? localizedPath(route.path, locale) : href} {...props} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} />;
             },
           }}
         >{page.content}</ReactMarkdown>

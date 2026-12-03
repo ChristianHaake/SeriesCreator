@@ -63,3 +63,5 @@ Check the rights for the specific image and the conditions of the intended use. 
 ### Can results be published?
 
 Only after review and in compliance with personality rights, copyright, and school rules. The app does not provide legal clearance for publishing third-party material.
+
+[Explore classroom projects](/beispiele) · [Start in the editor](/)

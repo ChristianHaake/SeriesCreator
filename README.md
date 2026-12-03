@@ -83,6 +83,7 @@ npm run dev
 | `npm run build:examples` | Importierbare Beispieldateien erzeugen und validieren |
 | `npm test` | Vitest-Tests ausführen |
 | `npm run build` | Produktions-Build nach `dist/` erstellen |
+| `npm run check:seo` | Alle vorgerenderten Sprachseiten, Metadaten, Sitemap und 404 prüfen |
 | `npm run deploy:stage` | Den aktuellen Commit auf `stage.seriescreator.haak3.de` bereitstellen |
 | `npm run smoke:stage` | Stage-Routen, Header und bereitgestellten Commit prüfen |
 | `npm run test:e2e:chromium` | Schnelle Browserprüfung in Chromium |
@@ -103,8 +104,15 @@ npm run smoke:production -- https://example.workers.dev
 - Ziel: Cloudflare Workers Assets
 - Build: `npm run build`
 - Ausgabe: `dist`
-- SPA-Fallback: `single-page-application`
+- Öffentliche HTML-Seiten: Deutsch unter den bisherigen URLs, Englisch/Französisch/Spanisch/Niederländisch unter `/en`, `/fr`, `/es`, `/nl` mit denselben Pfaden
+- Unbekannte Routen: HTTP 404 über `404.html`
 - Runtime-Header: `public/_headers`
+
+Der Build erzeugt 50 indexierbare HTML-Seiten mit Canonical und gegenseitigen
+`hreflang`-Verweisen sowie `sitemap.xml`. `robots.txt` verweist auf die Sitemap.
+Der Stage-Host und Workers-Vorschauversionen erhalten `X-Robots-Tag: noindex`.
+Die sprachgebundene URL bestimmt die Sprache auch bei abweichendem gespeicherten
+Sprachwert. Der Editor bleibt auf der jeweiligen Startseite nutzbar.
 
 Stage wird vom geprüften, sauberen Commit mit `npm run deploy:stage` über die
 Cloudflare-Anmeldung lokal bereitgestellt. `npm run smoke:stage` prüft danach

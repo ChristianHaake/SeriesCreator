@@ -1,7 +1,8 @@
 import { useTranslation } from '../i18n';
+import { localizedPath } from '../seo/routes';
 
 export function AppFooter({ onShowExamples }: { onShowExamples?: () => void }) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   return (
     <footer className="app-footer">
       <div className="app-footer__identity">
@@ -10,17 +11,17 @@ export function AppFooter({ onShowExamples }: { onShowExamples?: () => void }) {
       </div>
       <div className="app-footer__right">
         <nav className="app-footer__nav" aria-label={t.footerNavigation}>
-          <a href="/hilfe">{t.footerHelp}</a>
-          <a href="/beispiele" onClick={(event) => {
+          <a href={localizedPath('/hilfe', locale)}>{t.footerHelp}</a>
+          <a href={localizedPath('/beispiele', locale)} onClick={(event) => {
             if (!onShowExamples || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             onShowExamples();
           }}>{t.footerExamples}</a>
-          <a href="/ueber">{t.footerAbout}</a>
-          <a href="/lehrkraefte">{t.footerTeachers}</a>
-          <a href="/nutzungsbedingungen">{t.footerTerms}</a>
-          <a href="/datenschutz">{t.footerPrivacyPolicy}</a>
-          <a href="/impressum">{t.footerImprint}</a>
+          <a href={localizedPath('/ueber', locale)}>{t.footerAbout}</a>
+          <a href={localizedPath('/lehrkraefte', locale)}>{t.footerTeachers}</a>
+          <a href={localizedPath('/nutzungsbedingungen', locale)}>{t.footerTerms}</a>
+          <a href={localizedPath('/datenschutz', locale)}>{t.footerPrivacyPolicy}</a>
+          <a href={localizedPath('/impressum', locale)}>{t.footerImprint}</a>
           <a
             className="github-link"
             href="https://github.com/ChristianHaake/SeriesCreator"
@@ -36,7 +37,7 @@ export function AppFooter({ onShowExamples }: { onShowExamples?: () => void }) {
         </nav>
         <a
           className="app-footer__coffee"
-          href="/unterstuetzung"
+          href={localizedPath('/unterstuetzung', locale)}
         >
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm-2 5h-2V5h2v3zM4 19h16v2H4z"/>

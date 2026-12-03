@@ -90,3 +90,5 @@ questions liées aux droits sur les images de tiers.
 Seulement après vérification du contenu et dans le respect des droits de la
 personnalité, du droit d’auteur et des règles de droit scolaire. L’application
 n’offre aucune garantie juridique pour la publication de contenus de tiers.
+
+[Voir les projets de classe](/beispiele) · [Ouvrir l’éditeur](/)

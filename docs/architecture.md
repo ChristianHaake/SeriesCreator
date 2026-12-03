@@ -94,10 +94,17 @@ Cloudflare-hosted app origin and Cloudflare Web Analytics endpoints declared in
   explicitly with `npm run deploy:stage` from a clean reviewed commit
 - Build command: `npm run build`
 - Output directory: `dist`
-- SPA fallback: `not_found_handling: "single-page-application"`
+- Public routes: 10 paths in five languages, prerendered to HTML during
+  `npm run build`; existing German paths remain unchanged, other languages use
+  `/en`, `/fr`, `/es` and `/nl` prefixes
+- Route language overrides saved browser preference; client navigation keeps
+  the route and metadata in sync without discarding the local draft
+- Unknown routes: `not_found_handling: "404-page"`, with noindex `404.html`
+- Indexing: per-page canonical and reciprocal hreflang, generated `sitemap.xml`,
+  `robots.txt` sitemap reference; Stage and Workers previews use `X-Robots-Tag: noindex`
 - Security headers: `public/_headers`
-- Stage smoke checks the deployed commit marker, direct content routes and
-  security headers with `npm run smoke:stage`
+- Stage smoke checks the deployed commit marker, prerendered routes, sitemap,
+  HTTP 404, noindex header and security headers with `npm run smoke:stage`
 - Cache policy: HTML and example assets revalidate; fingerprinted build assets are immutable
 
 ## Output safety

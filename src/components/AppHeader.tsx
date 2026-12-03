@@ -7,6 +7,7 @@ import { resourceLimits } from '../domain/constraints';
 import type { ProjectParseError } from '../domain/projectCodec';
 import { parseProjectTextInWorker } from '../domain/projectImport';
 import { BrandLogo } from './BrandLogo';
+import { localizedPath } from '../seo/routes';
 
 export type ProjectImportFailure = ProjectParseError | 'readFailed';
 
@@ -19,6 +20,7 @@ const languageNames = {
 } satisfies Record<Language, string>;
 
 interface Props {
+  isHome?: boolean;
   onExport?: () => void;
   onHtmlExport?: () => void;
   onImportValidated?: (data: ProjectData) => void;
@@ -30,6 +32,7 @@ interface Props {
 }
 
 export function AppHeader({
+  isHome = false,
   onExport,
   onHtmlExport,
   onImportValidated,
@@ -73,9 +76,11 @@ export function AppHeader({
 
   return (
     <header className="app-header">
-      <a href="/" className="brand" aria-label={t.appTitle} aria-describedby="brand-tagline">
+      <a href={localizedPath('/', locale)} className="brand" aria-label={t.appTitle} aria-describedby="brand-tagline">
         <BrandLogo className="brand__logo" />
-        <span id="brand-tagline" className="brand__tagline">{t.appSubtitle}</span>
+        {isHome
+          ? <h1 id="brand-tagline" className="brand__tagline">{t.appSubtitle}</h1>
+          : <span id="brand-tagline" className="brand__tagline">{t.appSubtitle}</span>}
       </a>
 
       <div className="header-meta">
@@ -177,7 +182,7 @@ export function AppHeader({
                 <span>{t.btnPdf}</span>
               </button>
             )}
-            <a href="/lehrkraefte" className="btn-header ui-button" aria-label={t.btnTeachers} title={t.btnTeachers}>
+            <a href={localizedPath('/lehrkraefte', locale)} className="btn-header ui-button" aria-label={t.btnTeachers} title={t.btnTeachers}>
               <GraduationCap size={16} />
               <span>{t.btnTeachers}</span>
             </a>

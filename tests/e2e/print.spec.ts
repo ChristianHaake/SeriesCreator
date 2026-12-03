@@ -41,9 +41,9 @@ const greyFills = (stream: string) =>
     .map((m) => parseFloat(m[1]));
 
 async function printExample(page: import('@playwright/test').Page) {
-  await page.goto('/');
+  await page.goto('/en');
   await clickHeaderAction(page, 'Examples');
-  await page.getByRole('dialog').getByRole('button', { name: 'Use example' }).first().click();
+  await page.getByRole('main').getByRole('button', { name: 'Use example' }).first().click();
   await page.locator('dialog.confirm-dialog').getByRole('button', { name: 'Load example' }).click();
   await expect(page.locator('.streaming-title')).toHaveText('The School Climate Code');
   await expect(page.locator('.episode-card__image').first()).toBeVisible();

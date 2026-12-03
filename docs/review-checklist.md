@@ -29,7 +29,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 ## Accessibility
 
 - [x] Der Kernworkflow ist per nativen Controls und Tastatur bedienbar.
-- [x] Der Beispieldialog hält und restauriert den Fokus und schließt mit Escape.
+- [x] Die Beispiele-Seite besitzt eine Überschrift, einen Hauptbereich und eine zurückführende App-Navigation.
 - [x] Relevante Controls besitzen Namen und Labels.
 - [x] Statusmeldungen werden in einer Live-Region ausgegeben.
 - [x] Episodenreihenfolge besitzt Hoch-/Runter-Steuerung.
@@ -56,6 +56,15 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 - [x] Markdown rendert kein unsicheres Raw HTML.
 - [x] Pflichtseiten sind in Deutsch, Englisch, Französisch, Spanisch und Niederländisch vorhanden; die Rechtstexte warten auf Betreiberprüfung.
 - [ ] Rechtstexte wurden durch den Betreiber final geprüft.
+
+## Search visibility
+
+- [x] 50 öffentliche Sprach-URLs werden mit lesbarem HTML, eigenem Titel, Beschreibung, H1, Canonical, Social-Metadaten und `hreflang` gebaut.
+- [x] Bisherige deutsche URLs bleiben erhalten; unbekannte URLs liefern im lokalen Cloudflare-Server HTTP 404.
+- [x] Sitemap, `robots.txt`-Verweis und Stage-`noindex` sind im Build und lokalem Cloudflare-Server geprüft.
+- [x] Search-Console-Property und Ausgangswerte sind in `docs/seo-search-console.md` dokumentiert.
+- [ ] Produktions-Sitemap in Search Console eingereicht und erfolgreich gelesen.
+- [ ] Ausgewählte Produktions-URLs per URL-Prüfung validiert; Core-Web-Vitals-Bericht nach dem Release geprüft.
 
 ## Engineering and release
 

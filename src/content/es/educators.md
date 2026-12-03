@@ -63,3 +63,5 @@ Compruebe los derechos de uso de la imagen concreta y las condiciones del uso pr
 ### ¿Se pueden publicar los resultados?
 
 Solo tras revisar el contenido y respetar los derechos de la personalidad, los derechos de autor y la normativa escolar. La aplicación no ofrece cobertura jurídica para publicar materiales ajenos.
+
+[Ver proyectos escolares](/beispiele) · [Empezar en el editor](/)

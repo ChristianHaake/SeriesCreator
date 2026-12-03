@@ -11,9 +11,10 @@ import { AppHeader } from './components/AppHeader';
 import type { ProjectImportFailure } from './components/AppHeader';
 import { AppFooter } from './components/AppFooter';
 import { ExampleGallery } from './components/ExampleGallery';
+import { MethodIntro } from './components/MethodIntro';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { useTranslation, type TranslationKey } from './i18n';
-import { contentPages, isContentPath } from './content';
+import { isContentPath } from './content';
 import {
   isProjectFileSizeWithinLimit,
   makeExportBaseName,
@@ -25,6 +26,8 @@ import { exportProjectToHtml } from './domain/exportHtml';
 import { getExampleProjects, type ExampleProjectId } from './domain/exampleProjects';
 import { attachExampleImages } from './domain/exampleImageAssets';
 import { displayCompletion } from './domain/completion';
+import { getSeoMetadata } from './seo/metadata';
+import { languages, localizedPath, parsePublicRoute } from './seo/routes';
 import './index.css';
 
 // Loaded on demand so the markdown renderer stays out of the editor bundle.
@@ -69,8 +72,9 @@ function App() {
   const [activeTab, setActiveTab] = useState<PreviewTab>('EPISODEN');
   const [showPresentation, setShowPresentation] = useState(false);
   const presentationLauncherRef = useRef<HTMLButtonElement>(null);
-  const [showExamples, setShowExamples] = useState(window.location.pathname.replace(/\/+$/, '') === '/beispiele');
-  const [currentPath, setCurrentPath] = useState(window.location.pathname.replace(/\/+$/, "") || "/");
+  const [currentPath, setCurrentPath] = useState(() =>
+    parsePublicRoute(window.location.pathname)?.path ?? (window.location.pathname.replace(/\/+$/, '') || '/'),
+  );
   const [mobilePanel, setMobilePanel] = useState<MobilePanel>('editor');
   // Pending destructive action awaiting confirmation in the dialog.
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
@@ -78,21 +82,17 @@ function App() {
 
   const openExamples = () => {
     if (currentPath !== '/beispiele') {
-      window.history.pushState(null, '', '/beispiele');
+      window.history.pushState(null, '', localizedPath('/beispiele', locale));
       setCurrentPath('/beispiele');
     }
-    setShowExamples(true);
   };
 
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname.replace(/\/+$/, "") || "/";
+      const path = parsePublicRoute(window.location.pathname)?.path
+        ?? (window.location.pathname.replace(/\/+$/, '') || '/');
       setCurrentPath(path);
-      if (path === '/beispiele') setShowExamples(true);
-      else {
-        exampleLoadRevision.current += 1;
-        setShowExamples(false);
-      }
+      if (path !== '/beispiele') exampleLoadRevision.current += 1;
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -108,13 +108,13 @@ function App() {
       const url = new URL(anchor.href);
       if (url.origin !== window.location.origin) return;
       if (url.hash) return;
-      const path = url.pathname.replace(/\/+$/, '') || '/';
-      if (path !== '/' && path !== '/beispiele' && !isContentPath(path)) return;
+      const route = parsePublicRoute(url.pathname);
+      if (!route) return;
       event.preventDefault();
       window.history.pushState(null, '', url.pathname);
-      setCurrentPath(path);
-      setShowExamples(path === '/beispiele');
-      if (path !== '/beispiele') exampleLoadRevision.current += 1;
+      setCurrentPath(route.path);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      if (route.path !== '/beispiele') exampleLoadRevision.current += 1;
     };
     document.addEventListener('click', handleInternalLink);
     return () => document.removeEventListener('click', handleInternalLink);
@@ -122,26 +122,33 @@ function App() {
 
   const closeExamples = () => {
     exampleLoadRevision.current += 1;
-    setShowExamples(false);
     if (currentPath === '/beispiele') {
-      window.history.replaceState(null, '', '/');
+      window.history.replaceState(null, '', localizedPath('/', locale));
       setCurrentPath('/');
     }
   };
 
-  // Keep the tab title on the current page and the description in the current
-  // language. The og:/twitter: tags stay static — social scrapers read the
-  // served HTML and never run this.
+  // Keep client-side navigation aligned with the metadata in prerendered HTML.
   useEffect(() => {
-    const page = isContentPath(currentPath) ? contentPages[locale][currentPath] : null;
-    document.title = page
-      ? `${page.title} · SeriesCreator`
-      : currentPath === '/' ? 'SeriesCreator' : currentPath === '/beispiele'
-        ? `${t.exampleGalleryTitle} · SeriesCreator` : `${t.notFoundTitle} · SeriesCreator`;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', t.metaDescription);
-  }, [currentPath, locale, t.exampleGalleryTitle, t.metaDescription, t.notFoundTitle]);
+    const route = parsePublicRoute(window.location.pathname);
+    const page = route ? getSeoMetadata(locale, route.path) : null;
+    document.title = page?.title ?? `${t.notFoundTitle} · SeriesCreator`;
+    const updateMeta = (selector: string, value: string) =>
+      document.querySelector(selector)?.setAttribute('content', value);
+    updateMeta('meta[name="description"]', page?.description ?? t.notFoundBody);
+    updateMeta('meta[property="og:title"]', document.title);
+    updateMeta('meta[property="og:description"]', page?.description ?? t.notFoundBody);
+    updateMeta('meta[property="og:url"]', route ? `https://seriescreator.haak3.de${localizedPath(route.path, locale)}` : window.location.href);
+    updateMeta('meta[name="twitter:title"]', document.title);
+    updateMeta('meta[name="twitter:description"]', page?.description ?? t.notFoundBody);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical && route) canonical.href = `https://seriescreator.haak3.de${localizedPath(route.path, locale)}`;
+    for (const language of languages) {
+      const alternate = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${language}"]`);
+      if (alternate && route) alternate.href = `https://seriescreator.haak3.de${localizedPath(route.path, language)}`;
+    }
+    updateMeta('meta[name="robots"]', route ? 'index,follow' : 'noindex');
+  }, [currentPath, locale, t.notFoundBody, t.notFoundTitle]);
 
 
   // A saved project that could not be restored is kept under a backup key; say
@@ -306,10 +313,31 @@ function App() {
     );
   }
 
+  if (currentPath === '/beispiele') {
+    return (
+      <div className="app-shell app-shell--content-route">
+        <a className="skip-link" href="#main-content">{t.skipToContent}</a>
+        <AppHeader />
+        <ExampleGallery examples={examples} onChoose={handleExampleChoose} onClose={closeExamples} standalone />
+        {pendingAction && (
+          <ConfirmDialog
+            message={t[pendingAction.messageKey]}
+            confirmLabel={t[pendingAction.confirmLabelKey]}
+            destructive
+            onConfirm={() => { pendingAction.run(); setPendingAction(null); }}
+            onCancel={() => setPendingAction(null)}
+          />
+        )}
+        <AppFooter onShowExamples={openExamples} />
+      </div>
+    );
+  }
+
   return (
     <div className={`app-shell app-shell--mobile-${mobilePanel}`}>
       <a className="skip-link" href="#editor-panel">{t.skipToEditor}</a>
       <AppHeader
+        isHome
         onExport={() => {
           try {
             if (!isProjectFileSizeWithinLimit(data)) {
@@ -359,13 +387,6 @@ function App() {
             setPendingAction(null);
           }}
           onCancel={() => setPendingAction(null)}
-        />
-      )}
-      {showExamples && (
-        <ExampleGallery
-          examples={examples}
-          onChoose={handleExampleChoose}
-          onClose={closeExamples}
         />
       )}
       <div
@@ -434,7 +455,7 @@ function App() {
 
         <section className="streaming-hero" style={{ backgroundImage: data.coverUrl ? `url(${data.coverUrl})` : 'none', backgroundColor: data.coverUrl ? 'transparent' : '#222' }}>
           <div className="streaming-hero-content">
-            <h1 className="streaming-title">{data.title || t.titlePlaceholder}</h1>
+            <h2 className="streaming-title">{data.title || t.titlePlaceholder}</h2>
             
             <div className="streaming-meta">
               <span className="completion-score">{t.completionMeta} {completion}%</span>
@@ -543,6 +564,7 @@ function App() {
             </div>
           )}
         </section>
+        <MethodIntro />
         </main>
       </div>
       <AppFooter onShowExamples={openExamples} />

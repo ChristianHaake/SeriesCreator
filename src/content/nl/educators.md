@@ -78,3 +78,5 @@ Alleen na een inhoudelijke controle en met inachtneming van
 persoonlijkheidsrechten, auteursrecht en de geldende regels voor scholen.
 De app biedt geen juridische bescherming bij publicatie van materiaal van
 anderen.
+
+[Bekijk schoolprojecten](/beispiele) · [Begin in de editor](/)

@@ -1,5 +1,7 @@
 SeriesCreator ist eine digitale Umsetzung der sogenannten "Netflix-Methode". Diese Seite bietet didaktische und rechtliche Hinweise für den Unterrichtseinsatz, ersetzt aber keine Rechtsberatung.
 
+[Schulprojekte ansehen](/beispiele) · [Im Editor starten](/)
+
 ## Die Netflix-Methode
 
 Bei der Netflix-Methode fassen Lernende ein Thema (z.B. eine historische Epoche, die Handlung eines Romans oder einen biologischen Prozess) zusammen, indem sie es als fiktive Streaming-Serie konzipieren. Die Methode fördert Kreativität, analytisches Denken und Medienkompetenz.
