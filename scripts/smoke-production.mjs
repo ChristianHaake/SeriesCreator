@@ -44,9 +44,9 @@ for (const route of routes) {
   if (!response.ok) {
     throw new Error(`${route} returned HTTP ${response.status}`);
   }
+  const html = await response.text();
 
   if (route === '/') {
-    const html = await response.text();
     if (!html.includes('<title>SeriesCreator – Unterrichtsserien planen</title>')) {
       throw new Error('Root document does not identify SeriesCreator.');
     }
@@ -106,6 +106,7 @@ if (!exampleAssetResponse.ok) {
   throw new Error(`${exampleAssetPath} returned HTTP ${exampleAssetResponse.status}`);
 }
 const exampleAssetCacheControl = exampleAssetResponse.headers.get('cache-control');
+await exampleAssetResponse.arrayBuffer();
 if (!exampleAssetCacheControl?.includes('max-age=0') || !exampleAssetCacheControl.includes('must-revalidate')) {
   throw new Error(`${exampleAssetPath} must revalidate instead of serving a stale immutable asset.`);
 }

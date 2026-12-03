@@ -99,6 +99,29 @@ HTTPS proxy forwarding unmodified Stage responses. The Stage artifact and
 security headers were checked directly through Cloudflare. A direct browser
 walkthrough on the public Stage URL remains open.
 
+## SEO Stage candidate (2026-12-04)
+
+- **Source commit:** `9573197` (`Pre-render multilingual SEO pages and sitemap`).
+- **Stage Worker version:** `87c7b175-0a5c-4690-bc11-049670bd03bd`.
+- **Stage smoke:** all ten original German routes, four representative language
+  routes, the sitemap, example asset, security headers, exact commit marker,
+  Stage `X-Robots-Tag: noindex`, and HTTP 404 passed against the public domain.
+- **Stage browser check:** 10 Chromium checks passed on the direct Stage URL,
+  including content accessibility in all five languages, direct language URLs,
+  draft preservation, examples, and 404.
+- **Local verification:** lint, typecheck, example generation, 93 unit tests,
+  build and `check:seo` passed. Chromium and WebKit suites passed; four mobile
+  Chrome checks passed. The local Firefox process stalled before app startup;
+  its behavior awaits CI verification. Two WebKit PDF pixel checks are skipped
+  by design.
+- **Search Console baseline:** the existing verified URL property reported
+  2 indexed pages, 0 excluded pages, 0 clicks and 1 impression over three
+  months. There is no Core Web Vitals field data or submitted sitemap yet;
+  see `docs/seo-search-console.md`.
+
+This Stage candidate supersedes the earlier Stage version listed above. The
+production release gate and manual checks remain open.
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive
