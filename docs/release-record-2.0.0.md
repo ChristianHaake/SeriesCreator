@@ -147,8 +147,12 @@ manual redesign review.
 CI run 106 passed the complete release gate and dependency audit; PR #60 was
 merged to `main`. Subsequent read-only checks found the SEO build already live
 at `https://seriescreator.haak3.de/`. The deployment path and exact time were
-not verified. `npm run smoke:production` passed all checked routes, canonical
-HTML, security headers, sitemap, HTTP 404 and example asset. Stage still sent
+not verified in the initial response check. A later read-only Wrangler query
+showed production Worker version `898bcca8-0699-434d-98c5-00a5424d044d`
+at 100%, with deployment time 2026-12-03 23:33:07 UTC and source `wrangler`;
+the trigger was not independently verified. `npm run smoke:production` passed
+all checked routes, canonical HTML, security headers, sitemap, HTTP 404 and
+example asset. Stage still sent
 `X-Robots-Tag: noindex`; production did not.
 
 The existing Search Console property accepted `/sitemap.xml` with status

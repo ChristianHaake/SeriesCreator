@@ -18,7 +18,10 @@ smoke:production` passed: original and representative language routes returned
 HTTP 200, `/sitemap.xml` listed 50 canonical URLs, and an unknown route
 returned HTTP 404. Production had no `X-Robots-Tag: noindex`; Stage retained it.
 The production deployment mechanism and exact deployment time were not
-verified here.
+verified in the initial response check. A later read-only Wrangler deployment
+query identified production Worker version
+`898bcca8-0699-434d-98c5-00a5424d044d` at 100%, deployed via Wrangler at
+2026-12-03 23:33:07 UTC. The actor or trigger was not independently verified.
 An independent live-response sweep checked all 50 sitemap URLs: every page
 returned HTTP 200 with readable main content, one H1, a title and description,
 a matching canonical and five language alternates in the HTML response.
