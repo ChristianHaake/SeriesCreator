@@ -122,6 +122,26 @@ walkthrough on the public Stage URL remains open.
 This Stage candidate supersedes the earlier Stage version listed above. The
 production release gate and manual checks remain open.
 
+## Audit update and final Stage candidate (2026-12-04)
+
+CI run 104 completed the release gate with 162 browser tests passed and four
+intentional skips, but the dependency audit failed on new advisories affecting
+`cross-spawn`, `minimatch` and Wrangler's `ws` dependency. Commit `7e89188`
+updates the development dependencies and lockfile. Local `npm audit
+--audit-level=low` now reports zero vulnerabilities; lint, typecheck, 93 unit
+tests, build, SEO checks and 14 focused Chromium/WebKit SEO tests passed.
+
+- **Source commit on Stage:** `7e89188`.
+- **Stage Worker version:** `2812dcc0-a4c1-4916-b230-b9a530ff40e0`.
+- **Final Stage smoke:** all routes, sitemap, HTTP 404, security headers,
+  Stage `noindex` and the exact source commit passed.
+- **Final Stage browser check:** language routing, example loading and HTTP 404
+  passed in Chromium on the public Stage domain.
+
+The merge gate is a fresh CI run for the dependency update. Production
+deployment and Search Console sitemap submission remain deferred for the
+manual redesign review.
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive
