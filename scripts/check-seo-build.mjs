@@ -6,9 +6,9 @@ const origin = 'https://seriescreator.haak3.de';
 const sitemapText = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
 const sitemap = new JSDOM(sitemapText, { contentType: 'text/xml' }).window.document;
 const entries = [...sitemap.getElementsByTagName('url')];
-assert.equal(entries.length, 50, 'Sitemap must contain ten routes in five languages');
+assert.equal(entries.length, 55, 'Sitemap must contain eleven routes in five languages');
 const urls = new Set(entries.map((entry) => entry.getElementsByTagName('loc')[0]?.textContent));
-assert.equal(urls.size, 50, 'Sitemap URLs must be unique');
+assert.equal(urls.size, 55, 'Sitemap URLs must be unique');
 
 for (const entry of entries) {
   const url = new URL(entry.getElementsByTagName('loc')[0]?.textContent ?? '');
@@ -35,6 +35,10 @@ for (const entry of entries) {
 
   const sitemapAlternates = [...entry.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link')];
   assert.equal(sitemapAlternates.length, 5, `${path}: sitemap alternates`);
+
+  const beacons = [...document.querySelectorAll('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')];
+  assert.equal(beacons.length, 1, `${path}: Cloudflare Web Analytics beacon must appear exactly once`);
+  assert.equal(beacons[0]?.getAttribute('data-cf-beacon'), '{"token": "757d385c6e494457b186fd68b7e101fa"}', `${path}: beacon token`);
 }
 
 const notFound = new JSDOM(await readFile(new URL('../dist/404.html', import.meta.url), 'utf8')).window.document;

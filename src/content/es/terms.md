@@ -1,3 +1,5 @@
+Esta traducción al español se ha generado con inteligencia artificial. Solo la versión alemana es jurídicamente vinculante: [Nutzungsbedingungen (alemán)](/nutzungsbedingungen?lang=de).
+
 ## Finalidad educativa
 
 SeriesCreator permite planificar y presentar temas de clase en forma de

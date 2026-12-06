@@ -98,6 +98,7 @@ export const en: Record<TranslationKey, string> = {
   footerTerms: "Terms of use",
   footerGitHub: "SeriesCreator: source code on GitHub",
   footerHelp: "Help",
+  footerContact: "Contact",
   footerAbout: "About",
   footerTeachers: "Teachers",
   footerPrivacyPolicy: "Privacy Policy",

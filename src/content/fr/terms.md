@@ -1,3 +1,5 @@
+Cette traduction française a été générée par une intelligence artificielle. Seule la version allemande fait foi : [Nutzungsbedingungen (allemand)](/nutzungsbedingungen?lang=de).
+
 ## Finalité pédagogique
 
 SeriesCreator permet de scénariser et de présenter des sujets de cours sous

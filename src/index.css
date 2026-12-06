@@ -1,10 +1,30 @@
 :root {
   /* haak3 shell tokens; the streaming preview keeps its own dark palette. */
+  --app-bg: #f4f2ef;
+  --surface: #ffffff;
+  --surface-subtle: #f8f6f3;
+  --text: #24211e;
+  --text-muted: #645c53;
+  --border: #dfdad4;
+  --control-border: #887b6b;
   --brand: #ff9000;
   --on-brand: #24211e;
+  --primary: #b84a00;
   --brand-primary: #b84a00;
   --primary-hover: #943900;
   --primary-soft: #fff0df;
+  --link: #b84a00;
+  --success: #176b3a;
+  --success-soft: #edfbf2;
+  --warning: #5f4700;
+  --warning-soft: #fff8e8;
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --focus: #943900;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-soft: 0 18px 45px rgb(36 33 30 / 8%);
   
   /* Light mode tokens (Editor area) */
   --color-bg-workspace: #f4f2ef;
@@ -958,6 +978,51 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   text-decoration: none;
 }
 
+.markdown-content a.support-page__coffee,
+.markdown-content a.support-page__coffee:hover {
+  align-items: center;
+  background: var(--brand-primary);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.markdown-content a.support-page__coffee:hover {
+  background: var(--primary-hover);
+}
+
+.markdown-content a.contact-social-link {
+  align-items: center;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  display: inline-flex;
+  font-weight: 600;
+  gap: 0.5rem;
+  margin-block: 0.2rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.85rem;
+  text-decoration: none;
+}
+
+.markdown-content a.contact-social-link:hover {
+  background: var(--color-surface);
+  border-color: var(--link-on-surface);
+}
+
+.markdown-content a.support-page__coffee:focus-visible,
+.markdown-content a.contact-social-link:focus-visible {
+  outline: 3px solid var(--primary-hover);
+  outline-offset: 2px;
+}
+
 .markdown-content strong {
   font-weight: 700;
 }
@@ -1284,6 +1349,13 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
 
 /* App Footer */
 .app-footer {
+  --border-color: var(--color-border);
+  --color-bg: var(--color-bg-workspace);
+  --color-surface: var(--color-bg-surface);
+  --color-text: var(--color-text-primary);
+  --color-text-muted: var(--color-text-secondary);
+  --link-on-surface: var(--brand-primary);
+  color-scheme: light;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2010,6 +2082,12 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
 /* Confirmation / rename dialog. Uses the native <dialog>, so the backdrop,
    focus trap and Escape handling come from the platform. */
 .confirm-dialog {
+  --border-color: var(--color-border);
+  --color-bg: var(--color-bg-workspace);
+  --color-surface: var(--color-bg-surface);
+  --color-text: var(--color-text-primary);
+  --color-text-muted: var(--color-text-secondary);
+  color-scheme: light;
   margin: auto;
   background: var(--color-surface);
   border: 1px solid var(--border-color);
@@ -2020,14 +2098,43 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   padding: 1.5rem;
 }
 
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 .confirm-dialog::backdrop {
   background: rgb(15 17 22 / 55%);
 }
 
+.confirm-dialog h2,
 .confirm-dialog__message {
   font-size: 1.02rem;
+  font-weight: 650;
   margin-bottom: 1.1rem;
   text-wrap: pretty;
+}
+
+.confirm-dialog [data-creator-dialog-actions] > button:not(.ui-button) {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--color-text);
+  display: inline-flex;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+}
+
+.confirm-dialog [data-creator-dialog-actions] > button:not(.ui-button):hover {
+  background: var(--color-bg);
 }
 
 .confirm-dialog__input {

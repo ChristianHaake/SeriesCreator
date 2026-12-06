@@ -1,3 +1,5 @@
+Esta traducción al español se ha generado con inteligencia artificial. Solo la versión alemana es jurídicamente vinculante: [Impressum (alemán)](/impressum?lang=de).
+
 ## Datos conforme al § 5 de la DDG
 
 Christian Haake\

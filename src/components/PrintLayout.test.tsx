@@ -63,4 +63,24 @@ describe('PrintLayout', () => {
     expect(screen.getByText('No sources entered yet.')).toBeInTheDocument();
     expect(screen.queryByText('Custom Section')).not.toBeInTheDocument();
   });
+
+  it('preserves season headings and per-season episode numbering in multi-season projects', () => {
+    render(
+      <PrintLayout
+        data={{
+          ...initialProjectData,
+          seasons: [
+            { id: 's1', title: 'Season 1: Causes', episodes: [{ id: 'e1', title: 'First Spark', summary: 'One' }] },
+            { id: 's2', title: 'Season 2: Consequences', episodes: [{ id: 'e2', title: 'Aftermath', summary: 'Two' }] },
+          ],
+        }}
+        {...labels}
+      />,
+    );
+
+    expect(screen.getByText('Season 1: Causes')).toBeInTheDocument();
+    expect(screen.getByText('Season 2: Consequences')).toBeInTheDocument();
+    expect(screen.getByText('1. First Spark')).toBeInTheDocument();
+    expect(screen.getByText('1. Aftermath')).toBeInTheDocument();
+  });
 });

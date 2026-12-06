@@ -1,7 +1,8 @@
+import { CreatorHeader, CreatorLanguageMenu } from '../creator/CreatorShell';
 import React, { useRef, useState } from 'react';
 import { CheckCircle2, MoreHorizontal, Download, FileText, GraduationCap, Trash2, Upload, Printer } from "lucide-react";
 import type { ProjectData } from "../types";
-import { useTranslation, type Language } from "../i18n";
+import { useTranslation } from "../i18n";
 import { PROJECT_FILE_EXTENSION } from '../domain/projectCodec';
 import { resourceLimits } from '../domain/constraints';
 import type { ProjectParseError } from '../domain/projectCodec';
@@ -11,16 +12,9 @@ import { localizedPath } from '../seo/routes';
 
 export type ProjectImportFailure = ProjectParseError | 'readFailed';
 
-const languageNames = {
-  de: 'Deutsch',
-  en: 'English',
-  fr: 'Français',
-  es: 'Español',
-  nl: 'Nederlands',
-} satisfies Record<Language, string>;
-
 interface Props {
   isHome?: boolean;
+  dialogTriggerRef?: React.RefObject<HTMLElement | null>;
   onExport?: () => void;
   onHtmlExport?: () => void;
   onImportValidated?: (data: ProjectData) => void;
@@ -33,6 +27,7 @@ interface Props {
 
 export function AppHeader({
   isHome = false,
+  dialogTriggerRef,
   onExport,
   onHtmlExport,
   onImportValidated,
@@ -75,127 +70,149 @@ export function AppHeader({
   };
 
   return (
-    <header className="app-header">
-      <a href={localizedPath('/', locale)} className="brand" aria-label={t.appTitle} aria-describedby="brand-tagline">
-        <BrandLogo className="brand__logo" />
-        {isHome
-          ? <h1 id="brand-tagline" className="brand__tagline">{t.appSubtitle}</h1>
-          : <span id="brand-tagline" className="brand__tagline">{t.appSubtitle}</span>}
-      </a>
+    <CreatorHeader
+      className="app-header"
+      identity={
+        <a href={localizedPath('/', locale)} className="brand">
+          <BrandLogo className="brand__logo" label={t.appTitle} />
+          {isHome
+            ? <h1 className="brand__tagline">{t.appSubtitle}</h1>
+            : <span className="brand__tagline">{t.appSubtitle}</span>}
+        </a>
+      }
+      controls={
+        <div className="header-meta">
+          <div className="header-meta__top">
+            <CreatorLanguageMenu
+              value={locale}
+              onChange={setLocale}
+              languages={['de', 'en', 'fr', 'es', 'nl']}
+              label={t.languageLabel}
+              selectClassName="language-switcher"
+            />
 
-      <div className="header-meta">
-        <div className="header-meta__top">
-          <select
-            className="language-switcher"
-            aria-label={t.languageLabel}
-            value={locale}
-            onChange={(event) => setLocale(event.currentTarget.value as Language)}
-          >
-            {Object.entries(languageNames).map(([language, name]) => (
-              <option key={language} value={language} lang={language}>{name}</option>
-            ))}
-          </select>
+            <span className="local-badge">
+              <CheckCircle2 aria-hidden="true" size={16} strokeWidth={2.5} />
+              <span>{t.localProcessing}</span>
+            </span>
+          </div>
 
-          <span className="local-badge">
-            <CheckCircle2 aria-hidden="true" size={16} strokeWidth={2.5} />
-            <span>{t.localProcessing}</span>
-          </span>
-        </div>
+          <div className="app-header__controls" role="toolbar" aria-label={t.headerActionsLabel}>
+            {/* Save stays out of the menu: this app has no accounts and no server
+                copy, so the action that preserves work must never be buried. */}
+            {onExport && (
+              <button type="button" className="btn-header ui-button ui-button--primary" onClick={onExport} aria-label={t.btnSave} title={t.btnSave}>
+                <Download size={16} />
+                <span>{t.btnSave}</span>
+              </button>
+            )}
 
-        <div className="app-header__controls" role="toolbar" aria-label={t.headerActionsLabel}>
-          {/* Save stays out of the menu: this app has no accounts and no server
-              copy, so the action that preserves work must never be buried. */}
-          {onExport && (
-            <button type="button" className="btn-header ui-button ui-button--primary" onClick={onExport} aria-label={t.btnSave} title={t.btnSave}>
-              <Download size={16} />
-              <span>{t.btnSave}</span>
+            <button
+              type="button"
+              className="btn-header ui-button header-actions__toggle"
+              popoverTarget="header-actions-menu"
+              aria-label={t.moreActions}
+              title={t.moreActions}
+            >
+              <MoreHorizontal size={16} />
             </button>
-          )}
 
-          <button
-            type="button"
-            className="btn-header ui-button header-actions__toggle"
-            popoverTarget="header-actions-menu"
-            aria-label={t.moreActions}
-            title={t.moreActions}
-          >
-            <MoreHorizontal size={16} />
-          </button>
-
-          {/* A native popover: Escape, light dismiss and top-layer stacking come
-              from the platform. On wide viewports CSS renders it inline instead,
-              so the desktop toolbar is unchanged and the toggle is hidden. */}
-          <div
-            id="header-actions-menu"
-            popover="auto"
-            className="header-actions__menu"
-            // Choosing an action should dismiss the menu; a popover does not
-            // close itself when something inside it is activated, so the
-            // gallery would otherwise open behind an open menu.
-            onClick={(event) => {
-              if ((event.target as HTMLElement).closest('button, a')) {
-                event.currentTarget.hidePopover();
-              }
-            }}
-          >
-            {onImportValidated && (
-              <>
+            {/* A native popover: Escape, light dismiss and top-layer stacking come
+                from the platform. On wide viewports CSS renders it inline instead,
+                so the desktop toolbar is unchanged and the toggle is hidden. */}
+            <div
+              id="header-actions-menu"
+              popover="auto"
+              className="header-actions__menu"
+              // Choosing an action should dismiss the menu; a popover does not
+              // close itself when something inside it is activated, so the
+              // gallery would otherwise open behind an open menu.
+              onClick={(event) => {
+                if ((event.target as HTMLElement).closest('button, a')) {
+                  event.currentTarget.hidePopover();
+                }
+              }}
+            >
+              {onImportValidated && (
+                <>
+                  <button
+                    type="button"
+                    className="btn-header ui-button"
+                    onClick={(event) => {
+                      if (dialogTriggerRef) dialogTriggerRef.current = event.currentTarget;
+                      importInputRef.current?.click();
+                    }}
+                    aria-label={t.btnLoad}
+                    title={t.btnLoad}
+                    disabled={isImporting}
+                    aria-busy={isImporting || undefined}
+                  >
+                    <Upload size={16} />
+                    <span>{t.btnLoad}</span>
+                  </button>
+                  <input
+                    ref={importInputRef}
+                    type="file"
+                    accept={`.${PROJECT_FILE_EXTENSION},.json,application/json`}
+                    className="visually-hidden"
+                    aria-label={t.btnLoad}
+                    tabIndex={-1}
+                    onChange={handleFileUpload}
+                    disabled={isImporting}
+                  />
+                </>
+              )}
+              {onShowExamples && (
                 <button
                   type="button"
                   className="btn-header ui-button"
-                  onClick={() => importInputRef.current?.click()}
-                  aria-label={t.btnLoad}
-                  title={t.btnLoad}
-                  disabled={isImporting}
-                  aria-busy={isImporting || undefined}
+                  onClick={(event) => {
+                    if (dialogTriggerRef) dialogTriggerRef.current = event.currentTarget;
+                    onShowExamples();
+                  }}
+                  aria-label={t.btnExamples}
+                  title={t.btnExamples}
                 >
-                  <Upload size={16} />
-                  <span>{t.btnLoad}</span>
+                  <FileText size={16} />
+                  <span>{t.btnExamples}</span>
                 </button>
-                <input
-                  ref={importInputRef}
-                  type="file"
-                  accept={`.${PROJECT_FILE_EXTENSION},.json,application/json`}
-                  className="visually-hidden"
-                  aria-label={t.btnLoad}
-                  tabIndex={-1}
-                  onChange={handleFileUpload}
-                  disabled={isImporting}
-                />
-              </>
-            )}
-            {onShowExamples && (
-              <button type="button" className="btn-header ui-button" onClick={onShowExamples} aria-label={t.btnExamples} title={t.btnExamples}>
-                <FileText size={16} />
-                <span>{t.btnExamples}</span>
-              </button>
-            )}
-            {onHtmlExport && (
-              <button type="button" className="btn-header ui-button" onClick={onHtmlExport} aria-label={t.btnHtml} title={t.btnHtml}>
-                <Download size={16} />
-                <span>{t.btnHtml}</span>
-              </button>
-            )}
-            {onPrint && (
-              <button type="button" className="btn-header ui-button" onClick={onPrint} aria-label={t.btnPdf} title={t.btnPdf}>
-                <Printer size={16} />
-                <span>{t.btnPdf}</span>
-              </button>
-            )}
-            <a href={localizedPath('/lehrkraefte', locale)} className="btn-header ui-button" aria-label={t.btnTeachers} title={t.btnTeachers}>
-              <GraduationCap size={16} />
-              <span>{t.btnTeachers}</span>
-            </a>
-            {/* Destructive, so it sits last rather than first as it did before. */}
-            {onReset && (
-              <button type="button" className="btn-header ui-button ui-button--danger" onClick={onReset} aria-label={t.btnReset} title={t.btnReset}>
-                <Trash2 size={16} />
-                <span>{t.btnReset}</span>
-              </button>
-            )}
+              )}
+              {onHtmlExport && (
+                <button type="button" className="btn-header ui-button" onClick={onHtmlExport} aria-label={t.btnHtml} title={t.btnHtml}>
+                  <Download size={16} />
+                  <span>{t.btnHtml}</span>
+                </button>
+              )}
+              {onPrint && (
+                <button type="button" className="btn-header ui-button" onClick={onPrint} aria-label={t.btnPdf} title={t.btnPdf}>
+                  <Printer size={16} />
+                  <span>{t.btnPdf}</span>
+                </button>
+              )}
+              <a href={localizedPath('/lehrkraefte', locale)} className="btn-header ui-button" aria-label={t.btnTeachers} title={t.btnTeachers}>
+                <GraduationCap size={16} />
+                <span>{t.btnTeachers}</span>
+              </a>
+              {/* Destructive, so it sits last rather than first as it did before. */}
+              {onReset && (
+                <button
+                  type="button"
+                  className="btn-header ui-button ui-button--danger"
+                  onClick={(event) => {
+                    if (dialogTriggerRef) dialogTriggerRef.current = event.currentTarget;
+                    onReset();
+                  }}
+                  aria-label={t.btnReset}
+                  title={t.btnReset}
+                >
+                  <Trash2 size={16} />
+                  <span>{t.btnReset}</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      }
+    />
   );
 }

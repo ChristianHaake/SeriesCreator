@@ -1,3 +1,5 @@
+Esta traducción al español se ha generado con inteligencia artificial. Solo la versión alemana es jurídicamente vinculante: [Datenschutz (alemán)](/datenschutz?lang=de).
+
 Fecha de actualización: 9 de noviembre de 2026
 
 ## 1. Responsable del tratamiento
@@ -101,4 +103,4 @@ presentar una reclamación ante una autoridad de control en materia de
 protección de datos.
 
 Las solicitudes pueden enviarse a
-[christianhaake@gmail.com](mailto:christianhaake@gmail.com).
+[apps@haak3.de](mailto:apps@haak3.de).

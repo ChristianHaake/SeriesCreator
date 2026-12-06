@@ -1,24 +1,18 @@
-SeriesCreator ist kostenlos und ohne Konto nutzbar. Finanzielle Beiträge sind
-freiwillig und schalten keine zusätzlichen Funktionen frei.
-
-## Wofür Beiträge helfen
-
-Beiträge unterstützen den Betrieb der Website sowie Wartung, Fehlerbehebung und
-Tests für unterschiedliche Browser und barrierearme Bedienung.
+Unterrichtsthemen als fiktive Serien planen und präsentieren. SeriesCreator ist kostenlos und ohne Konto nutzbar; freiwillige Beiträge schalten keine zusätzlichen Funktionen frei.
 
 [SeriesCreator über Buy Me a Coffee unterstützen](https://buymeacoffee.com/haake)
 
-Der Link führt zu einem externen Anbieter. Vor dem Anklicken werden keine Daten
-an Buy Me a Coffee übertragen. Nach dem Öffnen gelten dessen eigene
-[Datenschutzhinweise](https://www.buymeacoffee.com/privacy-policy).
+Der Link öffnet Buy Me a Coffee in einem neuen Tab. Vor dem Anklicken werden keine Daten an den Anbieter übertragen. Nach dem Öffnen gelten dessen eigene [Datenschutzhinweise](https://www.buymeacoffee.com/privacy-policy).
+
+## Wofür Beiträge helfen
+
+Beiträge unterstützen den Betrieb der Website sowie Wartung, Fehlerbehebung und Tests für unterschiedliche Browser und barrierearme Bedienung.
 
 ## Ohne Geld helfen
 
-Du kannst [Fehler auf GitHub melden](https://github.com/ChristianHaake/SeriesCreator/issues),
-Verbesserungen vorschlagen oder das Projekt mit anderen Lehrkräften teilen.
-Beschreibe bei Fehlermeldungen Browser und Arbeitsschritte. Veröffentliche dabei
-keine personenbezogenen Daten aus Schulprojekten.
+- [Fehler melden](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Funktion vorschlagen](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
 
-Für Fehlerberichte und Funktionsideen erreichst du uns auch unter
-[apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
-Sende keine Projektinhalte oder personenbezogenen Daten mit.
+Die Formulare öffnen sich in einem neuen Tab. Gib dort keine Projektinhalte oder personenbezogenen Daten aus Schulprojekten ein.
+
+Für allgemeine Fragen erreichst du uns unter [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback). Du kannst das Projekt auch mit anderen Lehrkräften teilen oder [auf GitHub mitwirken](https://github.com/ChristianHaake/SeriesCreator/issues).

@@ -1,3 +1,5 @@
+Deze Nederlandse vertaling is door AI gemaakt. Alleen de Duitse versie is juridisch bindend: [Datenschutz (Duits)](/datenschutz?lang=de).
+
 Stand per 9 november 2026
 
 ## 1. Verwerkingsverantwoordelijke
@@ -95,4 +97,4 @@ en bezwaar. Ook hebben zij het recht een klacht in te dienen bij een
 toezichthoudende autoriteit voor gegevensbescherming.
 
 Verzoeken kunnen worden gericht aan
-[christianhaake@gmail.com](mailto:christianhaake@gmail.com).
+[apps@haak3.de](mailto:apps@haak3.de).

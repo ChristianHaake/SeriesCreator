@@ -62,6 +62,9 @@ n’a pas été autorisée.
 
 ## Signaler un problème ou proposer une idée
 
-Écrivez à [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
+- [Signaler une erreur](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Proposer une fonctionnalité](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Pour toute question générale ou relative à la confidentialité, écrivez à [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
 Indiquez votre navigateur et les étapes suivies, sans envoyer de contenu de
 projet ni de données personnelles.

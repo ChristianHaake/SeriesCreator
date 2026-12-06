@@ -53,6 +53,9 @@ personenbezogenen Daten oder nicht freigegebenen Materialien hoch.
 
 ## Fehler melden und Ideen vorschlagen
 
-Schreibe an [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
+- [Fehler melden](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Funktion vorschlagen](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Für allgemeine und Datenschutzanfragen schreibe an [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
 Nenne Browser und Arbeitsschritte, aber sende keine Projektinhalte oder
 personenbezogenen Daten mit.

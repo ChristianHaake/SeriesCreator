@@ -36,7 +36,6 @@ export const PrintLayout = React.memo(function PrintLayout({
   sourcesLabel,
   noSourcesLabel,
 }: Props) {
-  const allEpisodes = data.seasons.flatMap(s => s.episodes);
   const completion = displayCompletion(data);
 
   return (
@@ -82,43 +81,50 @@ export const PrintLayout = React.memo(function PrintLayout({
         </div>
       </div>
 
-      {/* Episodes Grid */}
+      {/* Episodes grouped by season */}
       <h2 style={{ fontSize: '48px', borderBottom: '4px solid #fb923c', display: 'inline-block', paddingBottom: '10px', marginBottom: '40px' }}>{episodesLabel}</h2>
-      
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '40px' }}>
-        {allEpisodes.map((ep, index) => (
-          <div key={ep.id} data-print-episode style={{ display: 'flex', gap: '20px', backgroundColor: '#222', padding: '20px', borderRadius: '8px' }}>
-            <div style={{ width: '200px', height: '112px', flexShrink: 0, backgroundColor: '#333', borderRadius: '4px', overflow: 'hidden', position: 'relative' }}>
-              {ep.thumbnailUrl ? (
-                <img src={ep.thumbnailUrl} alt={ep.altText || ep.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              ) : (
-                <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666' }}>{noImageLabel}</div>
-              )}
-            </div>
-            <div>
-              <h3 style={{ fontSize: '28px', margin: '0 0 10px 0' }}>{index + 1}. {ep.title}</h3>
-              <p style={{ fontSize: '20px', color: '#a3a3a3', margin: 0, lineHeight: '1.4' }}>{ep.summary}</p>
-              {ep.learningDepth && (
-                <section style={{ marginTop: '16px' }}>
-                  <h4 style={{ fontSize: '18px', margin: '0 0 6px', color: '#fb923c' }}>{episodeLearningDepthLabel}</h4>
-                  <p style={{ fontSize: '18px', color: '#d4d4d4', margin: 0, lineHeight: '1.4', whiteSpace: 'pre-wrap' }}>{ep.learningDepth}</p>
-                </section>
-              )}
-              {ep.contentBlocks?.map((block) => block.type === 'text' ? (
-                <section key={block.id} style={{ marginTop: '16px' }}>
-                  {block.title && <h4 style={{ fontSize: '18px', margin: '0 0 6px', color: '#fb923c' }}>{block.title}</h4>}
-                  <p style={{ fontSize: '18px', color: '#d4d4d4', margin: 0, lineHeight: '1.4', whiteSpace: 'pre-wrap' }}>{block.body}</p>
-                </section>
-              ) : (
-                <figure key={block.id} style={{ margin: '16px 0 0' }}>
-                  <img src={block.imageUrl} alt={block.altText} style={{ borderRadius: '4px', display: 'block', maxWidth: '100%' }} />
-                  {block.caption && <figcaption style={{ color: '#d4d4d4', fontSize: '16px', marginTop: '6px' }}>{block.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
+
+      {data.seasons.map((season, seasonIndex) => (
+        <section key={season.id} data-print-season style={{ marginBottom: seasonIndex < data.seasons.length - 1 ? '48px' : 0 }}>
+          {season.title && (
+            <h3 style={{ fontSize: '34px', color: '#fb923c', margin: '0 0 24px 0' }}>{season.title}</h3>
+          )}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '40px' }}>
+            {season.episodes.map((ep, index) => (
+              <div key={ep.id} data-print-episode style={{ display: 'flex', gap: '20px', backgroundColor: '#222', padding: '20px', borderRadius: '8px' }}>
+                <div style={{ width: '200px', height: '112px', flexShrink: 0, backgroundColor: '#333', borderRadius: '4px', overflow: 'hidden', position: 'relative' }}>
+                  {ep.thumbnailUrl ? (
+                    <img src={ep.thumbnailUrl} alt={ep.altText || ep.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666' }}>{noImageLabel}</div>
+                  )}
+                </div>
+                <div>
+                  <h4 style={{ fontSize: '28px', margin: '0 0 10px 0' }}>{index + 1}. {ep.title}</h4>
+                  <p style={{ fontSize: '20px', color: '#a3a3a3', margin: 0, lineHeight: '1.4' }}>{ep.summary}</p>
+                  {ep.learningDepth && (
+                    <section style={{ marginTop: '16px' }}>
+                      <h5 style={{ fontSize: '18px', margin: '0 0 6px', color: '#fb923c' }}>{episodeLearningDepthLabel}</h5>
+                      <p style={{ fontSize: '18px', color: '#d4d4d4', margin: 0, lineHeight: '1.4', whiteSpace: 'pre-wrap' }}>{ep.learningDepth}</p>
+                    </section>
+                  )}
+                  {ep.contentBlocks?.map((block) => block.type === 'text' ? (
+                    <section key={block.id} style={{ marginTop: '16px' }}>
+                      {block.title && <h5 style={{ fontSize: '18px', margin: '0 0 6px', color: '#fb923c' }}>{block.title}</h5>}
+                      <p style={{ fontSize: '18px', color: '#d4d4d4', margin: 0, lineHeight: '1.4', whiteSpace: 'pre-wrap' }}>{block.body}</p>
+                    </section>
+                  ) : (
+                    <figure key={block.id} style={{ margin: '16px 0 0' }}>
+                      <img src={block.imageUrl} alt={block.altText} style={{ borderRadius: '4px', display: 'block', maxWidth: '100%' }} />
+                      {block.caption && <figcaption style={{ color: '#d4d4d4', fontSize: '16px', marginTop: '6px' }}>{block.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </section>
+      ))}
 
       {/* Details: reflection, optional custom section, sources — mirrors exportHtml */}
       <section data-print-section style={{ marginTop: '60px' }}>

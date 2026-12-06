@@ -108,7 +108,7 @@ npm run smoke:production -- https://example.workers.dev
 - Unbekannte Routen: HTTP 404 über `404.html`
 - Runtime-Header: `public/_headers`
 
-Der Build erzeugt 50 indexierbare HTML-Seiten mit Canonical und gegenseitigen
+Der Build erzeugt 55 indexierbare HTML-Seiten mit Canonical und gegenseitigen
 `hreflang`-Verweisen sowie `sitemap.xml`. `robots.txt` verweist auf die Sitemap.
 Der Stage-Host und Workers-Vorschauversionen erhalten `X-Robots-Tag: noindex`.
 Die sprachgebundene URL bestimmt die Sprache auch bei abweichendem gespeicherten
@@ -141,6 +141,7 @@ Zielbrowser-, Screenreader-, Rechts- und Endgeräteprüfungen bleiben getrennt i
 - [Projektdateiformat](docs/project-file-format.md)
 - [Release-Review](docs/review-checklist.md)
 - [Standard-Konformität](docs/standard-conformance.md)
+- [Gemeinsame Creator-Abnahme](docs/creator/abnahme.md)
 - [Changelog](CHANGELOG.md)
 
 ## Lizenz

@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { CreatorDialog } from '../creator/CreatorShell';
 import { useTranslation } from '../i18n';
 
 interface Props {
   /** The question to answer. */
   message: string;
+  returnFocus: React.RefObject<HTMLElement | null>;
   /** Present for a rename-style prompt; omit for a plain confirmation. */
   defaultValue?: string;
   /** Label for the affirmative button; falls back to a generic confirm. */
@@ -14,13 +16,9 @@ interface Props {
   onCancel: () => void;
 }
 
-/**
- * Built on the native <dialog> element, which supplies the focus trap, Escape
- * handling, inert background and top-layer stacking that a hand-rolled modal
- * has to reimplement.
- */
 export function ConfirmDialog({
   message,
+  returnFocus,
   defaultValue,
   confirmLabel,
   destructive,
@@ -28,44 +26,51 @@ export function ConfirmDialog({
   onCancel,
 }: Props) {
   const { t } = useTranslation();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const isPrompt = defaultValue !== undefined;
   const [value, setValue] = useState(defaultValue ?? '');
+  const input = useRef<HTMLInputElement>(null);
+  const formId = useId();
+  const isPrompt = defaultValue !== undefined;
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog?.isConnected || dialog.open) return;
-    dialog.showModal();
-    if (isPrompt) inputRef.current?.select();
+    if (isPrompt) input.current?.select();
   }, [isPrompt]);
 
+  const confirm = () => {
+    if (isPrompt && !value.trim()) {
+      input.current?.focus();
+      return;
+    }
+    onConfirm(value.trim());
+  };
+
   return (
-    <dialog
-      ref={dialogRef}
+    <CreatorDialog
+      open
+      returnFocus={returnFocus}
+      title={message}
       className="confirm-dialog"
-      aria-labelledby="confirm-dialog-message"
-      // Fires for Escape and for form method="dialog" alike.
       onCancel={onCancel}
-      onClose={onCancel}
+      cancelLabel={t.btnCancel}
+      actions={
+        <button
+          type="submit"
+          form={formId}
+          className={`ui-button${destructive ? ' ui-button--danger' : ''}`}
+        >
+          {confirmLabel ?? t.btnConfirm}
+        </button>
+      }
     >
       <form
-        method="dialog"
+        id={formId}
         onSubmit={(event) => {
-          // A prompt must not submit an empty name.
-          if (isPrompt && value.trim() === '') {
-            event.preventDefault();
-            inputRef.current?.focus();
-            return;
-          }
-          onConfirm(value.trim());
+          event.preventDefault();
+          confirm();
         }}
       >
-        <p id="confirm-dialog-message" className="confirm-dialog__message">{message}</p>
-
         {isPrompt && (
           <input
-            ref={inputRef}
+            ref={input}
             type="text"
             className="confirm-dialog__input"
             aria-label={message}
@@ -73,19 +78,7 @@ export function ConfirmDialog({
             onChange={(event) => setValue(event.target.value)}
           />
         )}
-
-        <div className="confirm-dialog__actions">
-          <button type="button" className="ui-button" onClick={onCancel}>
-            {t.btnCancel}
-          </button>
-          <button
-            type="submit"
-            className={`ui-button${destructive ? ' ui-button--danger' : ''}`}
-          >
-            {confirmLabel ?? t.btnConfirm}
-          </button>
-        </div>
       </form>
-    </dialog>
+    </CreatorDialog>
   );
 }

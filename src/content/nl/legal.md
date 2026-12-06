@@ -1,3 +1,5 @@
+Deze Nederlandse vertaling is door AI gemaakt. Alleen de Duitse versie is juridisch bindend: [Impressum (Duits)](/impressum?lang=de).
+
 ## Gegevens overeenkomstig § 5 DDG
 
 Christian Haake\
