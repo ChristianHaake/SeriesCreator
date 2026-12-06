@@ -162,7 +162,7 @@ report still reflected the pre-release crawl; Core Web Vitals had insufficient
 real-user data. Exact results and the delayed follow-up are in
 `docs/seo-search-console.md`.
 
-## Creator reference, contact, legal notices and print parity (2026-12-05)
+## Creator reference, contact, legal notices and print parity (2026-12-05 / 2026-12-06)
 
 On top of `main` (`a5f5f03`), the checkout integrates the pinned shared Creator
 reference from `Agent-Memory` (`d6d65ec5191edf233e68509419dbc42289eadfc2`,
@@ -195,6 +195,13 @@ vulnerabilities) passed. Playwright passed 118 browser tests across Chromium,
 WebKit and Mobile Chrome (2 WebKit CDP print checks skipped by design). Local
 Firefox remains subject to the previously documented macOS `plugin-container.app`
 startup restriction and requires CI verification.
+
+Stage and CI verification for PR #66:
+
+- **Source commit on Stage:** `78a09a3233d117068ac563725e638cbdce99c4f1` (`seriescreator-stage`, Worker version `f423482d-fc89-451f-8d9b-cc3aded8d48c` at `https://stage.seriescreator.haak3.de/`).
+- **Stage smoke (`smoke:stage`):** passed for all 11 German routes (including `/kontakt`), representative language routes (`/en`, `/fr/lehrkraefte`, `/es/beispiele`, `/nl/hilfe`), `sitemap.xml`, HTTP 404, example asset, security headers, `X-Robots-Tag: noindex`, and commit marker.
+- **Stage browser E2E:** 117 passed, 2 skipped (WebKit CDP print checks) in the full Chromium/WebKit/Mobile Chrome run against `https://stage.seriescreator.haak3.de/`, plus 1/1 passed on immediate re-run of `tests/e2e/accessibility.spec.ts:101` (WebKit) after a transient 30s `page.goto('/en')` network timeout.
+- **GitHub Actions CI (`47681974054`):** passed in 7m 44s (`174 passed, 4 skipped` across Chromium, Firefox, WebKit, and Mobile Chrome, plus `npm audit --audit-level=low` with 0 vulnerabilities).
 
 ## Manual checks
 
