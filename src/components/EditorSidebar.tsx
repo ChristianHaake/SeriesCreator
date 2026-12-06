@@ -35,7 +35,7 @@ const GENRE_OPTIONS: Record<Language, string[]> = {
   nl: ['Documentaire', 'Uitlegvideo', 'Korte film', 'Reportage', 'Nieuws', 'Interview', 'Hoorspel', 'Podcast', 'Animatie', 'Stop motion', 'Handleiding', 'Drama', 'Komedie', 'Toneelstuk', 'Gedichtverfilming'],
 };
 
-// FSK-style age ratings per locale.
+// Suggested age ratings; users can also enter a class level.
 const AGE_OPTIONS: Record<Language, string[]> = {
   de: ['ab 0', 'ab 6', 'ab 12', 'ab 16', 'ab 18'],
   en: ['0+', '6+', '12+', '16+', '18+'],
@@ -119,6 +119,11 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
     input.value = '';
   };
 
+  const goToStep = (step: 1 | 2 | 3) => {
+    setEditorStep(step);
+    requestAnimationFrame(() => document.getElementById(`editor-step-${step}`)?.focus());
+  };
+
   const openCoverDialog = () => {
     coverInputRef.current?.click();
   };
@@ -130,47 +135,26 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
         {t.editorDesc}
       </p>
 
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
-        {[1, 2, 3].map(step => (
-          <div key={step} style={{ flex: 1, height: '4px', backgroundColor: editorStep >= step ? '#f97316' : 'var(--border-color)', borderRadius: '2px', transition: 'background-color 0.3s' }} />
-        ))}
-      </div>
-
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '2rem' }}>
-        <button type="button" onClick={() => setEditorStep(1)} className={`ui-button editor-step-button${editorStep === 1 ? ' is-active' : ''}`}>{t.stepInfo}</button>
-        <button type="button" onClick={() => setEditorStep(2)} className={`ui-button editor-step-button${editorStep === 2 ? ' is-active' : ''}`}>{t.stepEpisodes}</button>
-        <button type="button" onClick={() => setEditorStep(3)} className={`ui-button editor-step-button${editorStep === 3 ? ' is-active' : ''}`}>{t.stepDetails}</button>
-      </div>
+      <nav className="editor-steps" aria-label={t.editorTitle}>
+        {([t.stepInfo, t.stepEpisodes, t.stepDetails] as const).map((label, index) => {
+          const step = (index + 1) as 1 | 2 | 3;
+          return (
+            <button
+              key={step}
+              id={`editor-step-${step}`}
+              type="button"
+              onClick={() => goToStep(step)}
+              className={`ui-button editor-step-button${editorStep === step ? ' is-active' : ''}`}
+              aria-current={editorStep === step ? 'step' : undefined}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </nav>
 
       {editorStep === 1 && (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
-          <div style={{ flex: 1 }}>
-            <label htmlFor="field-brand" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblPreviewBrand}</label>
-            <input
-              id="field-brand"
-              type="text"
-              value={data.previewBrand || ''}
-              onChange={(e) => updateData({ previewBrand: e.target.value })}
-              maxLength={fieldLimits.previewBrand}
-              placeholder="SeriesCreator"
-              style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)' }}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <label htmlFor="field-category" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblPreviewCategory}</label>
-            <input
-              id="field-category"
-              type="text"
-              value={data.previewCategory || ''}
-              onChange={(e) => updateData({ previewCategory: e.target.value })}
-              maxLength={fieldLimits.previewCategory}
-              placeholder={t.categoryPlaceholder}
-              style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)' }}
-            />
-          </div>
-        </div>
-
         <div>
           <label htmlFor="field-title" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblTitle}</label>
           <input
@@ -180,6 +164,18 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
             onChange={(e) => updateData({ title: e.target.value })}
             maxLength={fieldLimits.title}
             style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)' }}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="field-desc" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblDesc}</label>
+          <textarea
+            id="field-desc"
+            value={data.description}
+            onChange={(e) => updateData({ description: e.target.value })}
+            rows={4}
+            maxLength={fieldLimits.description}
+            style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)', resize: 'vertical' }}
           />
         </div>
 
@@ -257,66 +253,22 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
           </div>
         </div>
 
-        <div>
-          <label htmlFor="field-desc" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblDesc}</label>
-          <textarea
-            id="field-desc"
-            value={data.description}
-            onChange={(e) => updateData({ description: e.target.value })}
-            rows={4}
-            maxLength={fieldLimits.description}
-            style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)', resize: 'vertical' }}
-          />
-        </div>
-
         <div style={{ maxWidth: '18rem' }}>
             <label htmlFor="field-age" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblAge}</label>
-            <select
+            <input
               id="field-age"
+              type="text"
+              list="age-suggestions"
               value={data.ageRating}
               onChange={(e) => updateData({ ageRating: e.target.value })}
-              style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)', backgroundColor: 'var(--color-bg-surface)', color: 'var(--color-text-primary)' }}
-            >
-              {(AGE_OPTIONS[locale].includes(data.ageRating)
-                ? AGE_OPTIONS[locale]
-                : [data.ageRating, ...AGE_OPTIONS[locale]]
-              ).map((age) => (
-                <option key={age} value={age}>{age}</option>
-              ))}
-            </select>
+              maxLength={fieldLimits.ageRating}
+              style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)' }}
+            />
+            <datalist id="age-suggestions">
+              {AGE_OPTIONS[locale].map((age) => <option key={age} value={age} />)}
+            </datalist>
         </div>
 
-        <div>
-          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblCompletion}</label>
-          <div className="completion-control">
-            <div className="completion-control__auto" aria-live="polite">
-              <span>{t.lblCompletionAuto}</span>
-              <strong>{calculatedCompletion}%</strong>
-            </div>
-            <label className="completion-control__toggle">
-              <input
-                type="checkbox"
-                checked={hasCustomCompletion}
-                onChange={(e) => updateData({ completionOverride: e.target.checked ? calculatedCompletion : undefined })}
-              />
-              <span>{t.lblCompletionUseCustom}</span>
-            </label>
-            {hasCustomCompletion && (
-              <label className="completion-control__custom">
-                <span>{t.lblCompletionCustom}</span>
-                <input 
-                  type="number" 
-                  value={data.completionOverride} 
-                  onChange={(e) => updateData({ completionOverride: Math.max(0, Math.min(100, Number(e.target.value))) })}
-                  min="0"
-                  max="100"
-                  aria-label={t.lblCompletionCustom}
-                />
-              </label>
-            )}
-          </div>
-        </div>
-        
         <div style={{ display: 'flex', gap: '1rem' }}>
           <div style={{ flex: 1 }}>
             <label htmlFor="field-genre" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblGenre}</label>
@@ -390,6 +342,68 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
           </div>
         </div>
 
+        <details className="editor-advanced">
+          <summary>{t.advancedOptions}</summary>
+        <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
+          <div style={{ flex: 1 }}>
+            <label htmlFor="field-brand" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblPreviewBrand}</label>
+            <input
+              id="field-brand"
+              type="text"
+              value={data.previewBrand || ''}
+              onChange={(e) => updateData({ previewBrand: e.target.value })}
+              maxLength={fieldLimits.previewBrand}
+              placeholder="SeriesCreator"
+              style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)' }}
+            />
+          </div>
+          <div style={{ flex: 1 }}>
+            <label htmlFor="field-category" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblPreviewCategory}</label>
+            <input
+              id="field-category"
+              type="text"
+              value={data.previewCategory || ''}
+              onChange={(e) => updateData({ previewCategory: e.target.value })}
+              maxLength={fieldLimits.previewCategory}
+              placeholder={t.categoryPlaceholder}
+              style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)' }}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblCompletion}</label>
+          <div className="completion-control">
+            <div className="completion-control__auto" aria-live="polite">
+              <span>{t.lblCompletionAuto}</span>
+              <strong>{calculatedCompletion}%</strong>
+            </div>
+            <label className="completion-control__toggle">
+              <input
+                type="checkbox"
+                checked={hasCustomCompletion}
+                onChange={(e) => updateData({ completionOverride: e.target.checked ? calculatedCompletion : undefined })}
+              />
+              <span>{t.lblCompletionUseCustom}</span>
+            </label>
+            {hasCustomCompletion && (
+              <label className="completion-control__custom">
+                <span>{t.lblCompletionCustom}</span>
+                <input
+                  type="number"
+                  value={data.completionOverride}
+                  onChange={(e) => updateData({ completionOverride: Math.max(0, Math.min(100, Number(e.target.value))) })}
+                  min="0"
+                  max="100"
+                  aria-label={t.lblCompletionCustom}
+                />
+              </label>
+            )}
+          </div>
+        </div>
+
+        </details>
+
       </div>
       )}
 
@@ -418,7 +432,7 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
             style={{ width: '100%', padding: '0.6rem', border: '1px solid var(--border-color)', marginBottom: '1rem' }}
           />
         </div>
-        
+
         <div>
           <label htmlFor="field-concept-text" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblCustomConceptText}</label>
           <textarea
@@ -616,6 +630,18 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
         )}
       </div>
       )}
+      <div className="editor-step-actions">
+        {editorStep > 1 && (
+          <button type="button" className="ui-button" aria-label={`${t.previousStep}: ${editorStep === 2 ? t.stepInfo : t.stepEpisodes}`} onClick={() => goToStep((editorStep - 1) as 1 | 2)}>
+            {editorStep === 2 ? t.stepInfo : t.stepEpisodes}
+          </button>
+        )}
+        {editorStep < 3 && (
+          <button type="button" className="ui-button ui-button--primary" aria-label={`${t.nextStep}: ${editorStep === 1 ? t.stepEpisodes : t.stepDetails}`} onClick={() => goToStep((editorStep + 1) as 2 | 3)}>
+            {editorStep === 1 ? t.stepEpisodes : t.stepDetails}
+          </button>
+        )}
+      </div>
     </aside>
   );
 }

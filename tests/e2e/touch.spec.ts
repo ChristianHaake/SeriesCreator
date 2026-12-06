@@ -25,7 +25,7 @@ test('drives the editor by touch without stranding the layout', async ({ page })
   await expect(page.locator('.preview-main')).toBeVisible();
   await page.getByRole('button', { name: 'Editor', exact: true }).tap();
 
-  await page.getByRole('button', { name: '2. Episodes' }).tap();
+  await page.getByRole('button', { name: '2. Episodes', exact: true }).tap();
   await page.getByRole('button', { name: 'Add Episode' }).tap();
 
   await page.locator('.episode-row__open').first().tap();
@@ -46,7 +46,7 @@ test('drives the editor by touch without stranding the layout', async ({ page })
 
 test('opens and dismisses the confirmation dialog by touch', async ({ page }) => {
   await page.goto('/en');
-  await page.getByRole('button', { name: '2. Episodes' }).tap();
+  await page.getByRole('button', { name: '2. Episodes', exact: true }).tap();
   await page.getByRole('button', { name: 'Rename Season' }).tap();
 
   const dialog = page.locator('dialog.confirm-dialog');
@@ -96,7 +96,7 @@ test('collapses secondary actions behind a menu, keeping Save reachable', async 
     document.querySelector('.editor-sidebar')!.getBoundingClientRect().top / window.innerHeight);
   expect(editorTop, 'editor should start in the upper half of the viewport').toBeLessThan(0.55);
 
-  await page.getByRole('button', { name: 'More actions' }).tap();
+  await page.getByRole('button', { name: 'Menu' }).tap();
   await expect(menu).toBeVisible();
   await expect(menu.getByRole('button', { name: 'New / Clear' })).toBeVisible();
 

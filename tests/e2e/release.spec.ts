@@ -25,7 +25,7 @@ test('completes the primary workflow and downloads both portable formats', async
 
   await page.getByLabel('Series Title').fill('Release Test Series');
   await page.getByLabel('Created by').fill('Class 8B');
-  await page.getByRole('button', { name: '2. Episodes' }).click();
+  await page.getByRole('button', { name: '2. Episodes', exact: true }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
 
   await openEpisode(page);
@@ -121,7 +121,8 @@ test('keeps the draft and localized help available in all five languages', async
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.getByLabel(titleLabel)).toHaveValue('An unchanged student draft');
     await expect(page.getByRole('button', { name: saveLabel })).toBeVisible();
-    await page.getByRole('link', { name: helpLabel, exact: true }).click();
+    await page.getByRole('button', { name: { de: 'Menü', en: 'Menu', fr: 'Menu', es: 'Menú', nl: 'Menu' }[locale] }).click();
+    await page.locator('.header-actions__links').getByRole('link', { name: helpLabel, exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(helpLabel);
     await expect(page.getByRole('link', { name: 'apps@haak3.de' })).toHaveAttribute(
       'href', 'mailto:apps@haak3.de?subject=SeriesCreator%20Feedback',
@@ -172,9 +173,14 @@ test('keeps the shell usable from 320px to desktop', async ({ page }) => {
       await expect(page.getByRole('button', { name: 'Preview', exact: true })).toBeVisible();
       await expect(page.locator('.preview-main')).toBeHidden();
     }
-    for (const name of ['Help', 'Examples', 'About', 'Terms of use', 'Privacy Policy', 'Imprint', 'Support']) {
-      await expect(page.locator('.app-footer').getByRole('link', { name, exact: true }), `${width}px ${name}`).toBeVisible();
+    await expect(page.locator('.app-footer').getByRole('link', { name: 'Support', exact: true })).toBeVisible();
+    await expect(page.locator('.app-footer').getByRole('link', { name: /GitHub/ })).toBeVisible();
+    await expect(page.locator('.app-footer').getByRole('link', { name: 'More apps', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Menu' }).click();
+    for (const name of ['Help', 'Examples', 'About', 'Terms of use', 'Privacy Policy', 'Imprint']) {
+      await expect(page.locator('#header-actions-menu').getByRole('link', { name, exact: true }), `${width}px ${name}`).toBeVisible();
     }
+    await page.keyboard.press('Escape');
     const targets = await page.locator('.language-switcher, .app-footer a, .app-header__controls button:visible').evaluateAll((elements) =>
       elements.map((element) => ({ label: element.getAttribute('aria-label') || element.textContent, size: element.getBoundingClientRect().height })));
     expect(targets.filter((target) => target.size < 44), `${width}px touch targets`).toEqual([]);
@@ -245,7 +251,7 @@ test('renders the print layout with backgrounds and the full details step', asyn
   await page.goto('/en');
 
   await page.getByLabel('Series Title').fill('Print Test Series');
-  await page.getByRole('button', { name: '3. Details' }).click();
+  await page.getByRole('button', { name: '3. Finish', exact: true }).click();
   await page.getByLabel('Sources').fill('Class measurement log; school archive.');
 
   const printLayout = page.locator('#print-layout-container');
@@ -269,7 +275,7 @@ test('advances presentation slides once per keypress and tracks position', async
   await page.goto('/en');
 
   await page.getByLabel('Series Title').fill('Keyboard Test');
-  await page.getByRole('button', { name: '2. Episodes' }).click();
+  await page.getByRole('button', { name: '2. Episodes', exact: true }).click();
   for (const [index, title] of ['First', 'Second'].entries()) {
     await page.getByRole('button', { name: 'Add Episode' }).click();
     await openEpisode(page, index);
@@ -319,7 +325,7 @@ test('gives every content page one h1, a matching tab title and a localized desc
 
 test('labels the season icon buttons for assistive tech', async ({ page }) => {
   await page.goto('/en');
-  await page.getByRole('button', { name: '2. Episodes' }).click();
+  await page.getByRole('button', { name: '2. Episodes', exact: true }).click();
 
   await expect(page.getByRole('button', { name: 'Rename Season' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Delete Season' })).toBeVisible();
@@ -327,7 +333,7 @@ test('labels the season icon buttons for assistive tech', async ({ page }) => {
 
 test('announces an episode reorder with its title and new position', async ({ page }) => {
   await page.goto('/en');
-  await page.getByRole('button', { name: '2. Episodes' }).click();
+  await page.getByRole('button', { name: '2. Episodes', exact: true }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
 
@@ -347,7 +353,7 @@ test('reports image upload problems inline instead of in a blocking dialog', asy
   page.on('dialog', (dialog) => { nativeDialogs.push(dialog.message()); void dialog.dismiss(); });
 
   await page.goto('/en');
-  await page.getByRole('button', { name: '2. Episodes' }).click();
+  await page.getByRole('button', { name: '2. Episodes', exact: true }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
 
   // The thumbnail control moved into the episode dialog.
@@ -414,9 +420,9 @@ test('offers a skip link and labelled landmarks', async ({ page }) => {
   await expect(page.locator('#editor-panel')).toBeFocused();
 
   await expect(page.getByRole('main')).toHaveAccessibleName('Preview');
-  await expect(page.getByRole('complementary')).toHaveAccessibleName('SeriesCreator Editor');
-  // The language links and footer are navigation landmarks.
-  await expect(page.getByRole('navigation')).toHaveCount(2);
+  await expect(page.getByRole('complementary')).toHaveAccessibleName('Your series');
+  // The method intro, editor steps and footer are navigation landmarks.
+  await expect(page.getByRole('navigation')).toHaveCount(3);
 });
 
 test('shows a not-found page for unknown routes', async ({ page }) => {
@@ -488,42 +494,59 @@ test('still autosaves normally after a clean load', async ({ page }) => {
   expect(await page.evaluate(() => window.localStorage.getItem('series_creator_data.unreadable'))).toBeNull();
 });
 
-test('keeps the full action row inline on a wide viewport', async ({ page }) => {
+test('keeps one compact header menu on a wide viewport', async ({ page }) => {
   await page.setViewportSize({ width: 1800, height: 800 });
   await page.goto('/en');
 
-  // The overflow menu is a narrow-viewport affordance; desktop is unchanged.
-  await expect(page.locator('.header-actions__toggle')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Save project file' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
+  const menu = page.locator('#header-actions-menu');
+  await expect(menu).toBeHidden();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(menu.locator('button[aria-label="Load"]')).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Help' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Examples' })).toHaveCount(1);
+  await expect(menu.getByRole('button', { name: 'Examples' })).toHaveCount(0);
+});
 
-  // Scoped to the styled buttons: "Load" also matches the hidden file input.
-  const actions = page.locator(
-    '.app-header__controls button.btn-header:not(.header-actions__toggle), .app-header__controls a.btn-header',
-  );
-  await expect(actions).toHaveText([
-    'Save project file', 'Load', 'Examples', 'Download as HTML', 'Print / Save as PDF', 'For Teachers', 'New / Clear',
-  ]);
+test('keeps the German shell compact at the review viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1139, height: 854 });
+  await page.goto('/');
+  const footer = page.locator('.app-footer');
+  expect(await footer.evaluate((element) => element.getBoundingClientRect().height)).toBeLessThan(75);
+  expect(await page.locator('.app-header').evaluate((element) => element.getBoundingClientRect().height)).toBeLessThan(90);
+});
 
-  // Geometry, not just text: the panel's full-width rows once leaked out of the
-  // narrow media query and every action became a full-width toolbar child,
-  // wrapping the row onto seven lines. Text and visibility both still passed.
-  const layout = await page.evaluate(() => {
-    const buttons = [...document.querySelectorAll('.app-header__controls .btn-header')]
-      .filter((b) => getComputedStyle(b).display !== 'none');
-    const container = document.querySelector('.app-header__controls')!.getBoundingClientRect().width;
-    return {
-      rows: new Set(buttons.map((b) => Math.round(b.getBoundingClientRect().top))).size,
-      widest: Math.max(...buttons.map((b) => b.getBoundingClientRect().width)),
-      container,
-    };
-  });
+test('matches the reference flag switch and footer link order', async ({ page }) => {
+  await page.setViewportSize({ width: 1460, height: 854 });
+  await page.goto('/');
+  const language = page.locator('.language-switcher');
+  await expect(language.locator('option')).toHaveText(['🇩🇪', '🇬🇧', '🇫🇷', '🇪🇸', '🇳🇱']);
+  expect((await language.boundingBox())!.width).toBeLessThan(70);
+  await expect(language).toHaveAccessibleName('Sprache auswählen');
+  await language.selectOption('en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
-  expect(layout.rows, 'the action row should not wrap at this width').toBe(1);
-  expect(layout.widest, 'no action should stretch to the full toolbar').toBeLessThan(layout.container * 0.5);
+  const footer = page.locator('.app-footer');
+  const support = await footer.getByRole('link', { name: 'Support' }).boundingBox();
+  const directory = await footer.getByRole('link', { name: 'More apps' }).boundingBox();
+  const github = await footer.getByRole('link', { name: /GitHub/ }).boundingBox();
+  expect(support && directory && github).toBeTruthy();
+  expect(support!.x + support!.width).toBeLessThan(directory!.x);
+  expect(directory!.x + directory!.width).toBeLessThan(github!.x);
+
+  await footer.getByRole('link', { name: 'haak3' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(footer.getByRole('link', { name: 'Support' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(footer.getByRole('link', { name: 'More apps' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(footer.getByRole('link', { name: /GitHub/ })).toBeFocused();
 });
 
 test('edits an episode in a dialog that previews the real card', async ({ page }) => {
   await page.goto('/en');
-  await page.getByRole('button', { name: '2. Episodes' }).click();
+  await page.getByRole('button', { name: '2. Episodes', exact: true }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
 
   await openEpisode(page);
@@ -552,7 +575,7 @@ test('edits an episode in a dialog that previews the real card', async ({ page }
 test('sizes the header menu to its content, not to the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 414, height: 670 });
   await page.goto('/en');
-  await page.getByRole('button', { name: 'More actions' }).click();
+  await page.getByRole('button', { name: 'Menu' }).click();
 
   const menu = page.locator('#header-actions-menu');
   await expect(menu).toBeVisible();
@@ -570,7 +593,7 @@ test('sizes the header menu to its content, not to the viewport', async ({ page 
   });
 
   expect(layout.tallestItem).toBeLessThan(80);
-  expect(layout.menuHeight).toBeLessThan(layout.viewportHeight * 0.75);
+  expect(layout.menuHeight).toBeLessThan(layout.viewportHeight * 0.9);
   expect(layout.lowestItemBottom).toBeLessThanOrEqual(layout.viewportHeight);
 });
 

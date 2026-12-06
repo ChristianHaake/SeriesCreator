@@ -20,7 +20,7 @@ async function openEpisode(user: ReturnType<typeof userEvent.setup>, index = 0) 
 
 // Secondary actions live behind the header's overflow menu; open it first.
 async function openHeaderMenu(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole('button', { name: 'More actions' }));
+  await user.click(screen.getByRole('button', { name: 'Menu' }));
 }
 
 function renderApp(path = '/') {
@@ -111,12 +111,9 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Present' })).toHaveFocus());
   });
 
-  it('uses path routing for the educator link', async () => {
-    const user = userEvent.setup();
+  it('uses path routing for the educator link', () => {
     renderApp();
-    await openHeaderMenu(user);
-
-    expect(screen.getByRole('link', { name: 'For Teachers' })).toHaveAttribute(
+    expect(document.querySelector('.header-actions__links a[href*="lehrkraefte"]')).toHaveAttribute(
       'href',
       expect.stringContaining('/lehrkraefte'),
     );
@@ -160,7 +157,7 @@ describe('App', () => {
     try {
       await user.clear(screen.getByLabelText('Series Title'));
       await user.type(screen.getByLabelText('Series Title'), 'Draft without storage');
-      await user.click(screen.getByRole('link', { name: 'Help' }));
+      fireEvent.click(screen.getByRole('link', { name: 'Help', hidden: true }));
       expect(await screen.findByRole('heading', { name: 'Help' })).toBeInTheDocument();
       await user.click(screen.getByRole('link', { name: /Back to App/i }));
       expect(screen.getByLabelText('Series Title')).toHaveValue('Draft without storage');
@@ -230,7 +227,7 @@ describe('App', () => {
   it('confirms episode deletion and announces an episode reorder', async () => {
     const user = userEvent.setup();
     renderApp();
-    await user.click(screen.getByRole('button', { name: '2. Episodes' }));
+    await user.click(screen.getByRole('button', { name: /^2\. Episodes$/ }));
     await user.click(screen.getByRole('button', { name: 'Add Episode' }));
     await user.click(screen.getByRole('button', { name: 'Add Episode' }));
 
@@ -276,7 +273,7 @@ describe('App', () => {
     const user = userEvent.setup();
     renderApp();
 
-    await user.click(screen.getByRole('button', { name: '2. Episodes' }));
+    await user.click(screen.getByRole('button', { name: /^2\. Episodes$/ }));
     await user.click(screen.getByRole('button', { name: 'Add Season' }));
 
     expect(screen.getAllByRole('option', { name: 'Season 2' }).length).toBeGreaterThan(0);
@@ -330,22 +327,36 @@ describe('App', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(es.imageErrorUnsupported);
   });
 
+  it('accepts a class level and continues to episodes', async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    const audience = screen.getByLabelText('Audience (age or grade)');
+    await user.clear(audience);
+    await user.type(audience, 'Grade 8');
+    expect(audience).toHaveValue('Grade 8');
+
+    await user.click(screen.getByRole('button', { name: 'Next: 2. Episodes' }));
+    expect(screen.getByRole('button', { name: 'Add Episode' })).toBeInTheDocument();
+  });
+
   it('keeps editor and file controls reachable by accessible name', async () => {
     const user = userEvent.setup();
     renderApp();
 
     expect(screen.getByLabelText('Load', { selector: 'input' })).toHaveAttribute('type', 'file');
     expect(screen.getByLabelText('Choose cover', { selector: 'input' })).toHaveAttribute('type', 'file');
+    await user.click(screen.getByText('More preview settings'));
     expect(screen.getByLabelText('Network / Brand')).toBeInTheDocument();
     expect(screen.getByLabelText('Category')).toBeInTheDocument();
     expect(screen.getByLabelText('Series Title')).toBeInTheDocument();
     expect(screen.getByLabelText('Created by')).toBeInTheDocument();
     expect(screen.getByLabelText('Description')).toBeInTheDocument();
-    expect(screen.getByLabelText('Age Rating / Grade')).toBeInTheDocument();
+    expect(screen.getByLabelText('Audience (age or grade)')).toBeInTheDocument();
     expect(screen.getByLabelText('Genre')).toBeInTheDocument();
     expect(screen.getByLabelText('Cast')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: '2. Episodes' }));
+    await user.click(screen.getByRole('button', { name: /^2\. Episodes$/ }));
     await user.click(screen.getByRole('button', { name: 'Add Episode' }));
 
     expect(screen.getAllByLabelText('Select season').length).toBeGreaterThan(0);
@@ -360,7 +371,7 @@ describe('App', () => {
     expect(screen.getByText('8 / 5000 characters')).toBeInTheDocument();
     expect(screen.getByLabelText('Choose thumbnail')).toHaveAttribute('type', 'file');
 
-    await user.click(screen.getByRole('button', { name: '3. Details' }));
+    await user.click(screen.getByRole('button', { name: /^3\. Finish$/ }));
 
     expect(screen.getByLabelText('Project Journey & Reflection')).toBeInTheDocument();
     expect(screen.getByLabelText('Custom Section (Title)')).toBeInTheDocument();
@@ -373,8 +384,7 @@ describe('App', () => {
     renderApp();
 
     await openHeaderMenu(user);
-    const examplesButton = screen.getByRole('button', { name: 'Examples' });
-    await user.click(examplesButton);
+    fireEvent.click(document.querySelector('.header-actions__links a[href*="beispiele"]')!);
 
     const main = screen.getByRole('main');
     expect(within(main).getByRole('heading', { level: 1, name: 'Examples in the app' })).toBeInTheDocument();
@@ -392,7 +402,7 @@ describe('App', () => {
     renderApp();
 
     await openHeaderMenu(user);
-    await user.click(screen.getByRole('button', { name: 'Examples' }));
+    fireEvent.click(document.querySelector('.header-actions__links a[href*="beispiele"]')!);
     const main = screen.getByRole('main');
     const climateCard = within(main).getByRole('heading', { name: 'The School Climate Code' }).closest('article');
     expect(climateCard).not.toBeNull();
@@ -423,7 +433,7 @@ describe('App', () => {
     renderApp();
 
     await openHeaderMenu(user);
-    await user.click(screen.getByRole('button', { name: 'Examples' }));
+    fireEvent.click(document.querySelector('.header-actions__links a[href*="beispiele"]')!);
     const main = screen.getByRole('main');
     const weimarCard = within(main).getByRole('heading', { name: 'The Weimar File' }).closest('article');
     expect(weimarCard).not.toBeNull();
@@ -475,7 +485,7 @@ describe('App', () => {
     const user = userEvent.setup();
     renderApp();
     await openHeaderMenu(user);
-    await user.click(screen.getByRole('button', { name: 'Examples' }));
+    fireEvent.click(document.querySelector('.header-actions__links a[href*="beispiele"]')!);
     await user.click(screen.getAllByRole('button', { name: 'Use example' })[0]);
     await user.click(screen.getByRole('button', { name: 'Load example' }));
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));

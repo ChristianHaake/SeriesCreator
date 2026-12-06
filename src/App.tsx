@@ -296,7 +296,7 @@ function App() {
             <p><a className="content-page__back" href="/">{t.backToApp}</a></p>
           </div>
         </main>
-        <AppFooter onShowExamples={openExamples} />
+        <AppFooter />
       </div>
     );
   }
@@ -311,7 +311,7 @@ function App() {
         <Suspense fallback={<main id="main-content" tabIndex={-1} className="content-page" aria-busy="true" />}>
           <ContentPage pathname={currentPath} />
         </Suspense>
-        <AppFooter onShowExamples={openExamples} />
+        <AppFooter />
       </div>
     );
   }
@@ -332,7 +332,7 @@ function App() {
             onCancel={() => setPendingAction(null)}
           />
         )}
-        <AppFooter onShowExamples={openExamples} />
+        <AppFooter />
       </div>
     );
   }
@@ -571,7 +571,7 @@ function App() {
         <MethodIntro />
         </main>
       </div>
-      <AppFooter onShowExamples={openExamples} />
+      <AppFooter />
     </div>
   );
 }

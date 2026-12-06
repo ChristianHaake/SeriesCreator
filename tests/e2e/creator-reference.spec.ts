@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { de } from '../../src/i18n/de';
 import { expectCreatorFooter } from '../creator/creator-footer-contract';
-import { expectCreatorDialogCancellation } from '../creator/creator-dialog-contract';
 
 const names = {
   de: 'Weitere Apps',
@@ -43,15 +42,19 @@ test('shows the shared app directory in every language at 320px', async ({ page 
   }
 });
 
-test('restores focus to the reset trigger when cancelling the shared confirmation dialog', async ({ page }) => {
+test('restores focus to the visible menu trigger after cancelling reset', async ({ page }) => {
   await page.setViewportSize({ width: 1720, height: 960 });
   await page.goto('/');
-  await expectCreatorDialogCancellation(
-    page,
-    page.getByRole('button', { name: de.btnReset }),
-    de.confirmReset,
-    de.btnCancel,
-  );
+  const menu = page.getByRole('button', { name: de.moreActions });
+  await menu.click();
+  await page.getByRole('button', { name: de.btnReset }).click();
+  const dialog = page.locator('dialog[open][data-creator-dialog]');
+  await expect(dialog).toHaveAccessibleName(de.confirmReset);
+  const cancel = dialog.getByRole('button', { name: de.btnCancel, exact: true });
+  await expect(cancel).toBeFocused();
+  await cancel.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(menu).toBeFocused();
 });
 
 test('reaches the contact route at 320px while preserving draft input and exposing 44px social and feedback links', async ({ page }) => {
@@ -59,7 +62,8 @@ test('reaches the contact route at 320px while preserving draft input and exposi
   await page.goto('/en');
   await page.getByLabel('Series Title').fill('Preserved across contact route');
 
-  await page.locator('[data-creator-footer]').getByRole('link', { name: 'Contact' }).click();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.locator('.header-actions__links').getByRole('link', { name: 'Contact' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contact');
 
   for (const expectedHref of [

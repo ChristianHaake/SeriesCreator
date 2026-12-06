@@ -235,9 +235,43 @@ button {
   border-style: dashed;
 }
 
+.editor-steps {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.editor-step-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.editor-step-actions .ui-button:last-child {
+  margin-left: auto;
+}
+
+.editor-advanced {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.editor-advanced summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.editor-advanced > div + div {
+  margin-top: 1rem;
+}
+
 .editor-step-button {
   flex: 1;
-  padding: 0.55rem 0.75rem;
+  min-width: 0;
+  padding: 0.55rem 0.5rem;
+  text-align: center;
 }
 
 .editor-step-button.is-active {
@@ -686,7 +720,8 @@ button {
   --color-text-muted: var(--color-text-secondary);
   --accent-on-surface: #c2410c; /* editor stays light in every OS theme */
   --link-on-surface: var(--brand-primary);
-  width: 400px;
+  width: clamp(400px, 38vw, 480px);
+  flex-shrink: 0;
   background-color: var(--color-surface);
   border-right: 1px solid var(--border-color);
   color: var(--color-text);
@@ -1130,6 +1165,13 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   z-index: 20;
 }
 
+.header-identity {
+  align-items: center;
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+
 .brand {
   align-items: center;
   display: inline-flex;
@@ -1151,28 +1193,28 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   max-width: 12rem;
 }
 
-.header-meta {
-  align-items: flex-end;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.header-meta__top {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: flex-end;
-}
-
+.header-meta,
 .app-header__controls {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
   justify-content: flex-end;
+  min-width: 0;
+}
+
+.header-actions__toggle {
+  gap: 0.45rem;
+}
+
+@media (max-width: 1200px) {
+  .brand__tagline {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
 }
 
 .language-switcher {
@@ -1183,8 +1225,10 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   font: inherit;
   height: 44px;
   min-height: 44px;
-  min-width: 9.5rem;
-  padding: 0 0.65rem;
+  min-width: 3.75rem;
+  width: 3.75rem;
+  font-size: 1.25rem;
+  padding: 0 0.35rem;
 }
 
 .local-badge {
@@ -1211,20 +1255,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
 
 @media (max-width: 900px) {
   .app-header {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .brand {
-    align-self: flex-start;
-  }
-
-  .header-meta,
-  .header-meta__top,
-  .app-header__controls {
-    align-items: flex-start;
-    justify-content: flex-start;
-    width: 100%;
+    flex-wrap: wrap;
   }
 
   .preview-header {
@@ -1238,22 +1269,33 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
 }
 
 @media (max-width: 560px) {
-  .brand {
+  .app-header {
+    align-items: center;
+    gap: 0.3rem;
+    padding-block: 0.4rem;
+  }
+
+  .app-header [data-creator-identity],
+  .app-header [data-creator-controls],
+  .header-meta {
     width: 100%;
   }
 
-  .brand__logo {
-    height: 48px;
-  }
-
-  .brand__tagline { font-size: 0.8rem; }
-
-  .local-badge {
-    width: 100%;
-  }
-
-  .app-header__controls .ui-button {
-    flex: 1 1 calc(50% - 0.5rem);
+  .brand { min-height: 38px; }
+  .brand__logo { height: 38px; }
+  .local-badge { display: none; }
+  .header-meta { justify-content: space-between; }
+  .language-switcher { min-width: 3.75rem; width: 3.75rem; }
+  .app-header__controls { gap: 0.35rem; }
+  .app-header__controls .btn-header { padding-inline: 0.6rem; }
+  .app-header__controls .ui-button--primary span { display: none; }
+  [data-creator-language] > span {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
   }
 }
 
@@ -1261,7 +1303,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   .app-shell {
     height: auto;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     overflow-y: visible;
   }
 
@@ -1271,6 +1313,9 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
     display: flex;
     gap: 0;
     padding: 0.75rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 18;
   }
 
   .app-main-content {
@@ -1361,7 +1406,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   justify-content: space-between;
   flex-wrap: wrap;
   row-gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.25rem 1.5rem;
   background: var(--color-bg-surface);
   border-top: 1px solid var(--border-color);
   min-height: 50px;
@@ -1376,7 +1421,11 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
+  justify-content: flex-end;
+  margin-inline: auto;
+  max-width: 1100px;
   row-gap: 0.5rem;
+  width: 100%;
 }
 
 .app-footer__identity {
@@ -1384,6 +1433,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.75rem;
+  margin-right: auto;
 }
 
 .app-footer nav {
@@ -1428,21 +1478,6 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   justify-content: center;
   min-width: 44px;
   position: relative;
-}
-
-.github-link__tooltip {
-  background: var(--color-text-primary);
-  border-radius: 6px;
-  color: white;
-  display: none;
-  font-size: 0.75rem;
-  max-width: 10rem;
-  padding: 0.35rem 0.5rem;
-}
-
-.github-link:hover .github-link__tooltip,
-.github-link:focus-visible .github-link__tooltip {
-  display: block;
 }
 
 .language-switcher:focus-visible,
@@ -2189,66 +2224,75 @@ dialog::backdrop {
 .app-error h1 { font-size: 1.6rem; }
 .app-error p { color: var(--color-text-muted); }
 
-/* Header overflow menu.
-   Narrow viewports get a real popover panel — Escape, light dismiss and
-   top-layer stacking all come from the platform. Wide viewports render the
-   closed popover inline with display:contents, so the toolbar is untouched and
-   the toggle is hidden. Everything that makes it look like a panel must stay
-   inside the narrow media query.
+/* One header menu holds project actions and information links. */
+.header-actions__menu {
+  background: var(--color-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 22%);
+  gap: 0.2rem;
+  inset: auto;
+  margin: 0;
+  padding: 0.6rem;
+  position: fixed;
+  right: 1rem;
+  top: 4.5rem;
+  width: min(18rem, calc(100vw - 2rem));
+}
 
-   The longer project-file label and five-language selector need more room than
-   the old two-language header. Keep the compact menu through 1699px. */
-@media (max-width: 1699px) {
+.header-actions__menu:popover-open {
+  align-content: start;
+  display: grid;
+  height: fit-content;
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+}
+
+.header-actions__menu .btn-header,
+.header-actions__links a {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.header-actions__links {
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+}
+
+.header-actions__links a {
+  align-items: center;
+  border-radius: 8px;
+  color: var(--color-text);
+  display: flex;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  text-decoration: none;
+}
+
+.header-actions__links a:hover {
+  background: var(--color-bg);
+}
+
+.header-actions__links:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.header-actions__menu::backdrop {
+  background: rgb(15 17 22 / 35%);
+}
+
+@media (max-width: 560px) {
   .header-actions__menu {
-    background: var(--color-surface);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    box-shadow: 0 14px 40px rgb(0 0 0 / 22%);
-    gap: 0.4rem;
-    inset: auto;
-    margin: 0;
-    padding: 0.6rem;
-    position: fixed;
-    right: 1rem;
-    top: 4.5rem;
-    width: min(18rem, calc(100vw - 2rem));
+    top: 6.7rem;
   }
 
   .header-actions__menu:popover-open {
-    /* Safari sizes the top-layer box to the viewport, and a bare grid then
-       stretches every row to fill it — items ballooned to ~200px each and the
-       last fell off screen. Chromium and Firefox size to content, so this only
-       appeared in real Safari. */
-    align-content: start;
-    display: grid;
-    height: fit-content;
-    max-height: calc(100dvh - 6rem);
-    overflow-y: auto;
-  }
-
-  /* Full-width rows belong to the panel only. Left unscoped these also applied
-     on desktop, where the menu is display:contents — so every action became a
-     full-width toolbar child and the row wrapped to seven lines. */
-  .header-actions__menu .btn-header {
-    justify-content: flex-start;
-    width: 100%;
-  }
-
-  .header-actions__menu::backdrop {
-    background: rgb(15 17 22 / 35%);
-  }
-}
-
-@media (min-width: 1700px) {
-  /* display:contents keeps the buttons as direct flex children of the toolbar,
-     so the wide row is untouched. !important overrides the UA rule that hides a
-     closed popover. */
-  .header-actions__menu {
-    display: contents !important;
-  }
-
-  .header-actions__toggle {
-    display: none;
+    max-height: calc(100dvh - 7.5rem);
   }
 }
 

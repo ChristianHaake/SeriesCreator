@@ -9,7 +9,10 @@ Last reviewed: `2026-12-05`
 
 ## Exceptions
 
-None.
+- Legal and informational links are in the labeled header menu, so the footer
+  can stay compact beside the editing workspace. The links remain available
+  on all routes and at all viewport widths. This follows the neighboring
+  Feedbackbogen app's navigation pattern.
 
 The orange application shell retains the product-specific dark streaming preview.
 The project schema, storage keys, and export formats remain unchanged.
@@ -51,8 +54,11 @@ Resolved: 2026-07-16
   Help, contact (`/kontakt`) and support expose `apps@haak3.de` and the
   assigned Creator error and feature forms in all five languages.
 - Shared Creator shell, language menu, footer (`Weitere Apps`), confirmation
-  dialog, live status and contract tests are synced from `Agent-Memory` commit
+  dialog, live status and contract tests originate from `Agent-Memory` commit
   `d6d65ec5191edf233e68509419dbc42289eadfc2` (`creator-source.lock.json`).
+  The app header renders its flag selector locally with full accessible
+  language names to match the Feedbackbogen-Generator reference. The shared
+  Creator shell remains synchronized without local changes.
 - Non-German legal pages (`en`, `fr`, `es`, `nl` terms, privacy and imprint)
   carry the required AI-translation disclaimer at the top and link directly to
   the authoritative German route.

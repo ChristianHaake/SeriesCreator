@@ -71,7 +71,8 @@ test('keeps the last edit across immediate Help navigation and clears an unreada
   await page.reload();
   await expect(page.locator('.app-status')).toContainText('could not be opened');
   await page.getByLabel('Series Title').fill('Last edit before leaving');
-  await page.getByRole('link', { name: 'Help' }).click();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.locator('.header-actions__links').getByRole('link', { name: 'Help' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Help');
   await page.goto('/en');
   await expect(page.getByLabel('Series Title')).toHaveValue('Last edit before leaving');
@@ -118,7 +119,7 @@ test('opens an exported HTML file and advances once per Space press', async ({ p
   await page.goto('/en');
   await page.getByLabel('Series Title').fill('Tokenizer export');
   await page.getByLabel('Description').fill('<!--<script>');
-  await page.getByRole('button', { name: '2. Episodes' }).click();
+  await page.getByRole('button', { name: '2. Episodes', exact: true }).click();
   await page.getByRole('button', { name: 'Add Episode' }).click();
   await page.locator('.episode-row__open').first().click();
   await page.locator('dialog.episode-dialog').getByLabel('Title', { exact: true }).fill('Offline episode');

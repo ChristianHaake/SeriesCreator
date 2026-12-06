@@ -99,7 +99,7 @@ test.describe('interactive surfaces', () => {
   });
 
   test('the episode editor dialog has no accessibility violations', async ({ page }) => {
-    await page.getByRole('button', { name: '2. Episodes' }).click();
+    await page.getByRole('button', { name: '2. Episodes', exact: true }).click();
     await page.getByRole('button', { name: 'Add Episode' }).click();
     await page.locator('.episode-row__open').first().click();
     await expect(page.locator('dialog.episode-dialog')).toBeVisible();

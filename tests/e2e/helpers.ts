@@ -1,16 +1,16 @@
 import { expect, type Page } from '@playwright/test';
 
-/**
- * Click a header action, opening the overflow menu first when the viewport is
- * below the breakpoint. The full action row is shown from 1700px, so
- * at common laptop widths most of them live behind the menu — exactly as a
- * student would reach them.
- */
+/** Click a project action through the shared header menu. */
 export async function clickHeaderAction(page: Page, name: string) {
   const toggle = page.locator('.header-actions__toggle');
   if (await toggle.isVisible()) {
     await toggle.click();
     await expect(page.locator('#header-actions-menu')).toBeVisible();
   }
-  await page.getByRole('button', { name, exact: true }).click();
+  const navigationLink = page.locator('.header-actions__links').getByRole('link', { name, exact: true });
+  if (await navigationLink.count()) {
+    await navigationLink.click();
+  } else {
+    await page.getByRole('button', { name, exact: true }).click();
+  }
 }

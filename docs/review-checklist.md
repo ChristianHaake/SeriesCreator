@@ -50,7 +50,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 ## Content and legal
 
 - [x] Hilfe, Kontakt, Unterstützung, Datenschutz und Impressum unterstützen direkte Navigation.
-- [x] Footer verlinkt Pflichtseiten einschließlich Kontakt, „Weitere Apps“, Unterstützung und Repository.
+- [x] Das Header-Menü verlinkt Hilfe, Kontakt und Pflichtseiten. Der Footer verlinkt „Weitere Apps“, Unterstützung und Repository.
 - [x] Unterstützung hat eine eigene Route, einen lokalisierten Anbieterlink und einen Datenschutzhinweis.
 - [x] Hilfe, Kontakt und Unterstützung bieten in allen fünf Sprachen `apps@haak3.de` sowie die zugewiesenen Creator-Fehler- und Funktionsformulare.
 - [x] Fremdsprachige Rechtstexte (`en`, `fr`, `es`, `nl`) tragen am Seitenanfang den KI-Übersetzungshinweis und verlinken direkt auf das deutsche Original.

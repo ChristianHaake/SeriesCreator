@@ -1,6 +1,7 @@
-import { CreatorHeader, CreatorLanguageMenu } from '../creator/CreatorShell';
+import { CreatorHeader } from '../creator/CreatorShell';
+import { creatorCopy } from '../creator/creator-copy';
 import React, { useRef, useState } from 'react';
-import { CheckCircle2, MoreHorizontal, Download, FileText, GraduationCap, Trash2, Upload, Printer } from "lucide-react";
+import { CheckCircle2, Menu, Download, Trash2, Upload, Printer } from "lucide-react";
 import type { ProjectData } from "../types";
 import { useTranslation } from "../i18n";
 import { PROJECT_FILE_EXTENSION } from '../domain/projectCodec';
@@ -9,6 +10,9 @@ import type { ProjectParseError } from '../domain/projectCodec';
 import { parseProjectTextInWorker } from '../domain/projectImport';
 import { BrandLogo } from './BrandLogo';
 import { localizedPath } from '../seo/routes';
+
+const LANGUAGE_CODES = ['de', 'en', 'fr', 'es', 'nl'] as const;
+const LANGUAGE_FLAGS = { de: '🇩🇪', en: '🇬🇧', fr: '🇫🇷', es: '🇪🇸', nl: '🇳🇱' } as const;
 
 export type ProjectImportFailure = ProjectParseError | 'readFailed';
 
@@ -39,6 +43,7 @@ export function AppHeader({
 }: Props) {
   const { t, locale, setLocale } = useTranslation();
   const importInputRef = useRef<HTMLInputElement | null>(null);
+  const menuToggleRef = useRef<HTMLButtonElement | null>(null);
   const [isImporting, setIsImporting] = useState(false);
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const input = event.currentTarget;
@@ -73,29 +78,34 @@ export function AppHeader({
     <CreatorHeader
       className="app-header"
       identity={
-        <a href={localizedPath('/', locale)} className="brand">
-          <BrandLogo className="brand__logo" label={t.appTitle} />
-          {isHome
-            ? <h1 className="brand__tagline">{t.appSubtitle}</h1>
-            : <span className="brand__tagline">{t.appSubtitle}</span>}
-        </a>
+        <div className="header-identity">
+          <a href={localizedPath('/', locale)} className="brand">
+            <BrandLogo className="brand__logo" label={t.appTitle} />
+            {isHome
+              ? <h1 className="brand__tagline">{t.appSubtitle}</h1>
+              : <span className="brand__tagline">{t.appSubtitle}</span>}
+          </a>
+          <span className="local-badge">
+            <CheckCircle2 aria-hidden="true" size={16} strokeWidth={2.5} />
+            <span>{t.localProcessing}</span>
+          </span>
+        </div>
       }
       controls={
         <div className="header-meta">
-          <div className="header-meta__top">
-            <CreatorLanguageMenu
-              value={locale}
-              onChange={setLocale}
-              languages={['de', 'en', 'fr', 'es', 'nl']}
-              label={t.languageLabel}
-              selectClassName="language-switcher"
-            />
-
-            <span className="local-badge">
-              <CheckCircle2 aria-hidden="true" size={16} strokeWidth={2.5} />
-              <span>{t.localProcessing}</span>
-            </span>
-          </div>
+          <label data-creator-language="">
+            <span>{t.languageLabel}</span>
+            <select className="language-switcher" value={locale} onChange={(event) => {
+              const selected = LANGUAGE_CODES.find(code => code === event.currentTarget.value);
+              if (selected) setLocale(selected);
+            }}>
+              {LANGUAGE_CODES.map(code => (
+                <option key={code} value={code} lang={code} aria-label={creatorCopy[code].name}>
+                  {LANGUAGE_FLAGS[code]}
+                </option>
+              ))}
+            </select>
+          </label>
 
           <div className="app-header__controls" role="toolbar" aria-label={t.headerActionsLabel}>
             {/* Save stays out of the menu: this app has no accounts and no server
@@ -108,18 +118,18 @@ export function AppHeader({
             )}
 
             <button
+              ref={menuToggleRef}
               type="button"
               className="btn-header ui-button header-actions__toggle"
               popoverTarget="header-actions-menu"
               aria-label={t.moreActions}
               title={t.moreActions}
             >
-              <MoreHorizontal size={16} />
+              <Menu size={18} aria-hidden="true" />
+              <span>{t.moreActions}</span>
             </button>
 
-            {/* A native popover: Escape, light dismiss and top-layer stacking come
-                from the platform. On wide viewports CSS renders it inline instead,
-                so the desktop toolbar is unchanged and the toggle is hidden. */}
+            {/* The native popover supports Escape and light dismiss on every viewport. */}
             <div
               id="header-actions-menu"
               popover="auto"
@@ -139,7 +149,7 @@ export function AppHeader({
                     type="button"
                     className="btn-header ui-button"
                     onClick={(event) => {
-                      if (dialogTriggerRef) dialogTriggerRef.current = event.currentTarget;
+                      if (dialogTriggerRef) dialogTriggerRef.current = menuToggleRef.current ?? event.currentTarget;
                       importInputRef.current?.click();
                     }}
                     aria-label={t.btnLoad}
@@ -162,21 +172,6 @@ export function AppHeader({
                   />
                 </>
               )}
-              {onShowExamples && (
-                <button
-                  type="button"
-                  className="btn-header ui-button"
-                  onClick={(event) => {
-                    if (dialogTriggerRef) dialogTriggerRef.current = event.currentTarget;
-                    onShowExamples();
-                  }}
-                  aria-label={t.btnExamples}
-                  title={t.btnExamples}
-                >
-                  <FileText size={16} />
-                  <span>{t.btnExamples}</span>
-                </button>
-              )}
               {onHtmlExport && (
                 <button type="button" className="btn-header ui-button" onClick={onHtmlExport} aria-label={t.btnHtml} title={t.btnHtml}>
                   <Download size={16} />
@@ -189,17 +184,13 @@ export function AppHeader({
                   <span>{t.btnPdf}</span>
                 </button>
               )}
-              <a href={localizedPath('/lehrkraefte', locale)} className="btn-header ui-button" aria-label={t.btnTeachers} title={t.btnTeachers}>
-                <GraduationCap size={16} />
-                <span>{t.btnTeachers}</span>
-              </a>
               {/* Destructive, so it sits last rather than first as it did before. */}
               {onReset && (
                 <button
                   type="button"
                   className="btn-header ui-button ui-button--danger"
                   onClick={(event) => {
-                    if (dialogTriggerRef) dialogTriggerRef.current = event.currentTarget;
+                    if (dialogTriggerRef) dialogTriggerRef.current = menuToggleRef.current ?? event.currentTarget;
                     onReset();
                   }}
                   aria-label={t.btnReset}
@@ -209,6 +200,26 @@ export function AppHeader({
                   <span>{t.btnReset}</span>
                 </button>
               )}
+              <nav className="header-actions__links" aria-label={t.moreActions}>
+                <a href={localizedPath('/hilfe', locale)}>{t.footerHelp}</a>
+                <a href={localizedPath('/kontakt', locale)}>{t.footerContact}</a>
+                <a
+                  href={localizedPath('/beispiele', locale)}
+                  onClick={(event) => {
+                    if (!onShowExamples || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    if (dialogTriggerRef) dialogTriggerRef.current = menuToggleRef.current ?? event.currentTarget;
+                    onShowExamples();
+                  }}
+                >
+                  {t.footerExamples}
+                </a>
+                <a href={localizedPath('/ueber', locale)}>{t.footerAbout}</a>
+                <a href={localizedPath('/lehrkraefte', locale)}>{t.footerTeachers}</a>
+                <a href={localizedPath('/nutzungsbedingungen', locale)}>{t.footerTerms}</a>
+                <a href={localizedPath('/datenschutz', locale)}>{t.footerPrivacyPolicy}</a>
+                <a href={localizedPath('/impressum', locale)}>{t.footerImprint}</a>
+              </nav>
             </div>
           </div>
         </div>

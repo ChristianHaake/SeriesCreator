@@ -8,23 +8,25 @@ Plattform und stellt die schulische Projektarbeit in den Vordergrund.
 
 ## Anwendungsschale
 
-- Header: App-Logo, Sprachmenü mit ausgeschriebenen Namen, Hinweis auf lokale Verarbeitung und
-  Projektaktionen
+- Header: App-Logo, kurzer Hinweis auf lokale Verarbeitung, Sprachwahl mit Fahnen,
+  direkt erreichbarer Projektdatei-Export und ein Menü für Projektaktionen,
+  Hilfe, Beispiele und rechtliche Seiten
 - Hauptbereich: Editor und Live-Vorschau
-- Footer: Hilfe, Über, Lehrkräfte, Datenschutz, Impressum und Repository
+- Footer: haak3 und Hinweis auf lokale Daten links; Unterstützung, weitere Apps
+  und GitHub rechts
 - Inhaltsseiten: eigene, direkt erreichbare Routen mit Rückweg zur App
 
 ## Editor
 
 Der Editor ist nach Aufgabe statt nach Datenstruktur gegliedert:
 
-1. **Info:** Anbieter, Kategorie, Serientitel, Urheber:in, Cover,
-   Beschreibung, Alters-/Klassenstufe, Projektstatus, Genre und Mitwirkende.
+1. **Serie:** Titel, Beschreibung, Urheber:in, Cover, Zielgruppe, Genre und Mitwirkende.
+   Anbieter, Kategorie und Projektstatus liegen in einer aufklappbaren Vorschau-Einstellung.
 2. **Episoden:** Staffeln auswählen, anlegen, umbenennen oder leer löschen;
    Episoden anlegen, bearbeiten, löschen und per Hoch-/Runter-Schaltfläche
    sortieren.
-3. **Details:** Projektverlauf/Reflexion, frei benennbare Konzeptsektion und
-   Quellen.
+3. **Abschluss:** Projektverlauf/Reflexion, frei benennbare Konzeptsektion und
+   Quellen. Die Schritte sind auch am Ende jedes Abschnitts erreichbar.
 
 Seltene oder riskante Aktionen liegen nicht im primären Eingabefluss.
 Ersetzende Aktionen wie Reset, Import und Beispielauswahl verlangen eine
@@ -39,8 +41,8 @@ Die Staffelwahl bestimmt, welche Episoden im Raster sichtbar sind.
 ## Responsive Verhalten
 
 - Desktop: Editor und Vorschau nebeneinander
-- Smartphone und schmales Tablet: expliziter Schalter zwischen Editor und
-  Vorschau
+- Smartphone und schmales Tablet: oben haftender Schalter zwischen Editor und
+  Vorschau; kompakter Header
 - Mindestbreite: 320 CSS-Pixel ohne horizontales Seitenscrolling
 - Aktionsleisten dürfen umbrechen; bedeutungsvolle Beschriftungen werden nicht
   abgeschnitten
