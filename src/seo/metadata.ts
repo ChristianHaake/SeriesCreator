@@ -4,6 +4,7 @@ export type SeoPath =
   | '/'
   | '/beispiele'
   | '/hilfe'
+  | '/kontakt'
   | '/ueber'
   | '/lehrkraefte'
   | '/verantwortungsvoll'
@@ -33,6 +34,10 @@ export const seoMetadata = {
     '/hilfe': {
       title: 'Hilfe und Anleitung · SeriesCreator',
       description: 'Erfahre, wie du Staffeln und Episoden planst, Beispiele lädst, Projekte speicherst und Präsentationen exportierst.',
+    },
+    '/kontakt': {
+      title: 'Kontakt und Feedback · SeriesCreator',
+      description: 'Kontakt per E-Mail, Rückmeldeformulare für Fehler und Funktionswünsche sowie verifizierte Profile zu SeriesCreator.',
     },
     '/ueber': {
       title: 'Über SeriesCreator',
@@ -77,6 +82,10 @@ export const seoMetadata = {
       title: 'Help and guide · SeriesCreator',
       description: 'Learn to plan seasons and episodes, load examples, save projects, and export presentations.',
     },
+    '/kontakt': {
+      title: 'Contact and feedback · SeriesCreator',
+      description: 'Email contact, bug and feature feedback forms, and verified social profiles for SeriesCreator.',
+    },
     '/ueber': {
       title: 'About SeriesCreator',
       description: 'Learn how SeriesCreator structures classroom topics as fictional series projects with sources and reflection.',
@@ -119,6 +128,10 @@ export const seoMetadata = {
     '/hilfe': {
       title: 'Aide et mode d’emploi · SeriesCreator',
       description: 'Apprenez à organiser saisons et épisodes, charger des exemples, enregistrer des projets et exporter des présentations.',
+    },
+    '/kontakt': {
+      title: 'Contact et retours · SeriesCreator',
+      description: 'Contact par e-mail, formulaires de signalement et de suggestion ainsi que profils vérifiés pour SeriesCreator.',
     },
     '/ueber': {
       title: 'À propos de SeriesCreator',
@@ -163,6 +176,10 @@ export const seoMetadata = {
       title: 'Ayuda y guía · SeriesCreator',
       description: 'Aprende a planificar temporadas y episodios, cargar ejemplos, guardar proyectos y exportar presentaciones.',
     },
+    '/kontakt': {
+      title: 'Contacto y comentarios · SeriesCreator',
+      description: 'Contacto por correo electrónico, formularios para errores y sugerencias y perfiles verificados de SeriesCreator.',
+    },
     '/ueber': {
       title: 'Acerca de SeriesCreator',
       description: 'Conoce cómo SeriesCreator organiza temas de clase como proyectos de series ficticias con fuentes y reflexión.',
@@ -205,6 +222,10 @@ export const seoMetadata = {
     '/hilfe': {
       title: 'Hulp en handleiding · SeriesCreator',
       description: 'Leer seizoenen en afleveringen plannen, voorbeelden laden, projecten opslaan en presentaties exporteren.',
+    },
+    '/kontakt': {
+      title: 'Contact en feedback · SeriesCreator',
+      description: 'E-mailcontact, formulieren voor foutmeldingen en functievoorstellen en geverifieerde profielen voor SeriesCreator.',
     },
     '/ueber': {
       title: 'Over SeriesCreator',

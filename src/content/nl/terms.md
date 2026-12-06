@@ -1,3 +1,5 @@
+Deze Nederlandse vertaling is door AI gemaakt. Alleen de Duitse versie is juridisch bindend: [Nutzungsbedingungen (Duits)](/nutzungsbedingungen?lang=de).
+
 ## Onderwijsdoel
 
 Met SeriesCreator kun je lesonderwerpen plannen en presenteren als fictieve

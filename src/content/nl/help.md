@@ -62,6 +62,9 @@ persoonsgegevens of materiaal waarvoor je geen toestemming hebt.
 
 ## Een probleem melden of een idee voorstellen
 
-Mail naar [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
+- [Fout melden](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Functie voorstellen](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Voor algemene en privacyvragen kun je mailen naar [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
 Vermeld je browser en de stappen die je hebt gezet, maar stuur geen
 projectinhoud of persoonsgegevens mee.

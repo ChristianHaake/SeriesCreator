@@ -18,10 +18,12 @@ fallback configured in `wrangler.jsonc`.
 
 - `src/components`: application shell, editor, preview, print, and presentation
   components.
+- `src/creator`: shared allowlisted Creator shell, footer, language menu,
+  dialog, status, and styling synced from `Agent-Memory` (`creator-source.lock.json`).
 - `src/domain`: validation, project codec, bundled examples, and shared limits.
 - `src/i18n`: locale context, provider, hook, and dictionaries for de/en/fr/es/nl.
-- `src/content`: bundled Markdown pages for help, privacy, legal, educator, and
-  responsible-use content.
+- `src/content`: bundled Markdown pages for help, contact, support, privacy,
+  legal, terms, educator, and responsible-use content.
 - `src/store`: local project state and persistence.
 
 ## State
@@ -94,7 +96,7 @@ Cloudflare-hosted app origin and Cloudflare Web Analytics endpoints declared in
   explicitly with `npm run deploy:stage` from a clean reviewed commit
 - Build command: `npm run build`
 - Output directory: `dist`
-- Public routes: 10 paths in five languages, prerendered to HTML during
+- Public routes: 11 paths in five languages, prerendered to HTML during
   `npm run build`; existing German paths remain unchanged, other languages use
   `/en`, `/fr`, `/es` and `/nl` prefixes
 - Route language overrides saved browser preference; client navigation keeps

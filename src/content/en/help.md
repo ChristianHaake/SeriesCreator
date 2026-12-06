@@ -52,6 +52,9 @@ personal data, or material without permission.
 
 ## Report a problem or suggest an idea
 
-Email [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
+- [Report an error](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Suggest a feature](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+For general and privacy enquiries, email [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
 Include your browser and the steps involved, but no project content or
 personal data.

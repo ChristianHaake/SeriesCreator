@@ -5,7 +5,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Standard version: `1.1.0-draft`
 
-Last reviewed: `2026-11-26`
+Last reviewed: `2026-12-05`
 
 ## Exceptions
 
@@ -48,4 +48,11 @@ Resolved: 2026-07-16
   those upstream ranges select a patched release themselves.
 - Localized support information is served at `/unterstuetzung`; translation
   keys, nonempty values and placeholders are checked by the regular test gate.
-  Help and support expose `apps@haak3.de` for feedback in all five languages.
+  Help, contact (`/kontakt`) and support expose `apps@haak3.de` and the
+  assigned Creator error and feature forms in all five languages.
+- Shared Creator shell, language menu, footer (`Weitere Apps`), confirmation
+  dialog, live status and contract tests are synced from `Agent-Memory` commit
+  `d6d65ec5191edf233e68509419dbc42289eadfc2` (`creator-source.lock.json`).
+- Non-German legal pages (`en`, `fr`, `es`, `nl` terms, privacy and imprint)
+  carry the required AI-translation disclaimer at the top and link directly to
+  the authoritative German route.

@@ -6,7 +6,7 @@ import { localizedPath } from '../seo/routes';
 
 interface Props {
   examples: ExampleProject[];
-  onChoose: (id: ExampleProjectId) => void;
+  onChoose: (id: ExampleProjectId, trigger?: HTMLElement) => void;
   onClose: () => void;
   standalone?: boolean;
 }
@@ -152,7 +152,7 @@ export function ExampleGallery({ examples, onChoose, onClose, standalone = false
                 <button
                   type="button"
                   className="ui-button example-card__use"
-                  onClick={() => onChoose(example.id)}
+                  onClick={(event) => onChoose(example.id, event.currentTarget)}
                 >
                   <Play size={16} aria-hidden="true" />
                   <span>{t.btnUseExample}</span>

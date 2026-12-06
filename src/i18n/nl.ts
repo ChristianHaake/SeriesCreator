@@ -94,6 +94,7 @@ export const nl: Record<TranslationKey, string> = {
   footerPrivacy: "Gegevens blijven op je apparaat",
   footerSupport: "Steunen",
   footerHelp: "Hulp",
+  footerContact: "Contact",
   footerAbout: "Over",
   footerTeachers: "Leerkrachten",
   footerPrivacyPolicy: "Privacyverklaring",

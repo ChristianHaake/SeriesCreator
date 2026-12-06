@@ -2,7 +2,7 @@ export const languages = ['de', 'en', 'fr', 'es', 'nl'] as const;
 export type SeoLanguage = typeof languages[number];
 
 export const publicPaths = [
-  '/', '/beispiele', '/hilfe', '/ueber', '/lehrkraefte',
+  '/', '/beispiele', '/hilfe', '/kontakt', '/ueber', '/lehrkraefte',
   '/verantwortungsvoll', '/unterstuetzung', '/nutzungsbedingungen',
   '/datenschutz', '/impressum',
 ] as const;

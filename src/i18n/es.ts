@@ -95,6 +95,7 @@ export const es: Record<TranslationKey, string> = {
   footerPrivacy: "Los datos se quedan en tu dispositivo",
   footerSupport: "Apoyo",
   footerHelp: "Ayuda",
+  footerContact: "Contacto",
   footerAbout: "Acerca de",
   footerTeachers: "Docentes",
   footerPrivacyPolicy: "Política de privacidad",

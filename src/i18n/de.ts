@@ -96,6 +96,7 @@ export const de = {
   footerTerms: "Nutzungsbedingungen",
   footerGitHub: "SeriesCreator: Quellcode auf GitHub",
   footerHelp: "Hilfe",
+  footerContact: "Kontakt",
   footerAbout: "Über",
   footerTeachers: "Lehrkräfte",
   footerPrivacyPolicy: "Datenschutz",

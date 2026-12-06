@@ -1,5 +1,7 @@
 import support from "./unterstuetzung.md?raw";
+import kontakt from "./kontakt.md?raw";
 import supportEn from "./en/support.md?raw";
+import contactEn from "./en/contact.md?raw";
 import datenschutz from "./datenschutz.md?raw";
 import hilfe from "./hilfe.md?raw";
 import impressum from "./impressum.md?raw";
@@ -15,6 +17,7 @@ import educatorsEn from "./en/educators.md?raw";
 import responsibleEn from "./en/responsible-use.md?raw";
 import termsEn from "./en/terms.md?raw";
 import supportFr from "./fr/support.md?raw";
+import contactFr from "./fr/contact.md?raw";
 import helpFr from "./fr/help.md?raw";
 import aboutFr from "./fr/about.md?raw";
 import educatorsFr from "./fr/educators.md?raw";
@@ -23,6 +26,7 @@ import termsFr from "./fr/terms.md?raw";
 import privacyFr from "./fr/privacy.md?raw";
 import legalFr from "./fr/legal.md?raw";
 import supportEs from "./es/support.md?raw";
+import contactEs from "./es/contact.md?raw";
 import helpEs from "./es/help.md?raw";
 import aboutEs from "./es/about.md?raw";
 import educatorsEs from "./es/educators.md?raw";
@@ -31,6 +35,7 @@ import termsEs from "./es/terms.md?raw";
 import privacyEs from "./es/privacy.md?raw";
 import legalEs from "./es/legal.md?raw";
 import supportNl from "./nl/support.md?raw";
+import contactNl from "./nl/contact.md?raw";
 import helpNl from "./nl/help.md?raw";
 import aboutNl from "./nl/about.md?raw";
 import educatorsNl from "./nl/educators.md?raw";
@@ -42,6 +47,7 @@ import legalNl from "./nl/legal.md?raw";
 export const contentPages = {
   de: {
     "/unterstuetzung": { title: "Unterstützung", content: support },
+    "/kontakt": { title: "Kontakt", content: kontakt },
     "/hilfe": { title: "Hilfe", content: hilfe },
     "/ueber": { title: "Über das Projekt", content: ueber },
     "/lehrkraefte": {
@@ -61,6 +67,7 @@ export const contentPages = {
   },
   en: {
     "/unterstuetzung": { title: "Support", content: supportEn },
+    "/kontakt": { title: "Contact", content: contactEn },
     "/hilfe": { title: "Help", content: helpEn },
     "/ueber": { title: "About the project", content: aboutEn },
     "/lehrkraefte": {
@@ -77,6 +84,7 @@ export const contentPages = {
   },
   fr: {
     "/unterstuetzung": { title: "Soutien", content: supportFr },
+    "/kontakt": { title: "Contact", content: contactFr },
     "/hilfe": { title: "Aide", content: helpFr },
     "/ueber": { title: "À propos du projet", content: aboutFr },
     "/lehrkraefte": { title: "Informations pour le personnel enseignant", content: educatorsFr },
@@ -87,6 +95,7 @@ export const contentPages = {
   },
   es: {
     "/unterstuetzung": { title: "Apoyo", content: supportEs },
+    "/kontakt": { title: "Contacto", content: contactEs },
     "/hilfe": { title: "Ayuda", content: helpEs },
     "/ueber": { title: "Acerca del proyecto", content: aboutEs },
     "/lehrkraefte": { title: "Información para docentes", content: educatorsEs },
@@ -97,6 +106,7 @@ export const contentPages = {
   },
   nl: {
     "/unterstuetzung": { title: "Ondersteuning", content: supportNl },
+    "/kontakt": { title: "Contact", content: contactNl },
     "/hilfe": { title: "Hulp", content: helpNl },
     "/ueber": { title: "Over het project", content: aboutNl },
     "/lehrkraefte": { title: "Informatie voor docenten", content: educatorsNl },

@@ -7,7 +7,7 @@ if (expectedCommit && !/^[a-f0-9]{40}$/.test(expectedCommit)) {
 }
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const routes = [
-  '/', '/hilfe', '/beispiele', '/ueber', '/lehrkraefte',
+  '/', '/hilfe', '/kontakt', '/beispiele', '/ueber', '/lehrkraefte',
   '/verantwortungsvoll', '/unterstuetzung', '/nutzungsbedingungen',
   '/datenschutz', '/impressum',
 ];

@@ -188,7 +188,7 @@ export function exportProjectToHtml(
       html += '<p>' + escapeHtml(data.description) + '</p></div>';
     } else if (currentIndex < allEpisodes.length) {
       const ep = allEpisodes[currentIndex];
-      html = '<div class="episode-container"><div class="episode-text"><button id="backToOverview" class="episode-back" type="button">${t.backToApp || 'Back to overview'}</button>';
+      html = '<div class="episode-container"><div class="episode-text"><button id="backToOverview" class="episode-back" type="button">${t.lblBackToSelection ? `← ${t.lblBackToSelection}` : (t.backToApp || 'Back to overview')}</button>';
       if (ep.thumbnailUrl) {
         html += '<img class="episode-image" src="' + escapeHtml(ep.thumbnailUrl) + '" alt="' + escapeHtml(ep.altText || ep.title) + '">';
       } else {

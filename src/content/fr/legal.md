@@ -1,3 +1,5 @@
+Cette traduction française a été générée par une intelligence artificielle. Seule la version allemande fait foi : [Impressum (allemand)](/impressum?lang=de).
+
 ## Informations au titre du § 5 de la DDG
 
 Christian Haake\

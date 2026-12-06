@@ -60,6 +60,9 @@ personales reales ni materiales para los que no tengas autorización.
 
 ## Informar de un problema o proponer una idea
 
-Escribe a [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
+- [Informar de un error](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Sugerir una función](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Para consultas generales o de privacidad, escribe a [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback).
 Indica el navegador y los pasos que seguiste, pero no incluyas contenido del
 proyecto ni datos personales.

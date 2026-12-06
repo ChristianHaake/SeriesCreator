@@ -1,22 +1,36 @@
+import { CreatorFooter } from '../creator/CreatorFooter';
 import { useTranslation } from '../i18n';
 import { localizedPath } from '../seo/routes';
 
 export function AppFooter({ onShowExamples }: { onShowExamples?: () => void }) {
   const { t, locale } = useTranslation();
   return (
-    <footer className="app-footer">
-      <div className="app-footer__identity">
-        <a href="https://haak3.de/">haak3</a>
-        <span className="app-footer__privacy">{t.footerPrivacy}</span>
-      </div>
-      <div className="app-footer__right">
-        <nav className="app-footer__nav" aria-label={t.footerNavigation}>
+    <CreatorFooter
+      className="app-footer"
+      innerClassName="app-footer__right"
+      navClassName="app-footer__nav"
+      locale={locale}
+      navigationLabel={t.footerNavigation}
+      identity={
+        <div className="app-footer__identity">
+          <a href="https://haak3.de/">haak3</a>
+          <span className="app-footer__privacy">{t.footerPrivacy}</span>
+        </div>
+      }
+      links={
+        <>
           <a href={localizedPath('/hilfe', locale)}>{t.footerHelp}</a>
-          <a href={localizedPath('/beispiele', locale)} onClick={(event) => {
-            if (!onShowExamples || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            onShowExamples();
-          }}>{t.footerExamples}</a>
+          <a href={localizedPath('/kontakt', locale)}>{t.footerContact}</a>
+          <a
+            href={localizedPath('/beispiele', locale)}
+            onClick={(event) => {
+              if (!onShowExamples || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onShowExamples();
+            }}
+          >
+            {t.footerExamples}
+          </a>
           <a href={localizedPath('/ueber', locale)}>{t.footerAbout}</a>
           <a href={localizedPath('/lehrkraefte', locale)}>{t.footerTeachers}</a>
           <a href={localizedPath('/nutzungsbedingungen', locale)}>{t.footerTerms}</a>
@@ -34,7 +48,9 @@ export function AppFooter({ onShowExamples }: { onShowExamples?: () => void }) {
             </svg>
             <span className="github-link__tooltip" aria-hidden="true">{t.footerGitHub}</span>
           </a>
-        </nav>
+        </>
+      }
+      actions={
         <a
           className="app-footer__coffee"
           href={localizedPath('/unterstuetzung', locale)}
@@ -44,7 +60,7 @@ export function AppFooter({ onShowExamples }: { onShowExamples?: () => void }) {
           </svg>
           <span>{t.footerSupport}</span>
         </a>
-      </div>
-    </footer>
+      }
+    />
   );
 }

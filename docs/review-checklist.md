@@ -6,8 +6,8 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 ## Release
 
 - Version: `2.0.0` (in Vorbereitung)
-- Review date: `2026-11-26` (Redesign-Prüfung in Vorbereitung)
-- Reviewer: Codex (automatisierte Prüfung; manuelle Freigaben weiter offen)
+- Review date: `2026-12-06` (Redesign- und Creator-Referenz-Prüfung; manuelle Freigaben weiter offen)
+- Reviewer: Antigravity / Codex (automatisierte Prüfung; manuelle Freigaben weiter offen)
 
 ## Product
 
@@ -49,17 +49,18 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 ## Content and legal
 
-- [x] Hilfe, Datenschutz und Impressum unterstützen direkte Navigation.
-- [x] Footer verlinkt Pflichtseiten einschließlich Unterstützung und Repository.
+- [x] Hilfe, Kontakt, Unterstützung, Datenschutz und Impressum unterstützen direkte Navigation.
+- [x] Footer verlinkt Pflichtseiten einschließlich Kontakt, „Weitere Apps“, Unterstützung und Repository.
 - [x] Unterstützung hat eine eigene Route, einen lokalisierten Anbieterlink und einen Datenschutzhinweis.
-- [x] Hilfe und Unterstützung bieten in allen fünf Sprachen einen sichtbaren Feedbackkontakt per E-Mail.
+- [x] Hilfe, Kontakt und Unterstützung bieten in allen fünf Sprachen `apps@haak3.de` sowie die zugewiesenen Creator-Fehler- und Funktionsformulare.
+- [x] Fremdsprachige Rechtstexte (`en`, `fr`, `es`, `nl`) tragen am Seitenanfang den KI-Übersetzungshinweis und verlinken direkt auf das deutsche Original.
 - [x] Markdown rendert kein unsicheres Raw HTML.
 - [x] Pflichtseiten sind in Deutsch, Englisch, Französisch, Spanisch und Niederländisch vorhanden; die Rechtstexte warten auf Betreiberprüfung.
 - [ ] Rechtstexte wurden durch den Betreiber final geprüft.
 
 ## Search visibility
 
-- [x] 50 öffentliche Sprach-URLs werden mit lesbarem HTML, eigenem Titel, Beschreibung, H1, Canonical, Social-Metadaten und `hreflang` gebaut.
+- [x] 55 öffentliche Sprach-URLs werden mit lesbarem HTML, eigenem Titel, Beschreibung, H1, Canonical, Social-Metadaten, `hreflang` und genau einem Analytics-Beacon gebaut.
 - [x] Bisherige deutsche URLs bleiben erhalten; unbekannte URLs liefern im lokalen Cloudflare-Server HTTP 404.
 - [x] Sitemap, `robots.txt`-Verweis und Stage-`noindex` sind im Build und lokalem Cloudflare-Server geprüft.
 - [x] Search-Console-Property und Ausgangswerte sind in `docs/seo-search-console.md` dokumentiert.
@@ -78,7 +79,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 - [x] Stage-Deploy, Commit-Smoke und automatisierte fünfsprachige Stage-Flows abgeschlossen.
 - [ ] Manuelle fünfsprachige Stage-Abnahme auf Zielgeräten abgeschlossen.
 - [x] Production-Smoke für den Redesign-Release auf der endgültigen URL bestanden (2026-12-04).
-- [x] HTML revalidiert; gebaute Assets und Beispielbilder werden immutable gecacht.
+- [x] HTML und Beispielbilder revalidieren; gebaute Fingerabdruck-Assets werden immutable gecacht.
 - [x] README, Paketmetadaten und Lizenz nennen GPL-3.0-only.
 - [x] Abhängigkeits-Audit meldet keine bekannte Schwachstelle.
 - [x] Standard-Ausnahmen sind dokumentiert.

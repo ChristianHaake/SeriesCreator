@@ -162,6 +162,47 @@ report still reflected the pre-release crawl; Core Web Vitals had insufficient
 real-user data. Exact results and the delayed follow-up are in
 `docs/seo-search-console.md`.
 
+## Creator reference, contact, legal notices and print parity (2026-12-05 / 2026-12-06)
+
+On top of `main` (`a5f5f03`), the checkout integrates the pinned shared Creator
+reference from `Agent-Memory` (`d6d65ec5191edf233e68509419dbc42289eadfc2`,
+verified idempotent via `scripts/sync-creator.mjs`) while preserving localized
+SEO paths across all five languages:
+
+- Adopted `CreatorHeader`, `CreatorLanguageMenu`, `CreatorFooter` (`Weitere Apps`
+  in all five languages, #61), `CreatorDialog` (focus containment and return),
+  `CreatorStatus`, and the shared footer/dialog Playwright contracts.
+- Added the localized `/kontakt` route in all five languages (55 prerendered
+  public HTML pages and `sitemap.xml` entries), exposing `apps@haak3.de`, the
+  assigned Creator error and feature Jira forms, and 44×44 px external profile
+  links with decorative local icons; aligned `/unterstuetzung` and `/hilfe`
+  with the same feedback forms (#54) and unified all remaining privacy/legal
+  contact addresses to `apps@haak3.de`.
+- Added the required AI-translation disclaimer and direct link to the
+  authoritative German original on all 12 non-German legal pages (#62).
+- Verified single-instance Cloudflare Web Analytics beacon injection across all
+  55 prerendered routes in `check:seo` and E2E (#64).
+- Preserved season headings and per-season episode numbering in `PrintLayout`,
+  aligned `.node-version` (`22.13.0`) with `package.json`, pinned `.app-footer`
+  and `.confirm-dialog` light shell tokens against OS dark-mode contrast
+  collisions, and removed unused `src/App.css`.
+
+Verification on Node 22.23.3 (`npm 10.9.9`): `npm run lint`, `npm run typecheck`,
+`npm run build:examples` (10 validated `.seriescreator` files), `npm test`
+(94 unit/component tests across 13 suites), `npm run build` (55 prerendered
+routes), `npm run check:seo`, and `npm audit --audit-level=low` (0
+vulnerabilities) passed. Playwright passed 118 browser tests across Chromium,
+WebKit and Mobile Chrome (2 WebKit CDP print checks skipped by design). Local
+Firefox remains subject to the previously documented macOS `plugin-container.app`
+startup restriction and requires CI verification.
+
+Stage and CI verification for PR #66:
+
+- **Source commit on Stage:** `78a09a3233d117068ac563725e638cbdce99c4f1` (`seriescreator-stage`, Worker version `f423482d-fc89-451f-8d9b-cc3aded8d48c` at `https://stage.seriescreator.haak3.de/`).
+- **Stage smoke (`smoke:stage`):** passed for all 11 German routes (including `/kontakt`), representative language routes (`/en`, `/fr/lehrkraefte`, `/es/beispiele`, `/nl/hilfe`), `sitemap.xml`, HTTP 404, example asset, security headers, `X-Robots-Tag: noindex`, and commit marker.
+- **Stage browser E2E:** 117 passed, 2 skipped (WebKit CDP print checks) in the full Chromium/WebKit/Mobile Chrome run against `https://stage.seriescreator.haak3.de/`, plus 1/1 passed on immediate re-run of `tests/e2e/accessibility.spec.ts:101` (WebKit) after a transient 30s `page.goto('/en')` network timeout.
+- **GitHub Actions CI (`47681974054`):** passed in 7m 44s (`174 passed, 4 skipped` across Chromium, Firefox, WebKit, and Mobile Chrome, plus `npm audit --audit-level=low` with 0 vulnerabilities).
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive

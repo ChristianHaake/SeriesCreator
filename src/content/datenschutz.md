@@ -97,4 +97,4 @@ Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem besteht ein
 Beschwerderecht bei einer Datenschutzaufsichtsbehörde.
 
 Anfragen können an
-[christianhaake@gmail.com](mailto:christianhaake@gmail.com) gerichtet werden.
+[apps@haak3.de](mailto:apps@haak3.de) gerichtet werden.

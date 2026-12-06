@@ -1,3 +1,5 @@
+Cette traduction française a été générée par une intelligence artificielle. Seule la version allemande fait foi : [Datenschutz (allemand)](/datenschutz?lang=de).
+
 Version du 9 novembre 2026
 
 ## 1. Responsable du traitement
@@ -101,4 +103,4 @@ du traitement, de portabilité des données et d’opposition. Elles ont
 contrôle chargée de la protection des données.
 
 Les demandes peuvent être adressées à
-[christianhaake@gmail.com](mailto:christianhaake@gmail.com).
+[apps@haak3.de](mailto:apps@haak3.de).
