@@ -535,13 +535,26 @@ test('matches the reference flag switch and footer link order', async ({ page })
   expect(support!.x + support!.width).toBeLessThan(directory!.x);
   expect(directory!.x + directory!.width).toBeLessThan(github!.x);
 
-  await footer.getByRole('link', { name: 'haak3' }).focus();
-  await page.keyboard.press('Tab');
-  await expect(footer.getByRole('link', { name: 'Support' })).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(footer.getByRole('link', { name: 'More apps' })).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(footer.getByRole('link', { name: /GitHub/ })).toBeFocused();
+  const linkOrder = await footer.locator('a').evaluateAll(links =>
+    links.map(link => link.getAttribute('href')),
+  );
+  expect(linkOrder).toEqual([
+    'https://haak3.de/',
+    '/en/unterstuetzung',
+    'https://haak3.de/apps-fur-die-schule/',
+    'https://github.com/ChristianHaake/SeriesCreator',
+  ]);
+
+  // Safari's default Tab behavior can skip links unless full keyboard access is enabled.
+  if (test.info().project.name === 'chromium') {
+    await footer.getByRole('link', { name: 'haak3' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(footer.getByRole('link', { name: 'Support' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(footer.getByRole('link', { name: 'More apps' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(footer.getByRole('link', { name: /GitHub/ })).toBeFocused();
+  }
 });
 
 test('edits an episode in a dialog that previews the real card', async ({ page }) => {
