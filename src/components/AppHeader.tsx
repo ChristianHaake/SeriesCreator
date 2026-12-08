@@ -12,6 +12,7 @@ import { BrandLogo } from './BrandLogo';
 import { localizedPath } from '../seo/routes';
 
 const LANGUAGE_CODES = ['de', 'en', 'fr', 'es', 'nl'] as const;
+const LANGUAGE_FLAGS = { de: '🇩🇪', en: '🇬🇧', fr: '🇫🇷', es: '🇪🇸', nl: '🇳🇱' } as const;
 
 export type ProjectImportFailure = ProjectParseError | 'readFailed';
 
@@ -100,7 +101,7 @@ export function AppHeader({
             }}>
               {LANGUAGE_CODES.map(code => (
                 <option key={code} value={code} lang={code} aria-label={creatorCopy[code].name}>
-                  {creatorCopy[code].name}
+                  {LANGUAGE_FLAGS[code]}
                 </option>
               ))}
             </select>

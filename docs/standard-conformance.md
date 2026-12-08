@@ -9,6 +9,11 @@ Last reviewed: `2026-12-08`
 
 ## Exceptions
 
+- By explicit operator request on 2026-12-08, the language selector shows
+  flags instead of visible language names. Each option retains its full native
+  language name as its accessible name. The native select remains labeled,
+  keyboard operable and at least 44 × 44 CSS pixels. This is a deliberate
+  exception to the shared full-name/no-flags rule.
 - Legal and informational links are in the labeled header menu, so the footer
   can stay compact beside the editing workspace. The links remain available
   on all routes and at all viewport widths. This follows the neighboring
@@ -56,8 +61,8 @@ Resolved: 2026-07-16
 - Shared Creator shell, language menu, footer (`Weitere Apps`), confirmation
   dialog, live status and contract tests originate from `Agent-Memory` commit
   `d6d65ec5191edf233e68509419dbc42289eadfc2` (`creator-source.lock.json`).
-  The app header renders its native selector locally with full visible
-  language names, following the shared standard. The shared
+  The app header renders its native flag selector locally with full accessible
+  language names under the operator-approved exception above. The shared
   Creator shell remains synchronized without local changes.
 - Non-German legal pages (`en`, `fr`, `es`, `nl` terms, privacy and imprint)
   carry the required AI-translation disclaimer at the top and link directly to

@@ -518,12 +518,18 @@ test('keeps the German shell compact at the review viewport', async ({ page }) =
   expect(await page.locator('.app-header').evaluate((element) => element.getBoundingClientRect().height)).toBeLessThan(90);
 });
 
-test('shows full language names and preserves footer link order', async ({ page }) => {
+test('shows flag options with full accessible names and preserves footer link order', async ({ page }) => {
   await page.setViewportSize({ width: 1460, height: 854 });
   await page.goto('/');
   const language = page.locator('.language-switcher');
-  await expect(language.locator('option')).toHaveText(['Deutsch', 'English', 'Français', 'Español', 'Nederlands']);
-  expect((await language.boundingBox())!.width).toBeGreaterThanOrEqual(128);
+  await expect(language.locator('option')).toHaveText(['🇩🇪', '🇬🇧', '🇫🇷', '🇪🇸', '🇳🇱']);
+  for (const [index, name] of ['Deutsch', 'English', 'Français', 'Español', 'Nederlands'].entries()) {
+    await expect(language.locator('option').nth(index)).toHaveAccessibleName(name);
+  }
+  const languageBox = (await language.boundingBox())!;
+  expect(languageBox.width).toBeGreaterThanOrEqual(44);
+  expect(languageBox.width).toBeLessThan(80);
+  expect(languageBox.height).toBeGreaterThanOrEqual(44);
   await expect(language).toHaveAccessibleName('Sprache auswählen');
   await language.selectOption('en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');

@@ -1233,9 +1233,9 @@ input:not([type]):focus, input[type="text"]:focus, input[type="number"]:focus, t
   font: inherit;
   height: 44px;
   min-height: 44px;
-  min-width: 8rem;
-  width: auto;
-  font-size: 0.9rem;
+  min-width: 3.75rem;
+  width: 3.75rem;
+  font-size: 1.25rem;
   padding: 0 0.35rem;
 }
 
@@ -1293,7 +1293,6 @@ input:not([type]):focus, input[type="text"]:focus, input[type="number"]:focus, t
   .brand__logo { height: 38px; }
   .local-badge { display: none; }
   .header-meta { justify-content: space-between; }
-  .language-switcher { min-width: 8rem; }
   .app-header__controls { gap: 0.35rem; }
   .app-header__controls .btn-header { padding-inline: 0.6rem; }
   .app-header__controls .ui-button--primary span { display: none; }

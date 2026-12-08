@@ -11,7 +11,8 @@ All notable changes to this project will be documented in this file.
 - Keep image blocks inside narrow episode dialogs and make long presentation
   content fully scrollable by keyboard. HTML episodes use the full content width.
 - Restore contrasting input boundaries and focus indicators, 44 px episode
-  actions, full language names and a keyboard/hover GitHub tooltip.
+  actions, flag language options with full accessible names (operator-requested
+  exception) and a keyboard/hover GitHub tooltip.
 - Label the automatic status as a checklist and explain its ten criteria,
   preserving custom values and the existing project file format.
 - Preserve the next field's input focus when changing editor steps.

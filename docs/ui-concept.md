@@ -8,7 +8,7 @@ Plattform und stellt die schulische Projektarbeit in den Vordergrund.
 
 ## Anwendungsschale
 
-- Header: App-Logo, kurzer Hinweis auf lokale Verarbeitung, Sprachwahl mit vollständigen Eigennamen,
+- Header: App-Logo, kurzer Hinweis auf lokale Verarbeitung, Sprachwahl mit Fahnen und vollständigen Sprachnamen für Screenreader,
   direkt erreichbarer Projektdatei-Export und ein Menü für Projektaktionen,
   Hilfe, Beispiele und rechtliche Seiten
 - Hauptbereich: Editor und Live-Vorschau
