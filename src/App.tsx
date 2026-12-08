@@ -182,6 +182,7 @@ function App() {
 
   const activeSeason = data.seasons.find(s => s.id === activeSeasonId) || data.seasons[0];
   const completion = displayCompletion(data);
+  const completionLabel = data.completionOverride === undefined ? t.completionMeta : t.lblCompletionCustom;
 
   const showStatus = (key: TranslationKey, tone: StatusTone = 'success') => {
     setImportStatus(null);
@@ -421,7 +422,7 @@ function App() {
       <div className="app-main-content">
         {isPrinting && (missingImageAlt ? <div id="print-layout-container">{t.msgMissingImageAlt}</div> : <PrintLayout
           data={data}
-          completionLabel={t.completionMeta}
+          completionLabel={completionLabel}
           castLabel={t.castPrefix}
           genreLabel={t.genrePrefix}
           authorLabel={t.lblAuthor}
@@ -462,7 +463,7 @@ function App() {
             <h2 className="streaming-title">{data.title || t.titlePlaceholder}</h2>
             
             <div className="streaming-meta">
-              <span className="completion-score">{t.completionMeta} {completion}%</span>
+              <span className="completion-score" title={t.completionHint}>{completionLabel} {completion}%</span>
               <span>{new Date().getFullYear()}</span>
               <span className="age-rating">{data.ageRating || t.lblAge}</span>
               <span>{data.seasons.length} {data.seasons.length === 1 ? t.season : t.seasonPlural}</span>

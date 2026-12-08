@@ -205,7 +205,7 @@ test('loads a complete current example through the gallery', async ({ page }) =>
 
   await expect(page.getByText('Example project loaded.')).toBeVisible();
   await expect(page.locator('.streaming-title')).toHaveText('The School Climate Code');
-  await expect(page.locator('.completion-score')).toHaveText('Project status 100%');
+  await expect(page.locator('.completion-score')).toHaveText('Checklist 100%');
   await expect(page.locator('.streaming-facts')).toContainText('Created by: Class 8b');
   await expect(page.locator('.episode-card__image')).toHaveCount(3);
   const firstEpisode = page.locator('.episode-card').first();
@@ -253,6 +253,7 @@ test('renders the print layout with backgrounds and the full details step', asyn
   await page.getByLabel('Series Title').fill('Print Test Series');
   await page.getByRole('button', { name: '3. Finish', exact: true }).click();
   await page.getByLabel('Sources').fill('Class measurement log; school archive.');
+  await expect(page.getByLabel('Sources')).toHaveValue('Class measurement log; school archive.');
 
   const printLayout = page.locator('#print-layout-container');
 
@@ -517,12 +518,12 @@ test('keeps the German shell compact at the review viewport', async ({ page }) =
   expect(await page.locator('.app-header').evaluate((element) => element.getBoundingClientRect().height)).toBeLessThan(90);
 });
 
-test('matches the reference flag switch and footer link order', async ({ page }) => {
+test('shows full language names and preserves footer link order', async ({ page }) => {
   await page.setViewportSize({ width: 1460, height: 854 });
   await page.goto('/');
   const language = page.locator('.language-switcher');
-  await expect(language.locator('option')).toHaveText(['🇩🇪', '🇬🇧', '🇫🇷', '🇪🇸', '🇳🇱']);
-  expect((await language.boundingBox())!.width).toBeLessThan(70);
+  await expect(language.locator('option')).toHaveText(['Deutsch', 'English', 'Français', 'Español', 'Nederlands']);
+  expect((await language.boundingBox())!.width).toBeGreaterThanOrEqual(128);
   await expect(language).toHaveAccessibleName('Sprache auswählen');
   await language.selectOption('en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -631,7 +632,7 @@ test('reloads a project it saved itself', async ({ page }) => {
   await clickHeaderAction(page, 'Examples');
   await page.getByRole('main').getByRole('button', { name: 'Use example' }).first().click();
   await page.locator('dialog.confirm-dialog').getByRole('button', { name: 'Load example' }).click();
-  await expect(page.locator('.completion-score')).toHaveText('Project status 100%');
+  await expect(page.locator('.completion-score')).toHaveText('Checklist 100%');
 
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Save project file', exact: true }).click();
@@ -645,6 +646,6 @@ test('reloads a project it saved itself', async ({ page }) => {
   await page.getByRole('dialog').getByRole('button', { name: 'Load project file' }).click();
   await expect(page.getByText('Project file loaded.')).toBeVisible();
   await expect(page.locator('.streaming-title')).toHaveText('The School Climate Code');
-  await expect(page.locator('.completion-score')).toHaveText('Project status 100%');
+  await expect(page.locator('.completion-score')).toHaveText('Checklist 100%');
   await expect(page.locator('.episode-card__image')).toHaveCount(3);
 });

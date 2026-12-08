@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, Image as ImageIcon, Plus, Trash2, X } from 'lucide-
 import { fieldLimits, resourceLimits } from '../domain/constraints';
 import { useTranslation } from '../i18n';
 import { EpisodeCard } from './EpisodeCard';
+import { ConfirmDialog } from './ConfirmDialog';
 import { processImageUpload, type ImageUploadError } from '../domain/imageUpload';
 
 interface Props {
@@ -28,6 +29,10 @@ export function EpisodeDialog({ episode, seasonId, index, onUpdate, onClose }: P
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const contentImageInputRef = useRef<HTMLInputElement>(null);
+  const deleteTriggerRef = useRef<HTMLElement>(null);
+  const focusAfterDeleteRef = useRef<string | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [blockAnnouncement, setBlockAnnouncement] = useState<{ block: EpisodeContentBlock; position: number } | null>(null);
   const [imageError, setImageError] = useState<ImageUploadError | 'contentBlocksLimit' | null>(null);
   const uploadLifecycle = useRef(0);
   const thumbnailRevision = useRef(0);
@@ -45,6 +50,18 @@ export function EpisodeDialog({ episode, seasonId, index, onUpdate, onClose }: P
     .replace('{count}', String(episode.learningDepth?.length ?? 0))
     .replace('{limit}', String(fieldLimits.episodeLearningDepth));
   const contentBlocks = episode.contentBlocks ?? [];
+  const blockName = (block: EpisodeContentBlock, blockIndex: number) => {
+    const type = block.type === 'text' ? t.contentBlockText : t.contentBlockImage;
+    const title = block.type === 'text' ? block.title : block.caption || block.altText;
+    return `${type} ${blockIndex + 1}${title?.trim() ? `: ${title}` : ''}`;
+  };
+
+  useEffect(() => {
+    const targetId = focusAfterDeleteRef.current;
+    if (!targetId) return;
+    focusAfterDeleteRef.current = null;
+    document.getElementById(targetId)?.focus();
+  }, [episode.contentBlocks]);
 
   const updateContentBlocks = (nextBlocks: EpisodeContentBlock[]) => change({ contentBlocks: nextBlocks });
   const addTextBlock = () => {
@@ -60,7 +77,12 @@ export function EpisodeDialog({ episode, seasonId, index, onUpdate, onClose }: P
     ));
   };
   const removeContentBlock = (blockId: string) => {
-    updateContentBlocks(contentBlocks.filter((block) => block.id !== blockId));
+    const index = contentBlocks.findIndex((block) => block.id === blockId);
+    const remaining = contentBlocks.filter((block) => block.id !== blockId);
+    const nextBlock = remaining[Math.min(index, remaining.length - 1)];
+    focusAfterDeleteRef.current = nextBlock ? `block-delete-${nextBlock.id}` : `ep-add-text-${episode.id}`;
+    updateContentBlocks(remaining);
+    setPendingDeleteId(null);
   };
   const moveContentBlock = (blockIndex: number, direction: 'up' | 'down') => {
     const targetIndex = direction === 'up' ? blockIndex - 1 : blockIndex + 1;
@@ -68,6 +90,7 @@ export function EpisodeDialog({ episode, seasonId, index, onUpdate, onClose }: P
     const nextBlocks = [...contentBlocks];
     [nextBlocks[blockIndex], nextBlocks[targetIndex]] = [nextBlocks[targetIndex], nextBlocks[blockIndex]];
     updateContentBlocks(nextBlocks);
+    setBlockAnnouncement({ block: contentBlocks[blockIndex], position: targetIndex + 1 });
   };
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -109,8 +132,8 @@ export function EpisodeDialog({ episode, seasonId, index, onUpdate, onClose }: P
       ref={dialogRef}
       className="episode-dialog"
       aria-labelledby="episode-dialog-title"
-      onClose={onClose}
-      onCancel={onClose}
+      onClose={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      onCancel={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <header className="episode-dialog__header">
         <h2 id="episode-dialog-title">{t.lblEpisodeN}{index + 1}</h2>
@@ -176,14 +199,21 @@ export function EpisodeDialog({ episode, seasonId, index, onUpdate, onClose }: P
               {contentBlocks.map((block, blockIndex) => (
                 <li key={block.id} className="episode-content-blocks__item">
                   <div className="episode-content-blocks__actions">
-                    <strong>{block.type === 'text' ? t.contentBlockText : t.contentBlockImage}</strong>
-                    <button type="button" className="ui-icon-button" onClick={() => moveContentBlock(blockIndex, 'up')} disabled={blockIndex === 0} aria-label={t.moveContentBlockUp} title={t.moveContentBlockUp}>
+                    <strong>{block.type === 'text' ? t.contentBlockText : t.contentBlockImage} {blockIndex + 1}</strong>
+                    <button type="button" className="ui-icon-button" onClick={() => moveContentBlock(blockIndex, 'up')} disabled={blockIndex === 0} aria-label={`${t.moveContentBlockUp}: ${blockName(block, blockIndex)}`} title={`${t.moveContentBlockUp}: ${blockName(block, blockIndex)}`}>
                       <ArrowUp aria-hidden="true" size={16} />
                     </button>
-                    <button type="button" className="ui-icon-button" onClick={() => moveContentBlock(blockIndex, 'down')} disabled={blockIndex === contentBlocks.length - 1} aria-label={t.moveContentBlockDown} title={t.moveContentBlockDown}>
+                    <button type="button" className="ui-icon-button" onClick={() => moveContentBlock(blockIndex, 'down')} disabled={blockIndex === contentBlocks.length - 1} aria-label={`${t.moveContentBlockDown}: ${blockName(block, blockIndex)}`} title={`${t.moveContentBlockDown}: ${blockName(block, blockIndex)}`}>
                       <ArrowDown aria-hidden="true" size={16} />
                     </button>
-                    <button type="button" className="ui-icon-button ui-icon-button--danger" onClick={() => removeContentBlock(block.id)} aria-label={t.deleteContentBlock} title={t.deleteContentBlock}>
+                    <button id={`block-delete-${block.id}`} type="button" className="ui-icon-button ui-icon-button--danger" onClick={(event) => {
+                      if (block.type === 'text' && !block.title?.trim() && !block.body.trim()) {
+                        removeContentBlock(block.id);
+                      } else {
+                        deleteTriggerRef.current = event.currentTarget;
+                        setPendingDeleteId(block.id);
+                      }
+                    }} aria-label={`${t.deleteContentBlock}: ${blockName(block, blockIndex)}`} title={`${t.deleteContentBlock}: ${blockName(block, blockIndex)}`}>
                       <Trash2 aria-hidden="true" size={16} />
                     </button>
                   </div>
@@ -196,7 +226,7 @@ export function EpisodeDialog({ episode, seasonId, index, onUpdate, onClose }: P
                     </>
                   ) : (
                     <>
-                      <img src={block.imageUrl} alt={block.altText} />
+                      <img className="episode-content-blocks__image" src={block.imageUrl} alt={block.altText} />
                       <label htmlFor={`block-alt-${block.id}`}>{t.lblAltText} ({t.requiredField})</label>
                       <input id={`block-alt-${block.id}`} value={block.altText} maxLength={fieldLimits.altText} onChange={(event) => updateContentBlock(block.id, { altText: event.target.value })} required aria-invalid={!block.altText.trim()} aria-describedby={!block.altText.trim() ? `block-alt-error-${block.id}` : undefined} />
                       {!block.altText.trim() && <p id={`block-alt-error-${block.id}`} className="field-error">{t.imageAltRequired}</p>}
@@ -207,8 +237,13 @@ export function EpisodeDialog({ episode, seasonId, index, onUpdate, onClose }: P
                 </li>
               ))}
             </ol>
+            <p className="visually-hidden" role="status" aria-live="polite">
+              {blockAnnouncement && t.episodeMoved
+                .replace('{title}', blockName(blockAnnouncement.block, blockAnnouncement.position - 1))
+                .replace('{position}', String(blockAnnouncement.position))}
+            </p>
             <div className="episode-content-blocks__add">
-              <button type="button" className="ui-button" onClick={addTextBlock} disabled={contentBlocks.length >= resourceLimits.maxContentBlocksPerEpisode}>
+              <button id={`ep-add-text-${episode.id}`} type="button" className="ui-button" onClick={addTextBlock} disabled={contentBlocks.length >= resourceLimits.maxContentBlocksPerEpisode}>
                 <Plus aria-hidden="true" size={16} /> {t.addTextBlock}
               </button>
               <button type="button" className="ui-button" onClick={() => contentImageInputRef.current?.click()} disabled={contentBlocks.length >= resourceLimits.maxContentBlocksPerEpisode}>
@@ -261,6 +296,18 @@ export function EpisodeDialog({ episode, seasonId, index, onUpdate, onClose }: P
           <EpisodeCard episode={episode} index={index} />
         </aside>
       </div>
+      {pendingDeleteId && (() => {
+        const blockIndex = contentBlocks.findIndex((block) => block.id === pendingDeleteId);
+        if (blockIndex < 0) return null;
+        return <ConfirmDialog
+          returnFocus={deleteTriggerRef}
+          message={t.confirmDeleteContentBlock.replace('{title}', blockName(contentBlocks[blockIndex], blockIndex))}
+          confirmLabel={t.btnDelete}
+          destructive
+          onConfirm={() => removeContentBlock(pendingDeleteId)}
+          onCancel={() => setPendingDeleteId(null)}
+        />;
+      })()}
     </dialog>
   );
 }

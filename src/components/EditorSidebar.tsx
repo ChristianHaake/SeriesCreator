@@ -121,7 +121,7 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
 
   const goToStep = (step: 1 | 2 | 3) => {
     setEditorStep(step);
-    requestAnimationFrame(() => document.getElementById(`editor-step-${step}`)?.focus());
+    document.getElementById(`editor-step-${step}`)?.focus();
   };
 
   const openCoverDialog = () => {
@@ -374,6 +374,7 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
         <div>
           <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem' }}>{t.lblCompletion}</label>
           <div className="completion-control">
+            <p className="field-hint" id="completion-explanation">{t.completionHint}</p>
             <div className="completion-control__auto" aria-live="polite">
               <span>{t.lblCompletionAuto}</span>
               <strong>{calculatedCompletion}%</strong>
@@ -396,6 +397,7 @@ export function EditorSidebar({ activeSeasonId, setActiveSeasonId, store }: Prop
                   min="0"
                   max="100"
                   aria-label={t.lblCompletionCustom}
+                  aria-describedby="completion-explanation"
                 />
               </label>
             )}

@@ -6,6 +6,15 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Confirm deletion of filled episode content blocks and preserve dialog focus;
+  announce block reordering with item-specific controls in all five languages.
+- Keep image blocks inside narrow episode dialogs and make long presentation
+  content fully scrollable by keyboard. HTML episodes use the full content width.
+- Restore contrasting input boundaries and focus indicators, 44 px episode
+  actions, full language names and a keyboard/hover GitHub tooltip.
+- Label the automatic status as a checklist and explain its ten criteria,
+  preserving custom values and the existing project file format.
+- Preserve the next field's input focus when changing editor steps.
 - Bound and validate all image uploads before decoding and keep encoded output
   within the import limit, preserving cover/episode/content images on round trips.
 - Preserve block edits during image uploads and cancel stale image/example

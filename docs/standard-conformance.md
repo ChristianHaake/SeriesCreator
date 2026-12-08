@@ -5,7 +5,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Standard version: `1.1.0-draft`
 
-Last reviewed: `2026-12-05`
+Last reviewed: `2026-12-08`
 
 ## Exceptions
 
@@ -56,8 +56,8 @@ Resolved: 2026-07-16
 - Shared Creator shell, language menu, footer (`Weitere Apps`), confirmation
   dialog, live status and contract tests originate from `Agent-Memory` commit
   `d6d65ec5191edf233e68509419dbc42289eadfc2` (`creator-source.lock.json`).
-  The app header renders its flag selector locally with full accessible
-  language names to match the Feedbackbogen-Generator reference. The shared
+  The app header renders its native selector locally with full visible
+  language names, following the shared standard. The shared
   Creator shell remains synchronized without local changes.
 - Non-German legal pages (`en`, `fr`, `es`, `nl` terms, privacy and imprint)
   carry the required AI-translation disclaimer at the top and link directly to

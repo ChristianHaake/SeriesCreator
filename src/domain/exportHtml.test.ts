@@ -44,7 +44,6 @@ describe('exportProjectToHtml', () => {
     expect(html).toContain('@media (max-width: 640px)');
     expect(html).toContain('@media (max-height: 600px) and (min-width: 641px)');
     expect(html).toContain('@media (prefers-reduced-motion: reduce)');
-    expect(html).toContain('grid-template-columns: minmax(0, 1fr)');
     expect(html).toContain('class="credits"');
     expect(html).toContain('<svg aria-hidden="true"');
     expect(html).toContain('ep.altText || ep.title');
@@ -123,6 +122,42 @@ describe('exportProjectToHtml', () => {
     expect(html).toContain("(ep.contentBlocks || []).forEach");
     expect(html).toContain('Timeline');
     expect(html).toContain('Measured values');
+  });
+
+  it('keeps long episode content in one keyboard-scrollable region', () => {
+    const project = getExampleProjects('en')[0].project;
+    const episode = project.seasons[0].episodes[0];
+    episode.learningDepth = `${'Long academic content. '.repeat(200)}End of deepening.`;
+    episode.contentBlocks = [
+      { id: 'text-1', type: 'text', title: 'Evidence', body: 'End of episode content.' },
+      { id: 'image-1', type: 'image', imageUrl: 'data:image/png;base64,AAAA', altText: 'Chart', caption: 'Measured values' },
+    ];
+    const parsed = new DOMParser().parseFromString(exportProjectToHtml(project, translations, 'en'), 'text/html');
+    const previousMarkup = document.body.innerHTML;
+    const listenerSpy = vi.spyOn(window, 'addEventListener');
+    try {
+      document.body.innerHTML = parsed.body.innerHTML;
+      new Function('document', 'window', parsed.querySelector('script')!.textContent!)(document, window);
+      document.querySelector<HTMLButtonElement>('[data-episode-index="0"]')!.click();
+      const region = document.querySelector<HTMLElement>('.episode-container')!;
+      expect(region.getAttribute('role')).toBe('region');
+      expect(region.getAttribute('aria-labelledby')).toBe('episode-title');
+      expect(region.tabIndex).toBe(0);
+      region.focus();
+      expect(document.activeElement).toBe(region);
+      expect(region.querySelector('.episode-learning-depth p')?.textContent).toBe(episode.learningDepth);
+      expect(region.querySelector('.episode-content-block p')?.textContent).toBe('End of episode content.');
+      expect(region.querySelector('figure img')?.getAttribute('alt')).toBe('Chart');
+      expect(region.querySelector('figcaption')?.textContent).toBe('Measured values');
+      const containerRule = parsed.querySelector('style')!.textContent!.match(/\.episode-container \{([^}]+)\}/)![1];
+      expect(containerRule).toContain('overflow-y: auto');
+      expect(containerRule).not.toContain('grid-template-columns');
+      expect(parsed.querySelector('style')!.textContent).not.toContain('.episode-text { overflow: visible; }');
+    } finally {
+      for (const [type, listener] of listenerSpy.mock.calls) window.removeEventListener(type, listener);
+      listenerSpy.mockRestore();
+      document.body.innerHTML = previousMarkup;
+    }
   });
 
   it.each(['<!--<script>', '</script><script>window.injected = true</script><p>payload'])(

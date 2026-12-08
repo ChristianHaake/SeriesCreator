@@ -42,11 +42,12 @@ export function exportProjectToHtml(
   h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
   p { font-size: clamp(1rem, 2.5vw, 1.5rem); color: #ccc; line-height: 1.6; text-wrap: pretty; }
   
-  .episode-container { align-items: center; display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-height: 100%; max-width: 1000px; width: 100%; margin: auto; }
+  .episode-container { max-height: 100%; max-width: 1000px; overflow-y: auto; width: 100%; margin: auto; }
+  .episode-container:focus-visible { outline: 3px solid white; outline-offset: 3px; }
   .episode-image, .episode-no-image { width: 100%; aspect-ratio: 16/9; border-radius: 8px; }
   .episode-image { object-fit: cover; box-shadow: 0 10px 25px rgba(0,0,0,0.5); outline: 1px solid oklch(1 0 0 / 0.1); outline-offset: -1px; }
   .episode-no-image { background: #333; display: flex; align-items: center; justify-content: center; color: #8a8a8a; font-size: 1.25rem; }
-  .episode-text { min-width: 0; max-height: 100%; overflow-y: auto; }
+  .episode-text { min-width: 0; }
   .episode-title { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: clamp(1rem, 3vw, 2rem); line-height: 1.1; }
   .episode-learning-depth { border-top: 1px solid rgba(255,255,255,0.2); margin-top: 1.25rem; padding-top: 1rem; }
   .episode-learning-depth h2 { color: #fb923c; font-size: clamp(1.1rem, 2.5vw, 1.4rem); margin: 0 0 0.5rem; }
@@ -86,9 +87,7 @@ export function exportProjectToHtml(
     #content { align-items: stretch; padding: 4.75rem 1rem 5rem; }
     .center-container, .credits { padding: 0; }
     .cover { max-height: 30dvh; }
-    .episode-container { align-content: start; gap: 1rem; grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
     .episode-image, .episode-no-image { max-height: 30dvh; }
-    .episode-text { overflow: visible; }
     .credit-value { margin-bottom: 2rem; }
     .credit-brand { margin-top: 2.5rem; }
     .nav-buttons { bottom: 1rem; gap: 1.5rem; }
@@ -98,7 +97,6 @@ export function exportProjectToHtml(
     #content { padding: 3.75rem 2rem 4.5rem; }
     .center-container, .credits { padding: 0.5rem; }
     .cover { margin-bottom: 1rem; max-height: 34dvh; }
-    .episode-container { gap: 2rem; }
     .episode-image, .episode-no-image { max-height: calc(100dvh - 8.25rem); }
     .credit-value { margin-bottom: 1.25rem; }
     .credit-brand { margin-top: 1.5rem; }
@@ -188,14 +186,14 @@ export function exportProjectToHtml(
       html += '<p>' + escapeHtml(data.description) + '</p></div>';
     } else if (currentIndex < allEpisodes.length) {
       const ep = allEpisodes[currentIndex];
-      html = '<div class="episode-container"><div class="episode-text"><button id="backToOverview" class="episode-back" type="button">${t.lblBackToSelection ? `← ${t.lblBackToSelection}` : (t.backToApp || 'Back to overview')}</button>';
+      html = '<div class="episode-container" tabindex="0" role="region" aria-labelledby="episode-title"><div class="episode-text"><button id="backToOverview" class="episode-back" type="button">${t.lblBackToSelection ? `← ${t.lblBackToSelection}` : (t.backToApp || 'Back to overview')}</button>';
       if (ep.thumbnailUrl) {
         html += '<img class="episode-image" src="' + escapeHtml(ep.thumbnailUrl) + '" alt="' + escapeHtml(ep.altText || ep.title) + '">';
       } else {
         html += '<div class="episode-no-image">${t.noImage}</div>';
       }
       html += '<h2 class="episode-kicker">${t.lblEpisodeN}' + (currentIndex + 1) + '</h2>';
-      html += '<h1 class="episode-title">' + escapeHtml(ep.title) + '</h1>';
+      html += '<h1 class="episode-title" id="episode-title">' + escapeHtml(ep.title) + '</h1>';
       html += '<p>' + escapeHtml(ep.summary) + '</p>';
       if (ep.learningDepth) html += '<section class="episode-learning-depth"><h2>${t.episodeLearningDepthLabel}</h2><p class="preformatted">' + escapeHtml(ep.learningDepth) + '</p></section>';
       (ep.contentBlocks || []).forEach((block) => {

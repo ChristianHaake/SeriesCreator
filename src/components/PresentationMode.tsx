@@ -67,9 +67,16 @@ export function PresentationMode({ data, onClose }: Props) {
     closeButtonRef.current?.focus();
   }, []);
 
+  useEffect(() => {
+    const panel = dialogRef.current?.querySelector<HTMLElement>('.presentation-content [tabindex="0"]');
+    if (!panel) return;
+    panel.scrollTop = 0;
+    if (!dialogRef.current?.contains(document.activeElement)) panel.focus();
+  }, [currentIndex]);
+
   const handleDialogKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Tab') return;
-    const controls = [...(dialogRef.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') ?? [])];
+    const controls = [...(dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), [tabindex="0"]') ?? [])];
     if (controls.length === 0) return;
     const first = controls[0];
     const last = controls.at(-1)!;
@@ -121,7 +128,7 @@ export function PresentationMode({ data, onClose }: Props) {
         
         {slide.type === 'title' ? (
           // Title Screen
-          <div className="presentation-title-slide">
+          <div className="presentation-title-slide" tabIndex={0} role="region" aria-label={data.title || t.lblTitle}>
             {data.coverUrl && (
               <img
                 className="presentation-cover"
@@ -133,7 +140,7 @@ export function PresentationMode({ data, onClose }: Props) {
             <p className="presentation-description">{data.description}</p>
           </div>
         ) : slide.type === 'season' ? (
-          <section className="presentation-season-overview" aria-label={`${t.season} ${slide.seasonIndex + 1}`}>
+          <section className="presentation-season-overview" tabIndex={0} aria-label={`${t.season} ${slide.seasonIndex + 1}`}>
             <p className="presentation-kicker">{t.season} {slide.seasonIndex + 1}</p>
             <h1 className="presentation-section-title">{slide.season.title}</h1>
             {slide.season.episodes.length > 0 ? (
@@ -154,7 +161,7 @@ export function PresentationMode({ data, onClose }: Props) {
           </section>
         ) : slide.type === 'episode' ? (
           // Episode Screen
-          <div className="presentation-episode">
+          <div className="presentation-episode" tabIndex={0} role="region" aria-labelledby="presentation-episode-title">
             <div className="presentation-episode__media">
               {slide.episode.thumbnailUrl ? (
                 <img 
@@ -170,7 +177,7 @@ export function PresentationMode({ data, onClose }: Props) {
             </div>
             <div className="presentation-episode__text">
               <h2 className="presentation-kicker">{t.lblEpisodeN}{slide.episodeIndex + 1}</h2>
-              <h1 className="presentation-episode__title">{slide.episode.title}</h1>
+              <h1 id="presentation-episode-title" className="presentation-episode__title">{slide.episode.title}</h1>
               <p className="presentation-copy">{slide.episode.summary}</p>
               {slide.episode.learningDepth && (
                 <section className="presentation-learning-depth">
@@ -183,7 +190,7 @@ export function PresentationMode({ data, onClose }: Props) {
             </div>
           </div>
         ) : slide.type === 'contentBlock' ? (
-          <section className="presentation-content-block">
+          <section className="presentation-content-block" tabIndex={0} aria-label={t.episodeContentBlocks}>
             {slide.block.type === 'text' ? (
               <>
                 {slide.block.title && <h1 className="presentation-section-title">{slide.block.title}</h1>}
@@ -198,7 +205,7 @@ export function PresentationMode({ data, onClose }: Props) {
           </section>
         ) : slide.type === 'reflection' ? (
           // Details / Reflexion
-          <div className="presentation-scroll-panel">
+          <div className="presentation-scroll-panel" tabIndex={0} role="region" aria-label={t.lblReflection}>
             <h1 className="presentation-section-title">{t.lblReflection}</h1>
             <p className="presentation-copy presentation-copy--preformatted">
               {data.reflection || t.noReflection}
@@ -214,7 +221,7 @@ export function PresentationMode({ data, onClose }: Props) {
           </div>
         ) : slide.type === 'sources' ? (
           // Sources
-          <div className="presentation-scroll-panel">
+          <div className="presentation-scroll-panel" tabIndex={0} role="region" aria-label={t.lblSources}>
             <h1 className="presentation-section-title">{t.lblSources}</h1>
             <p className="presentation-copy presentation-copy--preformatted">
               {data.sources || t.noSources}
@@ -222,7 +229,7 @@ export function PresentationMode({ data, onClose }: Props) {
           </div>
         ) : (
           // Credits
-          <div className="presentation-scroll-panel presentation-credits">
+          <div className="presentation-scroll-panel presentation-credits" tabIndex={0} role="region" aria-label={t.presentationBy}>
             <h1 className="presentation-title">{data.title}</h1>
             
             <h2 className="presentation-kicker">{t.presentationBy}</h2>

@@ -32,7 +32,7 @@
   --color-text-primary: #24211e;
   --color-text-secondary: #645c53;
   --color-border: #dfdad4;
-  --color-ring: rgba(148, 57, 0, 0.3);
+  --color-ring: var(--focus);
   
   /* Dark mode tokens (Streaming Preview area) */
   --color-bg-dark: #141414;
@@ -68,11 +68,13 @@
     --border-color: var(--color-border-dark);
     --accent-on-surface: #fb923c; /* 8.14:1 on #141414 */
     --link-on-surface: #ffb36b;
+    --focus: #ffb36b;
   }
 }
 
 /* Explicit class to force Dark Mode (Streaming Look) */
 .theme-streaming {
+  --focus: #ffb36b;
   color-scheme: dark;
   --color-bg: var(--color-bg-dark);
   --color-surface: var(--color-bg-dark-surface);
@@ -204,9 +206,10 @@ button {
 .btn-play:focus-visible,
 .preview-tabs button:focus-visible,
 .cover-art-field__preview:focus-visible,
-.mobile-panel-switch button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--color-ring);
+.mobile-panel-switch button:focus-visible,
+.confirm-dialog .ui-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .ui-button:disabled,
@@ -435,6 +438,7 @@ button {
 }
 
 .example-gallery__dialog {
+  --focus: var(--primary-hover);
   --border-color: var(--color-border);
   --color-bg: var(--color-bg-workspace);
   --color-surface: var(--color-bg-surface);
@@ -605,6 +609,7 @@ button {
 }
 
 .mobile-panel-switch {
+  --focus: var(--primary-hover);
   display: none;
 }
 
@@ -713,6 +718,7 @@ button {
 }
 
 .editor-sidebar {
+  --focus: var(--primary-hover);
   --border-color: var(--color-border);
   --color-bg: var(--color-bg-workspace);
   --color-surface: var(--color-bg-surface);
@@ -741,7 +747,8 @@ button {
 }
 
 /* Global Form Styles for Editor */
-input[type="text"], input[type="number"], textarea, select {
+input:not([type]), input[type="text"], input[type="number"], textarea, select {
+  border-color: var(--control-border) !important;
   transition: border-color 0.2s, box-shadow 0.2s;
   font-family: inherit;
   border-radius: 6px !important;
@@ -756,10 +763,10 @@ input[type="text"], input[type="number"], textarea, select {
   color: var(--color-text);
 }
 
-input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
-  outline: none;
-  border-color: var(--brand-primary) !important;
-  box-shadow: 0 0 0 3px var(--color-ring) !important;
+input:not([type]):focus, input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--focus) !important;
 }
 
 /* Preview specific styles */
@@ -1147,6 +1154,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
 
 /* App Header */
 .app-header {
+  --focus: var(--primary-hover);
   --border-color: var(--color-border);
   --color-bg: var(--color-bg-workspace);
   --color-surface: var(--color-bg-surface);
@@ -1217,7 +1225,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   }
 }
 
-.language-switcher {
+.app-header .language-switcher {
   background: var(--color-bg-surface);
   border: 1px solid #887b6b;
   border-radius: 8px;
@@ -1225,9 +1233,9 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   font: inherit;
   height: 44px;
   min-height: 44px;
-  min-width: 3.75rem;
-  width: 3.75rem;
-  font-size: 1.25rem;
+  min-width: 8rem;
+  width: auto;
+  font-size: 0.9rem;
   padding: 0 0.35rem;
 }
 
@@ -1285,7 +1293,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   .brand__logo { height: 38px; }
   .local-badge { display: none; }
   .header-meta { justify-content: space-between; }
-  .language-switcher { min-width: 3.75rem; width: 3.75rem; }
+  .language-switcher { min-width: 8rem; }
   .app-header__controls { gap: 0.35rem; }
   .app-header__controls .btn-header { padding-inline: 0.6rem; }
   .app-header__controls .ui-button--primary span { display: none; }
@@ -1394,6 +1402,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
 
 /* App Footer */
 .app-footer {
+  --focus: var(--primary-hover);
   --border-color: var(--color-border);
   --color-bg: var(--color-bg-workspace);
   --color-surface: var(--color-bg-surface);
@@ -1480,6 +1489,28 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   position: relative;
 }
 
+.github-link__tooltip {
+  background: var(--text);
+  border-radius: 6px;
+  bottom: 100%;
+  color: var(--surface);
+  font-size: 0.85rem;
+  max-width: calc(100vw - 2rem);
+  opacity: 0;
+  padding: 0.5rem 0.75rem;
+  position: absolute;
+  right: 0;
+  visibility: hidden;
+  width: max-content;
+  z-index: 30;
+}
+
+.github-link:hover .github-link__tooltip,
+.github-link:focus-visible .github-link__tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
 .language-switcher:focus-visible,
 .app-footer a:focus-visible {
   outline: 3px solid var(--primary-hover);
@@ -1534,6 +1565,11 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   outline-offset: 3px;
 }
 
+.presentation-content [tabindex="0"]:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
 .presentation-content {
   align-items: center;
   display: flex;
@@ -1579,23 +1615,19 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
 }
 
 .presentation-episode {
-  align-items: center;
+  align-items: start;
   display: grid;
   gap: clamp(2rem, 5vw, 4rem);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   max-height: 100%;
   max-width: 1000px;
+  overflow-y: auto;
   width: 100%;
 }
 
 .presentation-episode__media,
 .presentation-episode__text {
   min-width: 0;
-}
-
-.presentation-episode__text {
-  max-height: 100%;
-  overflow-y: auto;
 }
 
 .presentation-episode__image,
@@ -1862,6 +1894,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
   .preview-header__print,
   .preview-tabs button,
   .content-page__back,
+  input:not([type]),
   input[type="text"],
   input[type="number"],
   textarea,
@@ -2117,6 +2150,7 @@ input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:foc
 /* Confirmation / rename dialog. Uses the native <dialog>, so the backdrop,
    focus trap and Escape handling come from the platform. */
 .confirm-dialog {
+  --focus: var(--primary-hover);
   --border-color: var(--color-border);
   --color-bg: var(--color-bg-workspace);
   --color-surface: var(--color-bg-surface);
@@ -2302,6 +2336,7 @@ dialog::backdrop {
   border: 1px solid var(--border-color);
   border-radius: 8px;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   margin-bottom: 0.6rem;
   padding: 0.4rem;
@@ -2315,8 +2350,10 @@ dialog::backdrop {
   color: var(--color-text);
   display: flex;
   flex: 1;
+  flex-basis: 12rem;
   gap: 0.6rem;
   min-width: 0;
+  min-height: 44px;
   padding: 0.3rem;
   text-align: left;
 }
@@ -2324,8 +2361,8 @@ dialog::backdrop {
 .episode-row__open:hover { background: var(--color-bg); }
 
 .episode-row__open:focus-visible {
-  box-shadow: 0 0 0 3px var(--color-ring);
-  outline: none;
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .episode-row__number {
@@ -2370,14 +2407,11 @@ dialog::backdrop {
   white-space: nowrap;
 }
 
-/* Secondary to the title: at a 400px sidebar these were taking 128px against
-   59px of text, which is too little to tell episodes apart. Still well above
-   the 24px minimum target size. */
-.episode-row__actions { display: flex; flex: none; gap: 0.15rem; }
+.episode-row__actions { display: flex; flex: none; gap: 0.25rem; margin-left: auto; }
 
 .episode-row__actions .ui-icon-button {
-  min-height: 2rem;
-  width: 2rem;
+  min-height: 44px;
+  width: 44px;
 }
 
 /* ---- Episode editor dialog ----------------------------------------------- */
@@ -2482,10 +2516,11 @@ dialog::backdrop {
 .episode-content-blocks__actions {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 
-.episode-content-blocks__actions strong { margin-right: auto; }
+.episode-content-blocks__actions strong { margin-right: auto; overflow-wrap: anywhere; }
 
 .episode-content-blocks__item label { display: grid; gap: 0.35rem; }
 

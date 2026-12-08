@@ -8,7 +8,7 @@ Plattform und stellt die schulische Projektarbeit in den Vordergrund.
 
 ## Anwendungsschale
 
-- Header: App-Logo, kurzer Hinweis auf lokale Verarbeitung, Sprachwahl mit Fahnen,
+- Header: App-Logo, kurzer Hinweis auf lokale Verarbeitung, Sprachwahl mit vollständigen Eigennamen,
   direkt erreichbarer Projektdatei-Export und ein Menü für Projektaktionen,
   Hilfe, Beispiele und rechtliche Seiten
 - Hauptbereich: Editor und Live-Vorschau
@@ -72,3 +72,11 @@ Der PDF-Pfad verwendet eine gesonderte Druckansicht und den nativen Druckdialog.
 - Alternativtexte für Episodenbilder
 - Fokusfalle, Escape und Fokuswiederherstellung im Beispieldialog
 - reduzierte Bewegung in App und HTML-Präsentation
+
+## Checklistenanzeige
+
+Der automatisch berechnete Prozentwert zeigt zehn erfüllte Checklistenpunkte,
+nicht den Fertigstellungsgrad aller Episoden. Die Vorschau bezeichnet ihn als
+„Checkliste“; die Vorschau-Einstellungen erklären die Kriterien und vorbelegte
+Angaben. Ein gesetzter eigener Wert bleibt erhalten und wird als solcher
+gekennzeichnet. Berechnung, Projektformat und Storage-Schlüssel bleiben gleich.

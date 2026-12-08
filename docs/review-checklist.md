@@ -6,7 +6,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 ## Release
 
 - Version: `2.0.0` (in Vorbereitung)
-- Review date: `2026-12-06` (Redesign- und Creator-Referenz-Prüfung; manuelle Freigaben weiter offen)
+- Review date: `2026-12-08` (Audit-Korrekturen und erneute technische Prüfung; manuelle Freigaben weiter offen)
 - Reviewer: Antigravity / Codex (automatisierte Prüfung; manuelle Freigaben weiter offen)
 
 ## Product
@@ -96,3 +96,12 @@ abgeschlossene Release-Abnahme.
 
 Offene manuelle Punkte, Prüfergebnisse und akzeptierte Einschränkungen stehen
 in `release-record-2.0.0.md`.
+
+## Nachprüfung vom 2026-12-08
+
+Die elf Befunde des aktuellen Code-, Redesign- und Usability-Audits wurden
+bearbeitet. Umsetzung, gezielte Regressionstests, erneute Prüfung der
+bestehenden Kernabläufe und Umgebungsgrenzen stehen in
+[Audit-Korrekturen und Nachprüfung](audit-fixes-2026-12-08.md).
+Die Änderungen wurden lokal geprüft. Diese Nachprüfung bestätigt weder
+einen neuen Produktionsdeploy noch die weiterhin offenen manuellen Freigaben.

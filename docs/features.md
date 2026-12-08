@@ -33,6 +33,9 @@ Akzeptiert, wenn:
 - freie Genres möglich sind;
 - der Projektstatus aus zehn Inhaltskriterien berechnet oder bewusst mit
   0–100 überschrieben werden kann;
+- der automatische Wert als Checkliste mit erklärten Kriterien dargestellt
+  wird; er behauptet nicht, dass alle Episoden fertig sind, und eigene Werte
+  bleiben ausdrücklich als solche erkennbar;
 - Textgrenzen im Editor und Import identisch sind.
 
 ### F-02 Lokale Bilder
