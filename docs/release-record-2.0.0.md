@@ -203,6 +203,43 @@ Stage and CI verification for PR #66:
 - **Stage browser E2E:** 117 passed, 2 skipped (WebKit CDP print checks) in the full Chromium/WebKit/Mobile Chrome run against `https://stage.seriescreator.haak3.de/`, plus 1/1 passed on immediate re-run of `tests/e2e/accessibility.spec.ts:101` (WebKit) after a transient 30s `page.goto('/en')` network timeout.
 - **GitHub Actions CI (`47681974054`):** passed in 7m 44s (`174 passed, 4 skipped` across Chromium, Firefox, WebKit, and Mobile Chrome, plus `npm audit --audit-level=low` with 0 vulnerabilities).
 
+## Stage redesign audit candidate (2026-12-08)
+
+- **Source commit:** `bae1b436b9dd879115541719d41e2ba72d378dee`
+  (`fix(ui): resolve redesign audit findings`), pushed to `origin/main`.
+- **Stage:** https://stage.seriescreator.haak3.de/
+- **Worker:** `seriescreator-stage`.
+- **Worker version:** `23ff4d2f-1500-414a-ace7-93b4fd10ddda`.
+- **Deployment:** `npm run deploy:stage` on Node 22, from a clean Git worktree.
+  The build includes the exact source commit marker. This deployment targets Stage.
+- **Local verification:** 101 unit tests; 136 Chromium/WebKit/Mobile Chrome
+  browser tests passed, with two intentional WebKit CDP-only PDF skips;
+  lint, typecheck, ten example files, build and SEO checks passed.
+  Dependency audit: zero known vulnerabilities. The WebKit print test passed
+  15 additional repetitions after fixing the editor-step focus race.
+- **Stage smoke:** `npm run smoke:stage` passed. Verified the exact source
+  commit and app version, all 11 German routes, four representative language
+  routes, canonical HTML, security headers, Stage `noindex`, sitemap, HTTP 404,
+  and the example cover asset.
+- **Stage UI regression smoke:**
+  `npm run test:e2e:stage -- tests/e2e/audit-fixes.spec.ts --project=chromium`
+  passed **7/7** tests. This covers nested deletion confirmation and focus,
+  narrow image dialogs and touch sizes, reorder announcements, long keyboard-
+  scrollable presentations, standalone HTML width/navigation, control/focus
+  contrast in both OS themes, checklist/custom values and the GitHub tooltip.
+
+Audit fixes and screenshots are recorded in `audit-fixes-2026-12-08.md`.
+Firefox remains blocked by the documented local macOS browser startup error;
+no Firefox Stage pass or new CI result is claimed here. The manual checks below
+remain open for operator testing.
+
+The follow-up documentation commit records this deployed source commit without
+changing application code. To recheck the deployed build after that commit:
+
+```bash
+npm run smoke:production -- https://stage.seriescreator.haak3.de/ bae1b436b9dd879115541719d41e2ba72d378dee
+```
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive
