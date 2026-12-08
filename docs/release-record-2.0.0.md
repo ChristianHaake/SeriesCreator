@@ -269,6 +269,40 @@ Current Stage recheck after the documentation-only follow-up commit:
 npm run smoke:production -- https://stage.seriescreator.haak3.de/ b7eed20c62eb328b56ee75489a43c9fef3673856
 ```
 
+## Complete user test and issue review (2026-12-08)
+
+The requested main-branch integration was already complete: the default branch
+is `main`, `origin/stage` is an ancestor, and no open PR or `master` branch
+exists. Stage still serves application commit
+`b7eed20c62eb328b56ee75489a43c9fef3673856`; the tested main head `d737aa9`
+differs only in documentation.
+
+- [CI Verification #124](https://github.com/ChristianHaake/SeriesCreator/actions/runs/48153782987)
+  passed: 101 unit tests, 201 browser tests including Firefox, four expected
+  non-Chromium PDF skips, and zero known dependency vulnerabilities.
+- The complete Stage Chromium/WebKit/Mobile Chrome run passed 136 tests with
+  two expected WebKit PDF skips. Remote-network assertions used 20 seconds
+  and tests 120 seconds through a temporary config outside the repository.
+  The ordinary five-second assertions had timed out during serial example
+  image fetching; the original failure is not hidden or claimed as a pass.
+- An independent learner workflow created a two-season project with three
+  episodes, cover, thumbnail, ordered image/text blocks, reflection, concept
+  and sources. Export/reset/reimport preserved the complete canonical JSON
+  including media exactly. Offline HTML, three-page Chromium PDF, all eleven
+  presentation slides, missing-image-alt output guards, language switching,
+  long final fields and mobile switching were exercised.
+- A new usability defect was reproduced: aborted example-image requests
+  leave the gallery without a visible failure status; the error appears only
+  after returning to the editor. Loading also lacks visible feedback.
+- Four issues remain open: #55 (redesign acceptance), #56 (French), #57
+  (Spanish), #58 (Dutch). The language implementations now exist and pass
+  automated checks; formal/manual acceptance is not implied. No issues were
+  created, changed or closed during this read-only issue review.
+
+Detailed evidence, screenshots and limits: `user-test-2026-12-08.md`.
+No application code was changed by this test and no production deployment
+was performed. The manual checks below remain separate.
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive

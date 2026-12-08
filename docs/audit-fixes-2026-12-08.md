@@ -93,9 +93,13 @@ Start mit zehn Sekunden Timeout bestätigt den Fehler bereits ohne geladene App:
 und `RenderCompositorSWGL failed mapping default framebuffer`. Ein einmaliger
 Versuch mit einer Content-Sandbox-Umgebungsoption im isolierten Testprofil
 änderte dies nicht. Es wurde keine Systemeinstellung oder dauerhafte
-Testkonfiguration abgeschwächt. Die 67 Firefox-Fälle bleiben ausdrücklich
-unvalidiert; der hängende Gesamtlauf wurde beendet und die übrigen Projekte
+Testkonfiguration abgeschwächt. Die 67 Firefox-Fälle blieben in diesem lokalen
+Lauf ausdrücklich unvalidiert; der hängende Gesamtlauf wurde beendet und die übrigen Projekte
 gegen den finalen Build vollständig neu ausgeführt.
+
+Nachtrag: Die anschließende [vollständige Nutzerprüfung](user-test-2026-12-08.md)
+belegt einen erfolgreichen GitHub-Actions-Lauf mit 201 Browsertests einschließlich
+Firefox sowie 101 Unit-Tests. Die lokale Startblockade bleibt davon getrennt.
 
 Der lokale Cloudflare-Testserver protokolliert TLS-Warnungen
 (`CertificateUnknown`). Die genannten Browser-Assertions bestehen trotzdem;
