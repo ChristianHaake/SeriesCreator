@@ -48,6 +48,7 @@ function App() {
   const store = useProjectStore(() => setStatus({ key: 'msgSaveFailed', tone: 'error' }));
   const { data, replaceData, resetData, restoreFailed, persistenceBlocked, projectRevision, storageConflict } = store;
   const exampleLoadRevision = useRef(0);
+  const [exampleLoad, setExampleLoad] = useState<{ id: ExampleProjectId; phase: 'loading' | 'error' } | null>(null);
   const [isPrinting, setIsPrinting] = useState(false);
   const missingImageAlt = useMemo(() => data.seasons.some((season) => season.episodes.some((episode) =>
     episode.contentBlocks?.some((block) => block.type === 'image' && !block.altText.trim()),
@@ -84,6 +85,7 @@ function App() {
 
   const openExamples = () => {
     if (currentPath !== '/beispiele') {
+      setExampleLoad(null);
       window.history.pushState(null, '', localizedPath('/beispiele', locale));
       setCurrentPath('/beispiele');
     }
@@ -94,7 +96,10 @@ function App() {
       const path = parsePublicRoute(window.location.pathname)?.path
         ?? (window.location.pathname.replace(/\/+$/, '') || '/');
       setCurrentPath(path);
-      if (path !== '/beispiele') exampleLoadRevision.current += 1;
+      if (path !== '/beispiele') {
+        exampleLoadRevision.current += 1;
+        setExampleLoad(null);
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -116,7 +121,10 @@ function App() {
       window.history.pushState(null, '', url.pathname);
       setCurrentPath(route.path);
       window.dispatchEvent(new PopStateEvent('popstate'));
-      if (route.path !== '/beispiele') exampleLoadRevision.current += 1;
+      if (route.path !== '/beispiele') {
+        exampleLoadRevision.current += 1;
+        setExampleLoad(null);
+      }
     };
     document.addEventListener('click', handleInternalLink);
     return () => document.removeEventListener('click', handleInternalLink);
@@ -124,6 +132,7 @@ function App() {
 
   const closeExamples = () => {
     exampleLoadRevision.current += 1;
+    setExampleLoad(null);
     if (currentPath === '/beispiele') {
       window.history.replaceState(null, '', localizedPath('/', locale));
       setCurrentPath('/');
@@ -248,12 +257,14 @@ function App() {
   };
 
   const handleExampleChoose = async (id: ExampleProjectId, trigger?: HTMLElement) => {
+    if (exampleLoad?.phase === 'loading') return;
     const example = examples.find((item) => item.id === id);
     if (!example) return;
     if (trigger) dialogTriggerRef.current = trigger;
 
     const loadExample = async () => {
       const revision = ++exampleLoadRevision.current;
+      setExampleLoad({ id, phase: 'loading' });
       try {
         const exampleProject = await attachExampleImages(example.project, example.id);
         if (revision !== exampleLoadRevision.current) return;
@@ -264,7 +275,10 @@ function App() {
         closeExamples();
         if (saved) showStatus('msgExampleLoaded', 'success');
       } catch {
-        if (revision === exampleLoadRevision.current) showStatus('msgExampleLoadFailed', 'error');
+        if (revision === exampleLoadRevision.current) {
+          setExampleLoad({ id, phase: 'error' });
+          showStatus('msgExampleLoadFailed', 'error');
+        }
       }
     };
 
@@ -322,7 +336,14 @@ function App() {
       <div className="app-shell app-shell--content-route">
         <a className="skip-link" href="#main-content">{t.skipToContent}</a>
         <AppHeader dialogTriggerRef={dialogTriggerRef} />
-        <ExampleGallery examples={examples} onChoose={handleExampleChoose} onClose={closeExamples} standalone />
+        <ExampleGallery
+          examples={examples}
+          onChoose={handleExampleChoose}
+          onClose={closeExamples}
+          loadingExampleId={exampleLoad?.phase === 'loading' ? exampleLoad.id : undefined}
+          loadError={exampleLoad?.phase === 'error'}
+          standalone
+        />
         {pendingAction && (
           <ConfirmDialog
             returnFocus={dialogTriggerRef}
@@ -367,6 +388,7 @@ function App() {
             confirmLabelKey: 'btnLoadImport',
             run: () => {
               exampleLoadRevision.current += 1;
+              setExampleLoad(null);
               const saved = replaceData(importedData, true);
               setActiveSeasonId(importedData.seasons[0]?.id || '');
               if (saved) showStatus('msgImportSuccess', 'success');
@@ -380,7 +402,7 @@ function App() {
         onReset={() => setPendingAction({
           messageKey: 'confirmReset',
           confirmLabelKey: 'btnDelete',
-          run: () => { exampleLoadRevision.current += 1; resetData(); },
+          run: () => { exampleLoadRevision.current += 1; setExampleLoad(null); resetData(); },
         })}
       />
       {pendingAction && (

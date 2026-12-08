@@ -477,11 +477,34 @@ button {
   max-width: 70ch;
 }
 
+.example-gallery__status:not(:empty) {
+  background: var(--primary-soft);
+  color: var(--text);
+  font-weight: 600;
+  padding: 1rem var(--gallery-inset);
+}
+
+.example-gallery__status--error:not(:empty) {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.example-gallery--page .example-gallery__status:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
 .example-gallery__list {
   display: grid;
   gap: 1rem;
   overflow-y: auto;
   padding: var(--gallery-inset);
+}
+
+.example-card__use[aria-disabled="true"] {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 .example-card {

@@ -183,6 +183,7 @@ export const de = {
   msgImporting: "Projektdatei wird geprüft …",
   msgImportReadFailed: "Datei konnte nicht gelesen oder geprüft werden.",
   msgExampleLoaded: "Beispielprojekt wurde geladen.",
+  msgExampleLoading: "Beispiel „{title}“ wird geladen …",
   msgExampleLoadFailed: "Beispielbilder konnten nicht geladen werden. Bitte versuche es erneut.",
   msgSaveFailed: "Lokales Speichern fehlgeschlagen – der Speicher ist gesperrt oder voll. Exportiere es als Datei, um nichts zu verlieren.",
   msgProjectTooLarge: "Die Projektdatei überschreitet 25 MB. Entferne Bilder oder kürze Inhalte, bevor du sie speicherst.",

@@ -32,6 +32,12 @@ Seltene oder riskante Aktionen liegen nicht im primären Eingabefluss.
 Ersetzende Aktionen wie Reset, Import und Beispielauswahl verlangen eine
 Bestätigung.
 
+Die Beispielgalerie zeigt nach der Bestätigung, welches Beispiel geladen wird.
+Die Meldung bleibt beim Scrollen sichtbar. Weitere Ladestarts sind währenddessen
+gesperrt; Navigation und Tastaturfokus bleiben nutzbar. Bildladefehler erscheinen
+direkt in der Galerie. Der vorhandene Entwurf bleibt erhalten und die
+Beispielauswahl kann erneut gestartet werden.
+
 ## Vorschau
 
 Die Vorschau zeigt Cover, Titel, Projektstatus, Metadaten, Episoden sowie

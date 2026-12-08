@@ -3,16 +3,20 @@ import { useEffect, useRef, type KeyboardEvent } from 'react';
 import type { ExampleProject, ExampleProjectId } from '../domain/exampleProjects';
 import { useTranslation } from '../i18n';
 import { localizedPath } from '../seo/routes';
+import { CreatorStatus } from '../creator/CreatorShell';
 
 interface Props {
   examples: ExampleProject[];
   onChoose: (id: ExampleProjectId, trigger?: HTMLElement) => void;
   onClose: () => void;
   standalone?: boolean;
+  loadingExampleId?: ExampleProjectId;
+  loadError?: boolean;
 }
 
-export function ExampleGallery({ examples, onChoose, onClose, standalone = false }: Props) {
+export function ExampleGallery({ examples, onChoose, onClose, standalone = false, loadingExampleId, loadError = false }: Props) {
   const { t, locale } = useTranslation();
+  const loadingExample = examples.find((example) => example.id === loadingExampleId);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -105,7 +109,14 @@ export function ExampleGallery({ examples, onChoose, onClose, standalone = false
           </button>}
         </header>
 
-        <div className="example-gallery__list">
+        <CreatorStatus className="example-gallery__status">
+          {loadingExample ? t.msgExampleLoading.replace('{title}', loadingExample.title) : null}
+        </CreatorStatus>
+        <CreatorStatus urgent className="example-gallery__status example-gallery__status--error">
+          {loadError ? t.msgExampleLoadFailed : null}
+        </CreatorStatus>
+
+        <div className="example-gallery__list" aria-busy={Boolean(loadingExampleId)}>
           {examples.map((example) => (
             <article key={example.id} className="example-card">
               <div className="example-card__main">
@@ -152,7 +163,11 @@ export function ExampleGallery({ examples, onChoose, onClose, standalone = false
                 <button
                   type="button"
                   className="ui-button example-card__use"
-                  onClick={(event) => onChoose(example.id, event.currentTarget)}
+                  aria-disabled={Boolean(loadingExampleId)}
+                  aria-busy={loadingExampleId === example.id || undefined}
+                  onClick={(event) => {
+                    if (!loadingExampleId) onChoose(example.id, event.currentTarget);
+                  }}
                 >
                   <Play size={16} aria-hidden="true" />
                   <span>{t.btnUseExample}</span>

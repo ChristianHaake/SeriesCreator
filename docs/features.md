@@ -154,6 +154,10 @@ Akzeptiert, wenn:
 - Cover und Episodenbilder eingebettet werden;
 - Galerie und `.seriescreator`-Datei denselben normalen Projektpfad verwenden;
 - das Laden nur nach Bestätigung vorhandene Arbeit ersetzt.
+- während des Ladens ein sichtbarer, zugänglicher und lokalisierter Status
+  erscheint; weitere Ladestarts sind bis zum Abschluss gesperrt.
+- fehlgeschlagene Ladevorgänge in der Galerie eine Fehlermeldung mit
+  Wiederholungsmöglichkeit zeigen und den vorhandenen Entwurf erhalten.
 
 ### F-10 Sprache und Inhaltsseiten
 

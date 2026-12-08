@@ -185,6 +185,7 @@ export const en: Record<TranslationKey, string> = {
   msgImporting: "Checking project file…",
   msgImportReadFailed: "The file could not be read or checked.",
   msgExampleLoaded: "Example project loaded.",
+  msgExampleLoading: "Loading “{title}”…",
   msgExampleLoadFailed: "Example images could not be loaded. Please try again.",
   msgSaveFailed: "Local save failed – storage is blocked or full. Export it as a file to avoid losing work.",
   msgProjectTooLarge: "The project file exceeds 25 MB. Remove images or shorten content before saving it.",

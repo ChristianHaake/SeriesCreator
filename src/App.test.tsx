@@ -451,6 +451,83 @@ describe('App', () => {
     expect(weimarConceptPanel.getByText('Image prompts and social media kit')).toBeInTheDocument();
     expect(weimarConceptPanel.getByText(/Weimar Republic into a source-based investigation/)).toBeInTheDocument();
   });
+
+  it('announces example loading and failure in the current language and lets the user retry without losing the draft', async () => {
+    let fail!: (error: Error) => void;
+    vi.mocked(fetch).mockImplementationOnce(() => new Promise<Response>((_resolve, reject) => { fail = reject; }));
+    window.localStorage.setItem('series_creator_data', serializeProject({ ...initialProjectData, title: 'Keep original draft' }));
+    const user = userEvent.setup();
+    renderApp('/beispiele');
+
+    const gallery = screen.getByRole('main');
+    await user.click(within(gallery).getAllByRole('button', { name: en.btnUseExample })[0]);
+    expect(fetch).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: en.btnLoadExample }));
+
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    expect(within(gallery).getByRole('status')).toHaveTextContent(
+      en.msgExampleLoading.replace('{title}', getExampleProjects('en')[0].title),
+    );
+    expect(gallery.querySelector('.example-gallery__list')).toHaveAttribute('aria-busy', 'true');
+    const useButtons = within(gallery).getAllByRole('button', { name: en.btnUseExample });
+    expect(useButtons).toHaveLength(2);
+    expect(useButtons[0]).toHaveFocus();
+    for (const button of useButtons) expect(button).toHaveAttribute('aria-disabled', 'true');
+    await user.click(useButtons[1]);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await user.selectOptions(document.querySelector<HTMLSelectElement>('.language-switcher')!, 'nl');
+    expect(within(gallery).getByRole('status')).toHaveTextContent(nl.msgExampleLoading.replace('{title}', getExampleProjects('nl')[0].title));
+    useButtons[0].focus();
+    await act(async () => { fail(new Error('Example image network failure')); });
+    expect(await within(gallery).findByRole('alert')).toHaveTextContent(nl.msgExampleLoadFailed);
+    expect(useButtons[0]).toHaveFocus();
+    for (const button of within(gallery).getAllByRole('button', { name: nl.btnUseExample })) expect(button).not.toHaveAttribute('aria-disabled', 'true');
+    expect(gallery.querySelector('.example-gallery__list')).not.toHaveAttribute('aria-busy', 'true');
+    expect(JSON.parse(window.localStorage.getItem('series_creator_data')!).title).toBe('Keep original draft');
+
+    await user.selectOptions(document.querySelector<HTMLSelectElement>('.language-switcher')!, 'es');
+    expect(within(gallery).getByRole('alert')).toHaveTextContent(es.msgExampleLoadFailed);
+    await user.selectOptions(document.querySelector<HTMLSelectElement>('.language-switcher')!, 'en');
+    await user.click(within(gallery).getAllByRole('button', { name: en.btnUseExample })[0]);
+    await user.click(screen.getByRole('button', { name: en.btnLoadExample }));
+
+    expect(await screen.findByText(en.msgExampleLoaded)).toBeInTheDocument();
+    expect(screen.getByLabelText(en.lblTitle)).toHaveValue('The School Climate Code');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it.each(['resolve', 'reject'] as const)('clears gallery loading on navigation and ignores a stale %s after reopening', async (outcome) => {
+    let finish!: (response: Response) => void;
+    let fail!: (error: Error) => void;
+    vi.mocked(fetch).mockImplementationOnce(() => new Promise<Response>((resolve, reject) => { finish = resolve; fail = reject; }));
+    window.localStorage.setItem('series_creator_data', serializeProject({ ...initialProjectData, title: 'Draft before cancelled example' }));
+    const user = userEvent.setup();
+    renderApp('/beispiele');
+    await user.click(screen.getAllByRole('button', { name: en.btnUseExample })[0]);
+    await user.click(screen.getByRole('button', { name: en.btnLoadExample }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    await user.click(screen.getByRole('link', { name: en.backToApp }));
+    expect(screen.getByLabelText(en.lblTitle)).toHaveValue('Draft before cancelled example');
+    await openHeaderMenu(user);
+    fireEvent.click(document.querySelector('.header-actions__links a[href*="beispiele"]')!);
+
+    const gallery = screen.getByRole('main');
+    for (const button of within(gallery).getAllByRole('button', { name: en.btnUseExample })) expect(button).not.toHaveAttribute('aria-disabled', 'true');
+    await act(async () => {
+      if (outcome === 'resolve') finish(new Response(new Uint8Array([255, 216, 255, 217])));
+      else fail(new Error('Late image failure'));
+    });
+    if (outcome === 'resolve') await waitFor(() => expect(fetch).toHaveBeenCalledTimes(7));
+    expect(within(gallery).getByRole('heading', { name: en.exampleGalleryTitle })).toBeInTheDocument();
+    expect(within(gallery).getByRole('alert')).toBeEmptyDOMElement();
+    expect(within(gallery).queryByText(en.msgExampleLoading.replace('{title}', getExampleProjects('en')[0].title))).not.toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: en.backToApp }));
+    expect(screen.getByLabelText(en.lblTitle)).toHaveValue('Draft before cancelled example');
+    expect(screen.queryByText(en.msgExampleLoaded)).not.toBeInTheDocument();
+  });
+
   it('keeps a persistence error visible after confirming an import', async () => {
     const user = userEvent.setup();
     renderApp();

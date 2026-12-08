@@ -185,6 +185,7 @@ export const es: Record<TranslationKey, string> = {
   msgImporting: "Comprobando el archivo de proyecto…",
   msgImportReadFailed: "No se pudo leer o comprobar el archivo.",
   msgExampleLoaded: "Se ha cargado el proyecto de ejemplo.",
+  msgExampleLoading: "Cargando «{title}»…",
   msgExampleLoadFailed: "No se pudieron cargar las imágenes del ejemplo. Inténtalo de nuevo.",
   msgSaveFailed: "No se pudo guardar el proyecto en el navegador. El almacenamiento está bloqueado o lleno. Expórtalo como archivo para conservar tu trabajo.",
   msgProjectTooLarge: "El archivo de proyecto supera los 25 MB. Quita imágenes o acorta el contenido antes de guardarlo.",

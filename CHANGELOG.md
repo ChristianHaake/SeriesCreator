@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Show localized loading and image-fetch errors inside the example gallery,
+  keep feedback visible on narrow screens, prevent duplicate loads and preserve
+  keyboard focus and the existing draft when a load fails or is abandoned.
+- Correct the Dutch label for preview settings.
 - Confirm deletion of filled episode content blocks and preserve dialog focus;
   announce block reordering with item-specific controls in all five languages.
 - Keep image blocks inside narrow episode dialogs and make long presentation

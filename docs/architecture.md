@@ -122,6 +122,13 @@ Image blocks append through the latest store state rather than captured arrays.
 Closing the example gallery or confirming a later reset/import invalidates a
 pending example load.
 
+The gallery owns visible loading/error feedback through the app's active
+example-load state. Status is localized at render time and stays outside the
+busy card list; standalone feedback remains visible while the page is scrolled.
+Loading actions use guarded `aria-disabled` controls so confirmation-dialog
+focus can return to the initiating button. Leaving the gallery clears feedback
+and invalidates the pending result without replacing the current draft.
+
 ## Verification
 
 - Vitest covers codec, persistence, examples, export mapping and component
