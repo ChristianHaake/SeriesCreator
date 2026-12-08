@@ -33,17 +33,48 @@ Fokus, Statusplatzierung und Übersetzungen geprüft. Ein beim Review erkannter
 Fokusverlust durch native deaktivierte Rückkehr-Schaltflächen wurde durch
 fokussierbare, gegen Doppelauslösung geschützte ARIA-Schaltflächen behoben.
 
-Bereits bestanden: Lint, Typprüfung, zehn Beispieldateien, **104 Unit-Tests**,
+Bestanden: Lint, Typprüfung, zehn Beispieldateien, **104 Unit-Tests**,
 Build, SEO-Prüfung sowie **vier gezielte Browserprüfungen** in Chromium und
 WebKit. Die Regressionen prüfen Ladebeginn, Duplikatschutz, Fokus, Lokalisierung,
 Fehler und Wiederholung ohne Datenverlust sowie Navigation mit späteren
 Antworten/Fehlern. Bei 320 CSS-Pixeln müssen Lade- und Fehlermeldung vollständig
-im Viewport liegen. Die endgültigen Gesamt- und Stage-Ergebnisse werden ergänzt.
+im Viewport liegen.
+
+Der vollständige lokale Browserlauf bestand mit **140 Tests** in Chromium,
+WebKit und Mobile Chrome; zwei WebKit-CDP-PDF-Tests sind absichtlich übersprungen.
+`npm audit --audit-level=low` meldet null bekannte Schwachstellen.
+
+
+CI [Verification #126](https://github.com/ChristianHaake/SeriesCreator/actions/runs/48161414588)
+bestand ebenfalls: 104 Unit-Tests, **207 Browserprüfungen einschließlich
+Firefox**, vier vorgesehene PDF-Skips und null bekannte Abhängigkeitsschwachstellen.
+
+## Stage
+
+- URL: https://stage.seriescreator.haak3.de/
+- Code: `7cff65e641c3373b8b727808192e666ea48be347` auf `main`.
+- Worker-Version: `65ba5801-8df3-49aa-83f9-1ee60c8a893d`.
+- `npm run deploy:stage` aus sauberem Worktree und `npm run smoke:stage`
+  bestanden. Geprüft: exakter Commit, App-Version, elf deutsche Routen,
+  vier Sprachrouten, Sicherheitsheader, `noindex`, Sitemap, HTTP 404 und Bildasset.
+- `npm run test:e2e:stage -- tests/e2e/example-gallery.spec.ts --project=chromium --project=webkit`:
+  **4/4 bestanden**. Die neue niederländische Beschriftung wird mitgeprüft.
+- Vertiefte Sprachprüfung auf Stage: **3/3 bestanden** für Französisch,
+  Spanisch und Niederländisch. Je Sprache: eigenes Projekt, Sprachwechsel mit
+  erhaltenen Eingaben, ungültiger Import, Projektdatei, Offline-HTML und
+  PDF-Beschriftungen, neun Inhaltsseiten, beide Beispiele und Reimport.
+  Der ergänzende Playwright-Lauf verwendete außerhalb des Repositorys
+  180 Sekunden Testlimit und 20 Sekunden Assertion-Limit für die entfernte
+  Stage; Ergebnis 3 bestanden in 31,0 Sekunden.
+- Alle fünf Sprachdateien enthalten 200 vollständige Übersetzungsschlüssel.
 
 ## Issues
 
-Nach abschließender Stage-Abnahme werden die erfüllten Sprach-Issues #56,
-#57 und #58 mit ihren Nachweisen abgeschlossen. #55 bleibt für die noch
+Die erfüllten Sprach-Issues [#56](https://github.com/ChristianHaake/SeriesCreator/issues/56),
+[#57](https://github.com/ChristianHaake/SeriesCreator/issues/57) und
+[#58](https://github.com/ChristianHaake/SeriesCreator/issues/58) sind mit ihren
+Nachweisen geschlossen. Ergebnis und verbleibende Grenzen sind auch in
+[#55](https://github.com/ChristianHaake/SeriesCreator/issues/55) dokumentiert. #55 bleibt für die noch
 ausstehenden echten Geräte-, Screenreader-, Zoom-, nativen Druck- und
 Betreiberabnahmen offen. Der Galerie-Fehler selbst ist mit dieser Änderung
 behoben; es wird keine pauschale Produktionsfreigabe behauptet.

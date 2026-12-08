@@ -303,6 +303,46 @@ Detailed evidence, screenshots and limits: `user-test-2026-12-08.md`.
 No application code was changed by this test and no production deployment
 was performed. The manual checks below remain separate.
 
+
+## Gallery feedback and language completion on Stage (2026-12-08)
+
+This candidate supersedes the flag-selector Stage candidate above. The
+operator-requested flag menu remains unchanged; the Dutch preview label is
+corrected and gallery loading/error feedback now supports recovery without
+replacing the current draft on failure or stale responses.
+
+- **Source commit:** `7cff65e641c3373b8b727808192e666ea48be347`, pushed to `main`.
+- **Stage:** https://stage.seriescreator.haak3.de/
+- **Worker version:** `65ba5801-8df3-49aa-83f9-1ee60c8a893d`.
+- **Deployment:** `npm run deploy:stage` from a clean worktree, followed by a
+  passing `npm run smoke:stage` for the exact commit, app version, all 11
+  German routes, four language routes, headers, noindex, sitemap, 404 and asset.
+- **Local gates:** lint, typecheck, ten example files, 104 unit tests, build,
+  SEO checks and dependency audit passed (zero known vulnerabilities).
+- **Full local browser regression:** 140 passed in Chromium, WebKit and Mobile
+  Chrome; two WebKit CDP-only PDF checks skipped by design. Local Firefox
+  retains its documented startup restriction; CI verifies it separately.
+- **CI:** [Verification #126](https://github.com/ChristianHaake/SeriesCreator/actions/runs/48161414588)
+  passed: 104 unit tests, 207 browser checks including Firefox, four expected
+  PDF skips, and zero known dependency vulnerabilities.
+- **Stage gallery checks:** four passed in Chromium/WebKit, covering the Dutch
+  label, loading/error visibility at 320 pixels, focus, five-language status
+  changes, duplicate prevention, retry and stale-response protection.
+- **Stage language acceptance:** three complete flows passed for fr/es/nl,
+  including authored projects, draft-preserving switches, invalid imports,
+  project/HTML/PDF outputs, nine content pages each, both examples and reimport.
+- **Issues:** #56, #57 and #58 closed with evidence; #55 updated and left open
+  for the unperformed manual device, assistive-technology, zoom, native-print
+  and legal operator approvals.
+
+Details: [Gallery feedback and language completion](gallery-feedback-2026-12-08.md).
+This record is a documentation-only follow-up to the deployed code. Recheck
+Stage against its deployed source commit after committing this record:
+
+```bash
+npm run smoke:production -- https://stage.seriescreator.haak3.de/ 7cff65e641c3373b8b727808192e666ea48be347
+```
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive

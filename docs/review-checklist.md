@@ -107,3 +107,16 @@ Die Änderungen wurden lokal sowie mit Smoke- und gezielten UI-Tests auf Stage
 geprüft; Commit und Worker-Version stehen im Release-Protokoll. Diese
 Nachprüfung bestätigt weder einen neuen Produktionsdeploy noch die weiterhin
 offenen manuellen Freigaben.
+
+
+## Galerie- und Sprachnachprüfung vom 2026-12-08
+
+- [x] Niederländische Vorschau-Beschriftung korrigiert und im Browser geprüft.
+- [x] Sichtbare, lokalisierte Lade-/Fehleranzeige, Fokus, erneuter Versuch und Schutz vor veralteten Antworten ohne Datenverlust geprüft.
+- [x] Lint, Typprüfung, Beispielgenerierung, 104 Unit-Tests, Build, SEO und Abhängigkeits-Audit bestanden.
+- [x] Vollständige lokale Chromium-/WebKit-/Mobile-Chrome-Regression bestanden: 140 Tests, zwei vorgesehene PDF-Skips.
+- [x] Aktueller Stage-Commit-Smoke, vier gezielte Galerieprüfungen und drei vertiefte Sprachabläufe bestanden.
+- [x] Sprach-Issues #56–#58 nach Prüfung geschlossen; Ergebnis in #55 dokumentiert.
+
+Stage-Version, Testdetails und verbleibende manuelle Grenzen:
+[Galerie-Rückmeldungen und Sprachabschluss](gallery-feedback-2026-12-08.md).
