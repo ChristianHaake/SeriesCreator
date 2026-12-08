@@ -1,8 +1,9 @@
 # Audit-Korrekturen und Nachprüfung
 
 Datum: 2026-12-08. Grundlage: [elf Audit-Befunde](codebase-audit-2026-12-08.md)
-zum Ausgangscommit `4293bfa`. Der geprüfte Code wurde als Commit `bae1b43`
-auf Stage bereitgestellt. Deploy und Smoke-Ergebnisse stehen im
+zum Ausgangscommit `4293bfa`. Die geprüften Korrekturen und die anschließend
+gewünschte Fahnen-Sprachwahl wurden auf Stage bereitgestellt. Versionen,
+Deploy und Smoke-Ergebnisse stehen im
 [Release-Protokoll](release-record-2.0.0.md#stage-redesign-audit-candidate-2026-12-08).
 
 ## Umsetzung

@@ -240,6 +240,35 @@ changing application code. To recheck the deployed build after that commit:
 npm run smoke:production -- https://stage.seriescreator.haak3.de/ bae1b436b9dd879115541719d41e2ba72d378dee
 ```
 
+## Operator-requested flag selector on Stage (2026-12-08)
+
+This candidate replaces the previous Stage version above. The operator
+explicitly requested flags in the language menu after reviewing the redesign.
+The exception to the shared full-name rule is recorded in
+`standard-conformance.md`. Full native language names remain available to
+screenreaders; the native select retains its label, keyboard behavior and
+44-pixel minimum target size.
+
+- **Source commit:** `b7eed20c62eb328b56ee75489a43c9fef3673856`
+  (`fix(ui): restore requested flag language selector`), pushed to `origin/main`.
+- **Stage:** https://stage.seriescreator.haak3.de/
+- **Worker version:** `80f450e0-65e4-4d00-9b85-dae9ec7b6acf`
+  (`seriescreator-stage`), deployed from a clean worktree using `npm run deploy:stage`.
+- **Local verification:** lint, typecheck, 101 unit tests, build and SEO checks
+  passed. Seven targeted Chromium/WebKit/Mobile Chrome tests passed for flag
+  options and accessible names, language switching with preserved draft,
+  responsive shell and touch sizes.
+- **Stage smoke:** passed with the exact source commit, routes, security
+  headers, noindex, sitemap, HTTP 404 and example asset.
+- **Stage UI check:** the updated flag-selector/footer-order test passed in
+  Chromium (1/1). Local Firefox startup and manual checks remain open.
+
+Current Stage recheck after the documentation-only follow-up commit:
+
+```bash
+npm run smoke:production -- https://stage.seriescreator.haak3.de/ b7eed20c62eb328b56ee75489a43c9fef3673856
+```
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive
