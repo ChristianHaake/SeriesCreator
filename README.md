@@ -15,6 +15,15 @@ ein Thema in Staffeln und Episoden und treffen dabei inhaltliche Entscheidungen
 Bewertungshinweise beschreibt
 [Unterricht als Serie denken: Die Streaming-Serien-Methode](https://haak3.de/unterricht-als-serie-denken-die-streaming-serien-methode/).
 
+## Version 2.1.0 – Redesign und fünf Sprachen
+
+Die neue Oberfläche führt auf kleinen Bildschirmen gezielt zwischen Editor und
+Vorschau. Die Navigation, Dialoge und Statusmeldungen sind für Tastatur und
+Touch ausgelegt. Beispiele zeigen den Ladefortschritt und Fehler direkt in der
+Galerie; nach einem Fehler bleibt der eigene Entwurf erhalten und das Beispiel
+kann erneut geladen werden. Die Sprachwahl bietet Deutsch, Englisch,
+Französisch, Spanisch und Niederländisch; Eingaben bleiben beim Wechsel erhalten.
+
 ## Release-Funktionen
 
 | Bereich | Funktionsumfang |
@@ -26,9 +35,14 @@ Bewertungshinweise beschreibt
 | Vorschau | Sofort aktualisierte Streaming-Ansicht; mobil expliziter Wechsel zwischen Editor und Vorschau |
 | Präsentation | In-App-Präsentation mit Vollbild-Fallback, Tastatursteuerung, Staffelübersichten, Episoden- und Inhaltsblockfolien, Reflexion, Quellen und Credits |
 | Dateien | Versionierte `.seriescreator`-Projektdatei, eigenständige Offline-HTML-Präsentation mit Staffelansichten und Browser-Druck/PDF |
-| Beispiele | Zwei vollständige Schulprojekte zu Klima und Weimar in Deutsch, Englisch, Französisch, Spanisch und Niederländisch, mit eingebetteten Bildern sowie Text- und Bildinhaltsblöcken |
-| Sprache | Fünfsprachige Oberfläche, Startinhalte und Inhaltsseiten; Sprachwechsel erhält Projektdaten |
+| Beispiele | Sichtbare Lade- und Fehleranzeigen mit erneutem Versuch ohne Verlust des eigenen Entwurfs; zwei vollständige Schulprojekte zu Klima und Weimar in Deutsch, Englisch, Französisch, Spanisch und Niederländisch, mit eingebetteten Bildern sowie Text- und Bildinhaltsblöcken |
+| Sprache | Fünfsprachige Oberfläche, Startinhalte, Hilfe, Beispiele, Status- und Fehlermeldungen sowie Inhaltsseiten; Sprachwechsel erhält Projektdaten |
 | Speicherung | Automatische lokale Sicherung in `localStorage`; kein Konto und keine serverseitige Speicherung von Projektinhalten |
+
+Die automatisierten Prüfungen umfassen 104 Unit-Tests, 207 Browserprüfungen in
+CI und Stage-Tests der Galerie und drei Sprachabläufe. Ein vollständiger manueller
+Usability-Test auf echten Geräten mit Screenreader und Zoom ist noch offen;
+[Prüfstand und Grenzen](docs/manual-release-checks.md) dokumentieren dies.
 
 Die verbindliche Definition mit Akzeptanzkriterien, Grenzen und Nicht-Zielen
 steht in [docs/features.md](docs/features.md).

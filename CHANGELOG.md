@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-08
+
+### Changed
+
+- Redesign the responsive editor, preview, navigation and shared app shell.
+- Complete French, Spanish and Dutch interface, content pages and examples,
+  alongside German and English. Preserve drafts when switching languages.
+- Add localized help, contact and support routes and 55 prerendered pages
+  with canonical URLs, language links and a sitemap.
+
+
 ### Fixed
 
 - Show localized loading and image-fetch errors inside the example gallery,
