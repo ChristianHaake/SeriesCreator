@@ -26,7 +26,8 @@ iPad behavior.
 
 - [ ] Keyboard-only: all project fields, reorder controls, examples and presentation
 - [ ] VoiceOver or NVDA: labels, live status, dialog focus and dynamic editor changes
-- [ ] 200-% browser zoom: no loss of content or controls
+- [x] Reduced motion honored: automated check confirms the stylesheet disables transitions under an emulated reduced-motion preference
+- [ ] 200-% browser zoom: no loss of content or controls (automated layout proxy only: 720 CSS pixels at twice the device pixel ratio)
 - [ ] Reduced motion enabled: no unnecessary movement
 - [ ] Contrast checked for editor, streaming preview and focus indicators
 

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Automate two remaining acceptance checks of issue #55: reduced motion is
+  verified to switch the transitions off, and browser zoom is verified as a
+  layout proxy (720 CSS pixels at twice the device pixel ratio) without
+  horizontal overflow and with intact 44 pixel touch targets. The device-level
+  zoom, screen reader and legal checks stay operator gates.
+
 ### Changed
 
 - Show the language selector and the header menu as icons only in the header,
