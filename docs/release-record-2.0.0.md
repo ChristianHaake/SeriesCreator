@@ -343,6 +343,45 @@ Stage against its deployed source commit after committing this record:
 npm run smoke:production -- https://stage.seriescreator.haak3.de/ 7cff65e641c3373b8b727808192e666ea48be347
 ```
 
+## Header icon controls on Stage (2026-12-09)
+
+This candidate supersedes the gallery-feedback Stage candidate above. The
+header now shows the language selector and the overflow menu as icons only,
+with the flag directly next to the burger menu, like the neighbouring haak3
+apps. Both controls keep their accessible names.
+
+- **Source commit:** `9d995bf5f609ae106865216e7fd15aae7e9141aa`, branch
+  `feature/header-icon-controls`, pull request
+  [#67](https://github.com/ChristianHaake/SeriesCreator/pull/67).
+- **Stage:** https://stage.seriescreator.haak3.de/
+- **Worker version:** `7a1b4113-0a46-4514-bedd-5d190d0ee8dc`.
+- **Deployment:** `npm run deploy:stage` from a clean worktree, followed by a
+  passing `npm run smoke:stage` for the exact commit, app version, all 11
+  German routes, four language routes, sitemap, 404 and asset.
+- **Local gates:** lint, typecheck, ten example files, 104 unit tests, build
+  and SEO checks passed.
+- **Full local browser regression:** 138 passed in Chromium and WebKit
+  together, two WebKit CDP-only PDF checks skipped by design; Mobile Chrome
+  touch suite 4 passed. Local Firefox retains its documented startup
+  restriction: the process ran at 99 % CPU for about six minutes without
+  starting a single test and was stopped, so this change carries no Firefox
+  approval.
+- **Stage verification:** the deployed page serves commit
+  `9d995bf5f609ae106865216e7fd15aae7e9141aa`. Measured live at 1440 and 320
+  pixels in English, German and Dutch: flag-to-menu gap 6 to 8 pixels, burger
+  touch target 44 x 44 pixels, no visible menu text, hidden language label,
+  correct localised accessible names, no horizontal page overflow.
+- **Axe:** editor, content pages, presentation, confirmation dialog and
+  example gallery without findings in all five languages.
+
+Details: [Header icon controls](header-icons-2026-12-09.md).
+This record is a documentation-only follow-up to the deployed code. Recheck
+Stage against its deployed source commit after committing this record:
+
+```bash
+npm run smoke:production -- https://stage.seriescreator.haak3.de/ 9d995bf5f609ae106865216e7fd15aae7e9141aa
+```
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive
