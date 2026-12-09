@@ -24,7 +24,8 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 - [x] Produktions-Browser-E2E deckt den Kernworkflow bei 320 px ab.
 - [x] Editor und Vorschau erzeugen bei 320 px kein horizontales Seitenscrolling.
 - [x] 320, 360, 390, 768 und 1440 CSS-Pixel automatisiert auf Seitenüberlauf und zentrale Touchziele geprüft.
-- [ ] Redesign auf echtem Tablet im Hoch- und Querformat sowie bei 200-%-Browserzoom geprüft.
+- [x] 200-%-Zoom als Layout-Proxy automatisiert geprüft (720 CSS-Pixel bei doppelter Pixelratio): kein horizontaler Überlauf, 44-Pixel-Touchziele erhalten, Editor-/Vorschau-Wechsel bedienbar.
+- [ ] Redesign auf echtem Tablet im Hoch- und Querformat sowie bei 200-%-Browserzoom am echten Gerät geprüft.
 
 ## Accessibility
 
@@ -33,9 +34,9 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 - [x] Relevante Controls besitzen Namen und Labels.
 - [x] Statusmeldungen werden in einer Live-Region ausgegeben.
 - [x] Episodenreihenfolge besitzt Hoch-/Runter-Steuerung.
-- [x] `prefers-reduced-motion` wird berücksichtigt.
+- [x] `prefers-reduced-motion` wird berücksichtigt und automatisiert geprüft: unter emulierter reduzierter Bewegung schaltet das Stylesheet die Transitionen ab.
 - [x] Axe-Kontrastprüfung für fünf Sprachen im Editor und auf Inhaltsseiten ohne Befund.
-- [ ] Manueller Kontrastcheck auf Bildhintergründen und 200-%-Browserzoom abgeschlossen.
+- [ ] Manueller Kontrastcheck auf Bildhintergründen und 200-%-Browserzoom abgeschlossen (der Zoom ist nur als Layout-Proxy automatisiert, nicht am Gerät).
 - [x] Axe-Prüfung von Editor, Vorschau, Bestätigungsdialog und Beispielgalerie ohne Befund.
 - [ ] Manueller Screenreader-Test abgeschlossen.
 
