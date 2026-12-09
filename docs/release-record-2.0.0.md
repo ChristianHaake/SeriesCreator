@@ -366,8 +366,12 @@ apps. Both controls keep their accessible names.
   together, two WebKit CDP-only PDF checks skipped by design; Mobile Chrome
   touch suite 4 passed. Local Firefox retains its documented startup
   restriction: the process ran at 99 % CPU for about six minutes without
-  starting a single test and was stopped, so this change carries no Firefox
-  approval.
+  starting a single test and was stopped.
+- **CI:** [Verification](https://github.com/ChristianHaake/SeriesCreator/actions/runs/48194652022)
+  passed on pull request #67: 210 passed, 4 skipped, across all four browser
+  projects (70 Chromium, 70 WebKit, 70 Firefox, 4 Mobile Chrome) with zero
+  known dependency vulnerabilities. Firefox coverage is therefore confirmed in
+  CI; only the local Firefox run stays restricted.
 - **Stage verification:** the deployed page serves commit
   `9d995bf5f609ae106865216e7fd15aae7e9141aa`. Measured live at 1440 and 320
   pixels in English, German and Dutch: flag-to-menu gap 6 to 8 pixels, burger

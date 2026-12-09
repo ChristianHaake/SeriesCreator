@@ -46,11 +46,16 @@ rechtsbündig ausgerichtet; sonst stünden die Symbole links.
 - `npm run build`, `npm run check:seo`: 55 prerenderte Seiten, Sitemap und 404 geprüft
 - Browser-Tests: 138 Tests in Chromium und WebKit zusammen bestanden, 2
   planmäßig übersprungen; Mobile-Chrome (Touch) 4 Tests bestanden
-- Firefox: der Lauf wurde nach rund sechs Minuten ohne einen einzigen
+- Firefox lokal: der Lauf wurde nach rund sechs Minuten ohne einen einzigen
   gestarteten Test abgebrochen; der Firefox-Prozess stand dabei bei 99 %
-  CPU. Damit liegt für diese Umstellung keine Firefox-Freigabe vor. Das
-  entspricht dem bereits am 2026-12-08 protokollierten Firefox-Problem in
-  dieser Anwendung und ist unabhängig von der Header-Änderung.
+  CPU. Das entspricht dem bereits am 2026-12-08 protokollierten
+  Firefox-Startproblem auf diesem Rechner.
+- Firefox in CI: grün. Die CI installiert Firefox und führt
+  `npm run verify` mit allen vier Playwright-Projekten aus. Dort liefen
+  214 Tests (70 Chromium, 70 WebKit, 70 Firefox, 4 Mobile Chrome), davon
+  210 bestanden und 4 planmäßig übersprungen. Die Firefox-Abdeckung dieser
+  Änderung ist damit durch CI nachgewiesen; nur der lokale Lauf bleibt
+  eingeschränkt.
 - Neuer Regressionstest `places the flag icon directly next to the icon-only
   burger menu` prüft Symbolhaftigkeit, zugängliche Namen, Nachbarschaft und
   das 44-Pixel-Touch-Ziel
