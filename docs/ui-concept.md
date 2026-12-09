@@ -8,9 +8,11 @@ Plattform und stellt die schulische Projektarbeit in den Vordergrund.
 
 ## Anwendungsschale
 
-- Header: App-Logo, kurzer Hinweis auf lokale Verarbeitung, Sprachwahl mit Fahnen und vollständigen Sprachnamen für Screenreader,
+- Header: App-Logo, kurzer Hinweis auf lokale Verarbeitung, Sprachwahl als Flagge mit vollständigen Sprachnamen für Screenreader,
   direkt erreichbarer Projektdatei-Export und ein Menü für Projektaktionen,
-  Hilfe, Beispiele und rechtliche Seiten
+  Hilfe, Beispiele und rechtliche Seiten. Sprachwahl und Menü stehen als
+  reine Symbole nebeneinander am rechten Rand; die Beschriftungen bleiben
+  für Screenreader erhalten.
 - Hauptbereich: Editor und Live-Vorschau
 - Footer: haak3 und Hinweis auf lokale Daten links; Unterstützung, weitere Apps
   und GitHub rechts

@@ -93,21 +93,7 @@ export function AppHeader({
       }
       controls={
         <div className="header-meta">
-          <label data-creator-language="">
-            <span>{t.languageLabel}</span>
-            <select className="language-switcher" value={locale} onChange={(event) => {
-              const selected = LANGUAGE_CODES.find(code => code === event.currentTarget.value);
-              if (selected) setLocale(selected);
-            }}>
-              {LANGUAGE_CODES.map(code => (
-                <option key={code} value={code} lang={code} aria-label={creatorCopy[code].name}>
-                  {LANGUAGE_FLAGS[code]}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <div className="app-header__controls" role="toolbar" aria-label={t.headerActionsLabel}>
+          <div className="app-header__controls" role="toolbar" aria-label={t.headerControlsLabel}>
             {/* Save stays out of the menu: this app has no accounts and no server
                 copy, so the action that preserves work must never be buried. */}
             {onExport && (
@@ -117,6 +103,26 @@ export function AppHeader({
               </button>
             )}
 
+            {/* The language control shows the flag only, like the other haak3
+                apps. The label stays in the accessibility tree, so the select
+                keeps its accessible name. */}
+            <label data-creator-language="">
+              <span className="visually-hidden">{t.languageLabel}</span>
+              <select className="language-switcher" value={locale} onChange={(event) => {
+                const selected = LANGUAGE_CODES.find(code => code === event.currentTarget.value);
+                if (selected) setLocale(selected);
+              }}>
+                {LANGUAGE_CODES.map(code => (
+                  <option key={code} value={code} lang={code} aria-label={creatorCopy[code].name}>
+                    {LANGUAGE_FLAGS[code]}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {/* The burger closes the row, so the flag sits directly next to it.
+                Icon only, like in the other apps; the name comes from the
+                aria-label and the tooltip. */}
             <button
               ref={menuToggleRef}
               type="button"
@@ -126,7 +132,6 @@ export function AppHeader({
               title={t.moreActions}
             >
               <Menu size={18} aria-hidden="true" />
-              <span>{t.moreActions}</span>
             </button>
 
             {/* The native popover supports Escape and light dismiss on every viewport. */}

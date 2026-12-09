@@ -5,7 +5,7 @@ export const nl: Record<TranslationKey, string> = {
   appSubtitle: "Ontwerp je eigen streamingserie",
   localProcessing: "Lokaal in de browser",
   languageLabel: "Taal kiezen",
-  headerActionsLabel: "Projectacties",
+  headerControlsLabel: "Headerbediening",
   btnTeachers: "Voor leerkrachten",
   btnSave: "Projectbestand opslaan",
   btnLoad: "Openen",

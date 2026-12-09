@@ -5,7 +5,7 @@ export const en: Record<TranslationKey, string> = {
   appSubtitle: "Design Streaming Projects",
   localProcessing: "Local in browser",
   languageLabel: "Select language",
-  headerActionsLabel: "Project actions",
+  headerControlsLabel: "Header controls",
   btnTeachers: "For Teachers",
   btnSave: "Save project file",
   btnLoad: "Load",

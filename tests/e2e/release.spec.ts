@@ -518,6 +518,32 @@ test('keeps the German shell compact at the review viewport', async ({ page }) =
   expect(await page.locator('.app-header').evaluate((element) => element.getBoundingClientRect().height)).toBeLessThan(90);
 });
 
+test('places the flag icon directly next to the icon-only burger menu', async ({ page }) => {
+  await page.setViewportSize({ width: 1460, height: 854 });
+  await page.goto('/en');
+
+  const language = page.locator('.language-switcher');
+  const burger = page.locator('.header-actions__toggle');
+
+  // Both controls show the icon only; the names come from the accessible
+  // labels, so screen readers still get "Select language" and "Menu".
+  await expect(language).toHaveAccessibleName('Select language');
+  await expect(burger).toHaveAccessibleName('Menu');
+  await expect(language).not.toContainText('Select language');
+  await expect(burger).not.toContainText('Menu');
+
+  // The flag sits directly beside the burger menu, without another control
+  // in between.
+  const languageBox = (await language.boundingBox())!;
+  const burgerBox = (await burger.boundingBox())!;
+  expect(languageBox.x + languageBox.width).toBeLessThanOrEqual(burgerBox.x + 1);
+  expect(burgerBox.x - (languageBox.x + languageBox.width)).toBeLessThanOrEqual(16);
+
+  // The icon-only burger keeps a 44 px touch target.
+  expect(burgerBox.height).toBeGreaterThanOrEqual(44);
+  expect(burgerBox.width).toBeGreaterThanOrEqual(44);
+});
+
 test('shows flag options with full accessible names and preserves footer link order', async ({ page }) => {
   await page.setViewportSize({ width: 1460, height: 854 });
   await page.goto('/');

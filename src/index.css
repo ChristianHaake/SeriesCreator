@@ -1234,7 +1234,9 @@ input:not([type]):focus, input[type="text"]:focus, input[type="number"]:focus, t
 }
 
 .header-actions__toggle {
-  gap: 0.45rem;
+  justify-content: center;
+  min-inline-size: 44px;
+  padding-inline: 0.55rem;
 }
 
 @media (max-width: 1200px) {
@@ -1315,18 +1317,11 @@ input:not([type]):focus, input[type="text"]:focus, input[type="number"]:focus, t
   .brand { min-height: 38px; }
   .brand__logo { height: 38px; }
   .local-badge { display: none; }
-  .header-meta { justify-content: space-between; }
+  /* The header controls are one group now, so they stay right-aligned. */
+  .header-meta { justify-content: flex-end; }
   .app-header__controls { gap: 0.35rem; }
   .app-header__controls .btn-header { padding-inline: 0.6rem; }
   .app-header__controls .ui-button--primary span { display: none; }
-  [data-creator-language] > span {
-    clip-path: inset(50%);
-    height: 1px;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap;
-    width: 1px;
-  }
 }
 
 @media (max-width: 900px) {

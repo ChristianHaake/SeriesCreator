@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Show the language selector and the header menu as icons only in the header,
+  with the flag directly next to the burger menu, matching the other haak3 apps.
+  The labels stay available to screen readers.
+
 ## [2.1.0] - 2026-12-08
 
 ### Changed
