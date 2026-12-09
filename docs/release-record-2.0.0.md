@@ -388,6 +388,44 @@ Stage against its deployed source commit after committing this record:
 npm run smoke:production -- https://stage.seriescreator.haak3.de/ 2d0efed3587bd5eddf47a619d39802060cd9a285
 ```
 
+## Acceptance checks for reduced motion and zoom on Stage (2026-12-09)
+
+This candidate supersedes the header icon Stage candidate above. It adds the two
+remaining machine-verifiable acceptance checks of issue #55 without changing the
+application code: reduced motion and browser zoom.
+
+- **Source commit:** merged into `stage` as
+  `12dd8caa48c480ac914b1ad358f5f9268835525f` (merge commit of pull request
+  [#68](https://github.com/ChristianHaake/SeriesCreator/pull/68)); the test and
+  documentation change itself is `eff39f4`.
+- **Stage:** https://stage.seriescreator.haak3.de/
+- **Worker version:** `d6697107-9ff9-49c8-b5fc-ebbafd1483a9`.
+- **Deployment:** `npm run deploy:stage` from a clean worktree, followed by a passing
+  `npm run smoke:stage` for the exact commit, app version, all 11 German routes, four
+  language routes, sitemap, 404 and asset.
+- **Local gates:** lint, typecheck, ten example files, 104 unit tests, build and SEO
+  checks passed with the repository own Playwright 1.61.0.
+- **Browser regression:** Chromium and WebKit 142 passed, two WebKit CDP-only PDF
+  checks skipped by design; Mobile Chrome touch suite 4 passed. The same suite against
+  the live Stage URL: 142 passed, 2 skipped.
+- **New checks:** reduced motion switches the transitions off under an emulated
+  reduced-motion preference (measured on Stage: 0.15 s by default, 0 s with the
+  preference). Browser zoom is verified as a layout proxy in the DevTools model of a
+  zoomed page (720 CSS pixels at twice the device pixel ratio): no horizontal page
+  overflow, 44 pixel touch targets intact, editor and preview switch operable.
+- **Live measurement on Stage:** commit marker `12dd8ca`, horizontal overflow 0, burger
+  45 x 44 pixels, language selector 60 x 44 pixels, footer links 44 pixels high
+  (`docs/stage-zoom-720.png`).
+- **Scope limit:** the zoom check is a layout proxy, not a device-level zoom run. The
+  device zoom, screen reader, tablet, native print and legal operator gates stay open,
+  issue #55 stays open, and no production deployment happened.
+- **CI:** pull request #68 passed
+  ([Verification](https://github.com/ChristianHaake/SeriesCreator/actions/runs/48279202678)).
+
+```bash
+npm run smoke:production -- https://stage.seriescreator.haak3.de/ 12dd8caa48c480ac914b1ad358f5f9268835525f
+```
+
 ## Manual checks
 
 Use `docs/manual-release-checks.md` to record target devices, assistive
