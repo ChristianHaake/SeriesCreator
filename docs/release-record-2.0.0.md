@@ -350,11 +350,13 @@ header now shows the language selector and the overflow menu as icons only,
 with the flag directly next to the burger menu, like the neighbouring haak3
 apps. Both controls keep their accessible names.
 
-- **Source commit:** `9d995bf5f609ae106865216e7fd15aae7e9141aa`, branch
+- **Source commit:** `9d995bf5f609ae106865216e7fd15aae7e9141aa` (code),
+  redeployed with this documentation record as
+  `a28e430d4063af1075b38c1290052bdd2537630f`, branch
   `feature/header-icon-controls`, pull request
   [#67](https://github.com/ChristianHaake/SeriesCreator/pull/67).
 - **Stage:** https://stage.seriescreator.haak3.de/
-- **Worker version:** `7a1b4113-0a46-4514-bedd-5d190d0ee8dc`.
+- **Worker version:** `94c9d169-cea5-4f95-8fba-2ab4b476a552`.
 - **Deployment:** `npm run deploy:stage` from a clean worktree, followed by a
   passing `npm run smoke:stage` for the exact commit, app version, all 11
   German routes, four language routes, sitemap, 404 and asset.
