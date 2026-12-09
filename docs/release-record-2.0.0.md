@@ -373,7 +373,7 @@ apps. Both controls keep their accessible names.
   known dependency vulnerabilities. Firefox coverage is therefore confirmed in
   CI; only the local Firefox run stays restricted.
 - **Stage verification:** the deployed page serves commit
-  `9d995bf5f609ae106865216e7fd15aae7e9141aa`. Measured live at 1440 and 320
+  `a28e430d4063af1075b38c1290052bdd2537630f`. Measured live at 1440 and 320
   pixels in English, German and Dutch: flag-to-menu gap 6 to 8 pixels, burger
   touch target 44 x 44 pixels, no visible menu text, hidden language label,
   correct localised accessible names, no horizontal page overflow.
@@ -385,7 +385,7 @@ This record is a documentation-only follow-up to the deployed code. Recheck
 Stage against its deployed source commit after committing this record:
 
 ```bash
-npm run smoke:production -- https://stage.seriescreator.haak3.de/ 9d995bf5f609ae106865216e7fd15aae7e9141aa
+npm run smoke:production -- https://stage.seriescreator.haak3.de/ a28e430d4063af1075b38c1290052bdd2537630f
 ```
 
 ## Manual checks
