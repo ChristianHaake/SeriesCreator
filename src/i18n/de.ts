@@ -3,7 +3,7 @@ export const de = {
   appSubtitle: "Streaming-Projekte gestalten",
   localProcessing: "Lokal im Browser",
   languageLabel: "Sprache auswählen",
-  headerActionsLabel: "Projektaktionen",
+  headerControlsLabel: "Kopfzeilen-Steuerung",
   btnTeachers: "Für Lehrkräfte",
   btnSave: "Projektdatei speichern",
   btnLoad: "Laden",

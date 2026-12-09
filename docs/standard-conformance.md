@@ -14,6 +14,11 @@ Last reviewed: `2026-12-08`
   language name as its accessible name. The native select remains labeled,
   keyboard operable and at least 44 × 44 CSS pixels. This is a deliberate
   exception to the shared full-name/no-flags rule.
+- By explicit operator request on 2026-12-09, the header shows the language
+  selector and the overflow menu as icons only, with the flag directly next to
+  the burger menu, like the neighboring apps. Both controls keep their
+  accessible names through a hidden label and an `aria-label`, and the
+  icon-only burger keeps a 44 × 44 CSS pixel touch target.
 - Legal and informational links are in the labeled header menu, so the footer
   can stay compact beside the editing workspace. The links remain available
   on all routes and at all viewport widths. This follows the neighboring
