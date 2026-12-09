@@ -350,13 +350,13 @@ header now shows the language selector and the overflow menu as icons only,
 with the flag directly next to the burger menu, like the neighbouring haak3
 apps. Both controls keep their accessible names.
 
-- **Source commit:** `9d995bf5f609ae106865216e7fd15aae7e9141aa` (code),
-  redeployed with this documentation record as
-  `a28e430d4063af1075b38c1290052bdd2537630f`, branch
-  `feature/header-icon-controls`, pull request
-  [#67](https://github.com/ChristianHaake/SeriesCreator/pull/67).
+- **Source commit:** merged into `main` as
+  `2d0efed3587bd5eddf47a619d39802060cd9a285` (merge commit of pull request
+  [#67](https://github.com/ChristianHaake/SeriesCreator/pull/67)); the code
+  change itself is `9d995bf5f609ae106865216e7fd15aae7e9141aa`.
+  `origin/stage` was fast-forwarded to the same commit.
 - **Stage:** https://stage.seriescreator.haak3.de/
-- **Worker version:** `94c9d169-cea5-4f95-8fba-2ab4b476a552`.
+- **Worker version:** `d7352c79-e5da-4323-88d4-c29ae13e0102`.
 - **Deployment:** `npm run deploy:stage` from a clean worktree, followed by a
   passing `npm run smoke:stage` for the exact commit, app version, all 11
   German routes, four language routes, sitemap, 404 and asset.
@@ -373,7 +373,7 @@ apps. Both controls keep their accessible names.
   known dependency vulnerabilities. Firefox coverage is therefore confirmed in
   CI; only the local Firefox run stays restricted.
 - **Stage verification:** the deployed page serves commit
-  `a28e430d4063af1075b38c1290052bdd2537630f`. Measured live at 1440 and 320
+  `2d0efed3587bd5eddf47a619d39802060cd9a285`. Measured live at 1440 and 320
   pixels in English, German and Dutch: flag-to-menu gap 6 to 8 pixels, burger
   touch target 44 x 44 pixels, no visible menu text, hidden language label,
   correct localised accessible names, no horizontal page overflow.
@@ -385,7 +385,7 @@ This record is a documentation-only follow-up to the deployed code. Recheck
 Stage against its deployed source commit after committing this record:
 
 ```bash
-npm run smoke:production -- https://stage.seriescreator.haak3.de/ a28e430d4063af1075b38c1290052bdd2537630f
+npm run smoke:production -- https://stage.seriescreator.haak3.de/ 2d0efed3587bd5eddf47a619d39802060cd9a285
 ```
 
 ## Manual checks
