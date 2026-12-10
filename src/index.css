@@ -2440,7 +2440,7 @@ dialog::backdrop {
   padding: 0.6rem;
   position: fixed;
   right: 1rem;
-  top: 4.5rem;
+  top: 100px;
   width: min(18rem, calc(100vw - 2rem));
 }
 
@@ -2448,7 +2448,7 @@ dialog::backdrop {
   align-content: start;
   display: grid;
   height: fit-content;
-  max-height: calc(100dvh - 6rem);
+  max-height: calc(100dvh - 112px);
   overflow-y: auto;
 }
 
@@ -2492,11 +2492,11 @@ dialog::backdrop {
 
 @media (max-width: 560px) {
   .header-actions__menu {
-    top: 6.7rem;
+    top: 73px;
   }
 
   .header-actions__menu:popover-open {
-    max-height: calc(100dvh - 7.5rem);
+    max-height: calc(100dvh - 85px);
   }
 }
 
