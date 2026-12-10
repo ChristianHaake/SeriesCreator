@@ -68,7 +68,8 @@ function parseWebp(bytes: Uint8Array) {
     if (end > bytes.length) return null;
     if (type === 'VP8X' && size >= 10) return valid(readU24LittleEndian(bytes, data + 4) + 1, readU24LittleEndian(bytes, data + 7) + 1);
     if (type === 'VP8 ' && size >= 10 && bytes[data + 3] === 0x9d && bytes[data + 4] === 0x01 && bytes[data + 5] === 0x2a) {
-      return valid(readU16(bytes, data + 6) & 0x3fff, readU16(bytes, data + 8) & 0x3fff);
+      // VP8 frame dimensions are little-endian (JPEG SOF uses big-endian).
+      return valid((bytes[data + 6] | (bytes[data + 7] << 8)) & 0x3fff, (bytes[data + 8] | (bytes[data + 9] << 8)) & 0x3fff);
     }
     if (type === 'VP8L' && size >= 5 && bytes[data] === 0x2f) {
       const packed = bytes[data + 1] | (bytes[data + 2] << 8) | (bytes[data + 3] << 16) | (bytes[data + 4] << 24);

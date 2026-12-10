@@ -32,6 +32,15 @@ describe('image dimension headers', () => {
     expect(parseImageDataUrlDimensions(webp)).toEqual({ width: 3, height: 2 });
   });
 
+  it('reads lossy VP8 dimensions little-endian without rejecting valid covers', () => {
+    const webp = dataUrl('webp', [
+      82, 73, 70, 70, 22, 0, 0, 0, 87, 69, 66, 80,
+      86, 80, 56, 32, 10, 0, 0, 0,
+      0, 0, 0, 157, 1, 42, 64, 0, 32, 0,
+    ]);
+    expect(parseImageDataUrlDimensions(webp)).toEqual({ width: 64, height: 32 });
+  });
+
   it('rejects malformed headers and avoids pixel multiplication overflow', () => {
     expect(parseImageDataUrlDimensions('data:image/png;base64,AAAA')).toBeNull();
     expect(isImageWithinPixelLimit({ width: 10_000, height: 6_000 }, 60_000_000)).toBe(true);
