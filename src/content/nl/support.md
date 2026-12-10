@@ -1,18 +1,16 @@
-Plan en presenteer lesthema’s als fictieve series. SeriesCreator is gratis en zonder account te gebruiken; financiële bijdragen zijn vrijwillig en geven geen toegang tot extra functies.
+## Als de app je helpt, trakteer me op een koffie
 
-[SeriesCreator steunen via Buy Me a Coffee](https://buymeacoffee.com/haake)
+[Trakteer op koffie](https://www.buymeacoffee.com/Haake)
 
-Deze link opent Buy Me a Coffee in een nieuw tabblad. Voordat je op de link klikt, worden er geen gegevens aan de aanbieder doorgegeven. Na het openen geldt de [privacyverklaring van Buy Me a Coffee](https://www.buymeacoffee.com/privacy-policy).
+Deze link opent Buy Me a Coffee in een nieuw tabblad. De aanbieder wordt pas dan benaderd; deze pagina laadt geen donatiewidget.
 
-## Waar bijdragen bij helpen
+SeriesCreator blijft gratis en zonder account te gebruiken; vrijwillige bijdragen geven geen toegang tot extra functies. Ik onderhoud de app, los fouten op en test hem in verschillende browsers en op toegankelijke bediening. Met een koffie steun je dit werk vrijwillig.
 
-Met je bijdrage help je de website draaiende te houden en draag je bij aan onderhoud, het oplossen van fouten en het testen van verschillende browsers en toegankelijke bediening.
+## Helpen zonder te betalen
 
-## Helpen zonder geld te geven
+Een foutmelding of idee helpt me ook om SeriesCreator te verbeteren. Vul daar geen projectinhoud of persoonsgegevens uit schoolprojecten in.
 
-- [Fout melden](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
-- [Functie voorstellen](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+- [Een fout melden](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Een functie voorstellen](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
 
-De formulieren openen in een nieuw tabblad. Vul daar geen projectinhoud of persoonsgegevens uit schoolprojecten in.
-
-Voor algemene vragen kun je mailen naar [apps@haak3.de](mailto:apps@haak3.de?subject=SeriesCreator%20Feedback). Je kunt het project ook delen met andere leerkrachten of [fouten melden op GitHub](https://github.com/ChristianHaake/SeriesCreator/issues).
+Voor andere vragen: [apps@haak3.de](mailto:apps@haak3.de)
