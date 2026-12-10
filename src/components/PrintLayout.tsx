@@ -19,7 +19,7 @@ interface Props {
   noSourcesLabel: string;
 }
 
-// This component is rendered hidden in the DOM purely for the PDF export
+// Native browser printing only; the direct PDF download uses domain/exportPdf.
 export const PrintLayout = React.memo(function PrintLayout({
   data,
   completionLabel,

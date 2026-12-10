@@ -16,8 +16,7 @@ Das Ergebnis besteht aus:
 - einem weiter bearbeitbaren `.seriescreator`-Projekt;
 - einer Live- und Vollbild-Präsentation;
 - einer eigenständigen HTML-Präsentation;
-- einer druckbaren Übersicht, die über den Browser als PDF gespeichert werden
-  kann.
+- einer direkt herunterladbaren A4-PDF-Planung mit auswählbarem Text und Bildern.
 
 ## Release-Funktionen und Akzeptanzkriterien
 
@@ -127,7 +126,7 @@ Akzeptiert, wenn:
 
 ### F-08 Ausgaben
 
-SeriesCreator bietet Projektdatei, HTML-Präsentation und Browser-Druck/PDF.
+SeriesCreator bietet Projektdatei, HTML-Präsentation und einen eigenen direkten PDF-Download.
 
 Akzeptiert, wenn:
 
@@ -137,8 +136,13 @@ Akzeptiert, wenn:
   unterstützt;
 - die Druckansicht Titel, Episoden, vorhandene fachliche Vertiefungen und
   Inhaltsblöcke enthält;
-- die UI PDF korrekt als Browser-Druckpfad bezeichnet, nicht als eigenen
-  PDF-Generator.
+- PDF ohne Druckdialog heruntergeladen wird und Text auswählbar bleibt;
+- Cover, Projektangaben, alle Staffeln/Episoden/Inhaltsblöcke, Reflexion, eigene
+  Rubrik und Quellen enthalten sind;
+- lange Texte, harte Umbrüche und lange URLs ohne Abschneiden auf A4-Seiten
+  fließen und Bilder ihr Seitenverhältnis behalten;
+- alle fünf Sprachen unterstützt werden und Schrift-/Bildfehler oder nicht
+  unterstützte Zeichen sichtbar gemeldet werden.
 
 ### F-09 Beispiele
 
@@ -203,5 +207,5 @@ Akzeptiert, wenn:
 - integrierte Bild- oder Textgenerierung durch KI
 - PWA-Installation oder garantiertes Offline-Laden der App-Shell
 - Drag-and-drop als einziger Sortierweg
-- eigener PDF-Renderer oder vollständig getaggte PDF-Ausgabe
+- vollständig getaggte PDF/UA-Ausgabe oder universelle Schrift-/Emoji-Abdeckung
 - direkte Integration in andere haak3-Apps

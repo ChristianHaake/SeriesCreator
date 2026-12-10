@@ -1,7 +1,7 @@
 import { CreatorHeader } from '../creator/CreatorShell';
 import { creatorCopy } from '../creator/creator-copy';
 import React, { useRef, useState } from 'react';
-import { CheckCircle2, Menu, Download, Trash2, Upload, Printer } from "lucide-react";
+import { CheckCircle2, Menu, Download, Trash2, Upload, FileDown } from "lucide-react";
 import type { ProjectData } from "../types";
 import { useTranslation } from "../i18n";
 import { PROJECT_FILE_EXTENSION } from '../domain/projectCodec';
@@ -26,7 +26,8 @@ interface Props {
   onImportFailure?: (failure: ProjectImportFailure) => void;
   onShowExamples?: () => void;
   onReset?: () => void;
-  onPrint?: () => void;
+  onPdfExport?: () => void;
+  pdfBusy?: boolean;
 }
 
 export function AppHeader({
@@ -39,7 +40,8 @@ export function AppHeader({
   onImportFailure,
   onShowExamples,
   onReset,
-  onPrint,
+  onPdfExport,
+  pdfBusy = false,
 }: Props) {
   const { t, locale, setLocale } = useTranslation();
   const importInputRef = useRef<HTMLInputElement | null>(null);
@@ -208,10 +210,10 @@ export function AppHeader({
                   <span>{t.btnHtml}</span>
                 </button>
               )}
-              {onPrint && (
-                <button type="button" className="btn-header ui-button" onClick={onPrint} aria-label={t.btnPdf} title={t.btnPdf}>
-                  <Printer size={16} />
-                  <span>{t.btnPdf}</span>
+              {onPdfExport && (
+                <button type="button" className="btn-header ui-button" onClick={onPdfExport} disabled={pdfBusy} aria-busy={pdfBusy} aria-label={pdfBusy ? t.msgPdfPreparing : t.btnPdf} title={t.btnPdf}>
+                  <FileDown aria-hidden="true" size={16} />
+                  <span>{pdfBusy ? t.msgPdfPreparing : t.btnPdf}</span>
                 </button>
               )}
               {/* Destructive, so it sits last rather than first as it did before. */}

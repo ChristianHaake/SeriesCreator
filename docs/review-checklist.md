@@ -1,5 +1,12 @@
 # Release Review
 
+Aktualisierung 10. Dezember 2026: Der Nutzer hat Geräte-/Screenreader-/Zoom-
+sowie Sprach- und Rechtsfreigaben ausdrücklich bestätigt. Die folgenden
+Offen-Markierungen dokumentieren den historischen Prüfstand; aktuelle
+Freigaben und der neue direkte PDF-Export stehen in
+[manual-release-checks.md](manual-release-checks.md).
+
+
 Checklist source:
 https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps/docs/review-checklist.md
 
