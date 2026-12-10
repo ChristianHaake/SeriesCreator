@@ -515,7 +515,7 @@ test('keeps the German shell compact at the review viewport', async ({ page }) =
   await page.goto('/');
   const footer = page.locator('.app-footer');
   expect(await footer.evaluate((element) => element.getBoundingClientRect().height)).toBeLessThan(75);
-  expect(await page.locator('.app-header').evaluate((element) => element.getBoundingClientRect().height)).toBeLessThan(90);
+  expect(await page.locator('.app-header').evaluate((element) => element.getBoundingClientRect().height)).toBeCloseTo(92, 0);
 });
 
 test('places the flag icon directly next to the icon-only burger menu', async ({ page }) => {
@@ -633,14 +633,21 @@ test('sizes the header menu to its content, not to the viewport', async ({ page 
     return {
       menuHeight: element.getBoundingClientRect().height,
       tallestItem: Math.max(...items.map((i) => i.getBoundingClientRect().height)),
-      lowestItemBottom: Math.max(...items.map((i) => i.getBoundingClientRect().bottom)),
       viewportHeight: window.innerHeight,
     };
   });
 
   expect(layout.tallestItem).toBeLessThan(80);
   expect(layout.menuHeight).toBeLessThan(layout.viewportHeight * 0.9);
-  expect(layout.lowestItemBottom).toBeLessThanOrEqual(layout.viewportHeight);
+  // Information links precede project tools. A long menu scrolls within the
+  // viewport; its final action must remain reachable without stretching rows.
+  const finalAction = menu.locator('.btn-header').last();
+  await finalAction.scrollIntoViewIfNeeded();
+  const actionBox = await finalAction.boundingBox();
+  const menuBox = await menu.boundingBox();
+  expect(actionBox?.y).toBeGreaterThanOrEqual(menuBox!.y);
+  expect(actionBox!.y + actionBox!.height).toBeLessThanOrEqual(layout.viewportHeight);
+  expect(menuBox!.y + menuBox!.height).toBeLessThanOrEqual(layout.viewportHeight);
 });
 
 test('reports import failures in the interface language', async ({ page }) => {

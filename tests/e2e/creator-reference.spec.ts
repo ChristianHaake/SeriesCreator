@@ -107,3 +107,25 @@ test('marks translated legal pages with the AI disclaimer, links the German orig
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nutzungsbedingungen');
 });
+
+test('direct support keeps the shared shell, information order and mobile reading width', async ({ page }) => {
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/unterstuetzung');
+    const article = page.locator('.support-page__article');
+    await expect(article.getByRole('heading', { level: 1 })).toHaveText('Unterstützen');
+    expect((await article.boundingBox())?.width).toBeCloseTo(width === 1440 ? 800 : 288, 0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const header = page.locator('.app-header');
+    expect((await header.boundingBox())?.y).toBe(0);
+    const toggle = page.locator('.header-actions__toggle');
+    await toggle.click();
+    await expect(page.locator('.header-actions__links a')).toHaveText([
+      de.footerHelp, de.footerExamples, de.footerAbout, de.footerTeachers,
+      de.footerContact, de.footerSupport, de.footerTerms, de.footerPrivacyPolicy, de.footerImprint,
+    ]);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#header-actions-menu')).not.toBeVisible();
+    await expect(toggle).toBeFocused();
+  }
+});
