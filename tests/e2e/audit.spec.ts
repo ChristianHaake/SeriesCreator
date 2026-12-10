@@ -144,17 +144,17 @@ test('opens an exported HTML file and advances once per Space press', async ({ p
 
 test('serves localized support pages with the outbound contribution link', async ({ page }) => {
   await page.goto('/en');
-  for (const [locale, title] of [
-    ['en', 'Support'],
-    ['de', 'Unterstützung'],
+  for (const [locale, title, ctaName] of [
+    ['en', 'Support', /Buy me a coffee/i],
+    ['de', 'Unterstützen', /Kaffee spendieren/i],
   ] as const) {
     await page.evaluate((value) => window.localStorage.setItem('series-creator-locale', value), locale);
     await page.goto(locale === 'de' ? '/' : '/en');
     await page.goto(locale === 'de' ? '/unterstuetzung' : '/en/unterstuetzung');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
-    await expect(page.locator('.markdown-content').getByRole('link', { name: /Buy Me a Coffee/i })).toHaveAttribute(
+    await expect(page.locator('.support-page__article').getByRole('link', { name: ctaName })).toHaveAttribute(
       'href',
-      'https://buymeacoffee.com/haake',
+      'https://www.buymeacoffee.com/Haake',
     );
     expect(new URL(page.url()).pathname).toBe(locale === 'de' ? '/unterstuetzung' : '/en/unterstuetzung');
   }

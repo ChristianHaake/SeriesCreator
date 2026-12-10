@@ -1,18 +1,22 @@
-Pour toute question générale, remarque ou demande relative à la protection des données concernant SeriesCreator, vous pouvez écrire à [apps@haak3.de](mailto:apps@haak3.de).
+SeriesCreator est un projet haak3 gratuit pour les projets de séries scolaires. Vous pouvez nous contacter ici pour toute question, signalement de bug ou idée.
 
-N’incluez ni données personnelles d’élèves ni contenus confidentiels issus de projets scolaires.
+## Questions générales et confidentialité
 
-## Signaler une erreur ou proposer une fonctionnalité
+[apps@haak3.de](mailto:apps@haak3.de)
 
-Utilisez les formulaires dédiés aux applications Creator pour signaler un problème ou suggérer une amélioration (ouverture dans un nouvel onglet) :
+SeriesCreator traite toutes les saisies localement dans votre navigateur. Merci de ne pas joindre de contenus de projet privés ni de données personnelles d’élèves.
+
+## Retours et signalements
+
+Pour signaler un bug (merci d’indiquer votre navigateur et les étapes pour le reproduire) ou proposer une fonctionnalité, utilisez directement les formulaires :
 
 - [Signaler une erreur](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
 - [Proposer une fonctionnalité](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
 
-## Profils en ligne
+## Profils
 
 Les profils externes de Christian Haake s’ouvrent dans un nouvel onglet uniquement après activation :
 
-- [LinkedIn : Christian Haake](https://www.linkedin.com/in/christianhaake/)
-- [Instagram : @_haake](https://www.instagram.com/_haake/)
-- [Threads : @_haake](https://www.threads.com/@_haake)
+- [LinkedIn](https://www.linkedin.com/in/christianhaake/)
+- [Instagram](https://www.instagram.com/_haake/)
+- [Threads](https://www.threads.com/@_haake)

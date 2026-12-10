@@ -73,7 +73,7 @@ test('reaches the contact route at 320px while preserving draft input and exposi
     'https://www.instagram.com/_haake/',
     'https://www.threads.com/@_haake',
   ]) {
-    const link = page.locator(`.markdown-content a[href="${expectedHref}"]`);
+    const link = page.locator(`.contact-page a[href="${expectedHref}"]`);
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -84,7 +84,7 @@ test('reaches the contact route at 320px while preserving draft input and exposi
     'https://www.instagram.com/_haake/',
     'https://www.threads.com/@_haake',
   ]) {
-    const box = await page.locator(`.markdown-content a[href="${socialHref}"]`).boundingBox();
+    const box = await page.locator(`.contact-page a[href="${socialHref}"]`).boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
     expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
   }
