@@ -17,7 +17,7 @@ export default function ContentPage({ pathname }: { pathname: ContentPath }) {
   const page = contentPages[locale][pathname];
   const mainRef = useRef<HTMLElement>(null);
 
-  useEffect(() => { mainRef.current?.focus(); }, [pathname]);
+  useEffect(() => { mainRef.current?.focus({ preventScroll: true }); }, [pathname]);
 
   return (
     <main ref={mainRef} id="main-content" tabIndex={-1} className="content-page">

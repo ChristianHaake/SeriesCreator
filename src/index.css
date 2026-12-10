@@ -2727,3 +2727,45 @@ dialog::backdrop {
     max-height: calc(100dvh - 4.5rem);
   }
 }
+
+/* Family shell alignment: global identity and information stay in one row. */
+.app-header { flex-wrap: nowrap; padding: 8px clamp(16px, 4vw, 64px); }
+.brand__logo { height: 72px; }
+.brand__tagline { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.header-actions__legal, .header-actions__tools { border-top: 1px solid var(--color-border); margin-top: 6px; padding-top: 6px; }
+.header-actions__links { border-top: 0; margin-top: 0; padding-top: 0; }
+.header-actions__legal { display: flex; flex-direction: column; }
+.header-actions__links a { min-height: 44px; }
+.content-page { max-width: 848px; padding: 40px 24px 56px; overflow-wrap: anywhere; }
+.content-page__back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 20px; }
+@media (max-width: 900px) { .local-badge { display: none; } }
+@media (max-width: 560px) {
+ .app-header [data-creator-identity], .app-header [data-creator-controls], .header-meta { width: auto; }
+ .app-header [data-creator-identity] { flex: 1; min-width: 0; }
+ .brand { min-width: 0; min-height: 48px; }
+ .brand__logo { height: auto; max-height: 48px; max-width: 100%; }
+ .app-header [data-creator-controls] { flex: 0 0 auto; }
+ .app-header__controls { gap: 8px; }
+ .content-page { padding: 24px 16px 40px; }
+}
+
+/* Match the rendered SocialMediaCreator reading-page reference. */
+.app-header { height: 92px; min-height: 92px; }
+.support-page__hero h1 { font-size: 2rem; line-height: 1.2; }
+.support-page__other h2 { font-size: 1.25rem; line-height: 1.4; }
+.support-page__article, .contact-page { font-size: 1rem; }
+.support-page__action svg { flex-shrink: 0; }
+.support-page__links a { color: #b84a00; border-color: #dfdad4; font-weight: 700; }
+.app-footer__identity > a { font-weight: 700; }
+.app-footer a.app-footer__coffee { border-radius: 999px; padding: 6px 16px; }
+@media (max-width: 640px) {
+ .app-header { height: 65px; min-height: 65px; padding: 8px 16px; }
+ .brand__logo { max-height: 48px; }
+}
+
+.contact-page { padding: clamp(24px, 5vw, 52px); }
+.contact-page h1 { font-size: 2rem; line-height: 1.2; }
+.contact-page h2 { font-size: 1.25rem; line-height: 1.4; }
+.reading-languages { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px; }
+.reading-languages a { display: inline-flex; align-items: center; min-height: 44px; }
+.header-actions__tools:empty { display: none; }

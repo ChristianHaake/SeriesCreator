@@ -27,6 +27,9 @@ function replaceMeta(html, key, value, attribute = 'name') {
 
 try {
   const { contentPages } = await server.ssrLoadModule('/src/content/index.ts');
+  const { AppHeader } = await server.ssrLoadModule('/src/components/AppHeader.tsx');
+  const { AppFooter } = await server.ssrLoadModule('/src/components/AppFooter.tsx');
+  const { LocaleContext } = await server.ssrLoadModule('/src/i18n/LocaleContext.ts');
   const { SupportPage } = await server.ssrLoadModule('/src/components/SupportPage.tsx');
   const { ContactPage } = await server.ssrLoadModule('/src/components/ContactPage.tsx');
   const { getExampleProjects } = await server.ssrLoadModule('/src/domain/exampleProjects.ts');
@@ -41,14 +44,6 @@ try {
 
   function absolute(path, language) {
     return `${origin}${localizedPath(path, language)}`;
-  }
-
-  function navigation(language, t) {
-    return `<nav aria-label="${escapeHtml(t.footerNavigation)}">${[
-      ['/', t.appTitle], ['/beispiele', t.footerExamples], ['/lehrkraefte', t.footerTeachers],
-      ['/hilfe', t.footerHelp], ['/kontakt', t.footerContact], ['/ueber', t.footerAbout], ['/datenschutz', t.footerPrivacyPolicy],
-      ['/impressum', t.footerImprint],
-    ].map(([path, label]) => `<a href="${localizedPath(path, language)}">${escapeHtml(label)}</a>`).join('')}</nav>`;
   }
 
   function markdown(content, language) {
@@ -90,8 +85,16 @@ try {
       if (!page) throw new Error(`Missing content: ${language} ${path}`);
       main = `<main id="main-content" class="content-page"><a href="${localizedPath('/', language)}" class="content-page__back">${escapeHtml(t.backToApp)}</a><div class="markdown-content"><h1>${escapeHtml(page.title)}</h1>${markdown(page.content, language)}</div></main>`;
     }
-    const languageLinks = languages.map((option) => `<a href="${localizedPath(path, option)}" lang="${option}" hreflang="${option}">${option.toUpperCase()}</a>`).join(' ');
-    return `<div id="root"><div class="app-shell app-shell--content-route"><a class="skip-link" href="#main-content">${escapeHtml(t.skipToContent)}</a><header class="app-header"><a class="brand" href="${localizedPath('/', language)}">SeriesCreator</a><nav aria-label="${escapeHtml(t.languageLabel)}">${languageLinks}</nav></header>${main}<footer class="app-footer">${navigation(language, t)}</footer></div></div>`;
+    const shell = renderToStaticMarkup(createElement(LocaleContext.Provider, {
+      value: { locale: language, setLocale: () => {}, t },
+    }, createElement('div', { className: 'app-shell app-shell--content-route' },
+      createElement('a', { className: 'skip-link', href: '#main-content' }, t.skipToContent),
+      createElement(AppHeader),
+      createElement('noscript', null, createElement('nav', { className: 'reading-languages', 'aria-label': t.languageLabel },
+        languages.map(option => createElement('a', { key: option, href: localizedPath(path, option), lang: option },
+          { de: 'Deutsch', en: 'English', fr: 'Français', es: 'Español', nl: 'Nederlands' }[option])))),
+      createElement('div', { dangerouslySetInnerHTML: { __html: main } }), createElement(AppFooter))));
+    return `<div id="root">${shell}</div>`;
   }
 
   for (const language of languages) {
