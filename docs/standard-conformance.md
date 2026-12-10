@@ -47,7 +47,7 @@ Resolved: 2026-07-16
 
 - Project backups use a versioned `.seriescreator` JSON file instead of raw
   unversioned `.json` exports.
-- The primary output artifact is currently browser print/PDF, not PNG/JPG.
+- Planning PDFs use a dedicated local pdf-lib renderer with embedded fonts, selectable text and A4 pagination. The PDF action downloads directly; no print dialog. Tagged PDF/UA is outside this renderer’s scope.
 - Cloudflare Web Analytics is the hosting-provider analytics allowed by the
   standard. It is cookieless, documented in the privacy pages and restricted by
   the production CSP; project content is not sent to it.

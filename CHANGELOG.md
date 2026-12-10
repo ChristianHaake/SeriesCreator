@@ -1,5 +1,15 @@
 # Changelog
 
+## 10. Dezember 2026 – Direkter PDF-Export
+
+- PDF-Download statt Browser-Druckdialog: helle A4-Planung mit Cover, allen
+  Projektinhalten, auswählbarem Text, eingebetteten lokalen Schriften und
+  automatischen Seitenumbrüchen. PNG/JPEG/WebP bleiben lokal verarbeitet.
+- Fünfsprachige Bedienung und Hilfen, sichtbarer Exportstatus und Fehler bei
+  nicht unterstützten Zeichen oder defekten Bildern. Projektdatei und
+  eigenständige HTML-Präsentation bleiben kompatibel.
+
+
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
