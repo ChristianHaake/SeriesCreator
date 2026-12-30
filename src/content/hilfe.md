@@ -4,7 +4,7 @@
 2. Lege Staffeln und Episoden an.
 3. Ergänze optional Thumbnails mit Alternativtext.
 4. Prüfe die Vorschau und den Präsentationsmodus.
-5. Speichere ein editierbares Projektbackup oder drucke die Vorschau als PDF.
+5. Speichere ein editierbares Projektbackup oder lade eine PDF-Planung herunter.
 
 Mit **Beispiele** kannst du vollständige Schulprojekte laden. Das ersetzt den
 aktuellen Entwurf erst nach Bestätigung.
@@ -43,8 +43,7 @@ Pfeiltasten oder Leertaste zum Weitergehen und `Escape` zum Schließen.
 
 **Als HTML exportieren** speichert eine interaktive, abspielbare Offline-Version der Präsentation als `.html`-Datei ab. Du kannst sie an Schüler oder Lehrkräfte weitergeben, die sie ohne Internetverbindung und ohne den SeriesCreator einfach im Browser abspielen können.
 
-**Drucken / als PDF** verwendet die Druckfunktion des Browsers. Prüfe das
-Ergebnis vor der Weitergabe im Zielbrowser.
+**PDF herunterladen** erstellt direkt eine helle A4-Planung mit auswählbarem Text, Cover, Staffeln, allen Episoden und Inhaltsblöcken, Reflexion, eigener Rubrik und Quellen. Es öffnet sich kein Druckdialog. Lange Texte fließen auf Folgeseiten; Bilder behalten ihr Seitenverhältnis. Der Download enthält den Projektstand beim Start. Schriftdateien werden beim ersten Export vom App-Host geladen. Nicht unterstützte Zeichen oder defekte Bilder werden gemeldet statt ausgelassen. Das PDF ist kein getaggtes barrierefreies Dokument; für die Weiterbearbeitung die Projektdatei nutzen.
 
 ## Datenschutzgerechte Nutzung
 

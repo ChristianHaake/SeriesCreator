@@ -34,14 +34,13 @@ Französisch, Spanisch und Niederländisch; Eingaben bleiben beim Wechsel erhalt
 | Inhalt | Episodentitel, Kurzbeschreibungen, fachliche Vertiefungen sowie geordnete Text- und Bildinhaltsblöcke je Episode, Projektverlauf/Reflexion, Quellen und eine frei benennbare Konzeptsektion |
 | Vorschau | Sofort aktualisierte Streaming-Ansicht; mobil expliziter Wechsel zwischen Editor und Vorschau |
 | Präsentation | In-App-Präsentation mit Vollbild-Fallback, Tastatursteuerung, Staffelübersichten, Episoden- und Inhaltsblockfolien, Reflexion, Quellen und Credits |
-| Dateien | Versionierte `.seriescreator`-Projektdatei, eigenständige Offline-HTML-Präsentation mit Staffelansichten und Browser-Druck/PDF |
+| Dateien | Versionierte `.seriescreator`-Projektdatei, eigenständige Offline-HTML-Präsentation mit Staffelansichten und direktem A4-PDF-Download |
 | Beispiele | Sichtbare Lade- und Fehleranzeigen mit erneutem Versuch ohne Verlust des eigenen Entwurfs; zwei vollständige Schulprojekte zu Klima und Weimar in Deutsch, Englisch, Französisch, Spanisch und Niederländisch, mit eingebetteten Bildern sowie Text- und Bildinhaltsblöcken |
 | Sprache | Fünfsprachige Oberfläche, Startinhalte, Hilfe, Beispiele, Status- und Fehlermeldungen sowie Inhaltsseiten; Sprachwechsel erhält Projektdaten |
 | Speicherung | Automatische lokale Sicherung in `localStorage`; kein Konto und keine serverseitige Speicherung von Projektinhalten |
 
-Die automatisierten Prüfungen umfassen 104 Unit-Tests, 207 Browserprüfungen in
-CI und Stage-Tests der Galerie und drei Sprachabläufe. Ein vollständiger manueller
-Usability-Test auf echten Geräten mit Screenreader und Zoom ist noch offen;
+Die automatisierten Prüfungen umfassen 121 Unit-Tests sowie Browserprüfungen in
+CI und Stage-Tests der Galerie und drei Sprachabläufe. Der Nutzer hat am 10. Dezember 2026 die Geräte-, Screenreader-, Zoom-, Sprach- und Rechtsfreigaben bestätigt;
 [Prüfstand und Grenzen](docs/manual-release-checks.md) dokumentieren dies.
 
 Die verbindliche Definition mit Akzeptanzkriterien, Grenzen und Nicht-Zielen
@@ -69,7 +68,7 @@ anonyme, cookielose Reichweitenstatistik. Details stehen in der
 - Bilder: PNG/JPEG/WebP, maximal 25 MB und 60 Megapixel Eingangsgröße;
   automatische Verkleinerung auf höchstens 1.500.000 Zeichen je Bild-Data-URL
 - HTML: eigenständige Präsentationsdatei für lokale/offline Wiedergabe
-- PDF: über den nativen Druckdialog des Browsers
+- PDF: direkter Download einer hellen A4-Planung mit lokal eingebetteten Schriften, auswählbarem Text, Bildern und automatischen Seitenumbrüchen; kein Druckdialog. Nicht getaggt; nicht unterstützte Zeichen oder defekte Bilder werden gemeldet.
 
 Das vollständige Format ist in
 [docs/project-file-format.md](docs/project-file-format.md) beschrieben.

@@ -32,11 +32,15 @@ describe('translations', () => {
 
   it('offers the feedback email on help and support pages in every language', () => {
     for (const [locale, pages] of Object.entries(contentPages)) {
-      for (const path of ['/hilfe', '/unterstuetzung'] as const) {
-        expect(pages[path].content, `${locale}${path}`).toContain(
-          'mailto:apps@haak3.de?subject=SeriesCreator%20Feedback',
-        );
-      }
+      expect(pages['/hilfe'].content, `${locale}/hilfe`).toContain(
+        'mailto:apps@haak3.de?subject=SeriesCreator%20Feedback',
+      );
+      expect(pages['/unterstuetzung'].content, `${locale}/unterstuetzung`).toContain(
+        'mailto:apps@haak3.de',
+      );
+      expect(pages['/unterstuetzung'].content, `${locale}/unterstuetzung`).not.toContain(
+        'mailto:apps@haak3.de?',
+      );
     }
   });
 });

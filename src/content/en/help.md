@@ -4,7 +4,7 @@
 2. Add seasons and episodes.
 3. Add thumbnails with alternative text if needed.
 4. Review the preview and presentation mode.
-5. Save an editable project backup or print the preview as PDF.
+5. Save an editable project backup or download the PDF planning document.
 
 Use **Examples** to load complete school projects. An example replaces the
 current draft only after confirmation.
@@ -28,7 +28,7 @@ keep their aspect ratio while fitting within 1920 × 1920 pixels for covers or
 data stays within the project format's image limit.
 
 Add a description in the “Alt Text” field for every image content block.
-Presentation, HTML and print require these descriptions. You can still save an
+Presentation, HTML and PDF require these descriptions. You can still save an
 editable project backup while descriptions are incomplete.
 
 If the app reports a change in another tab, automatic saving is paused. Save
@@ -42,8 +42,7 @@ space to continue and `Escape` to close.
 
 **Download as HTML** saves an interactive, playable offline version of the presentation as an `.html` file. You can share this file with students or teachers, who can play it in any browser without an internet connection or the SeriesCreator app.
 
-**Print / Save as PDF** uses the browser print workflow. Check the result in the
-target browser before sharing.
+**Download PDF** directly creates a light A4 plan with selectable text, cover, seasons, all episodes and content blocks, reflection, custom section and sources. No print dialog opens. Long text flows onto further pages; images keep their proportions. The download captures the project when export starts. Font files load from the app host on first export. Unsupported characters or broken images cause a visible error instead of being omitted. The PDF is not a tagged accessible document; use the project file for editing.
 
 ## Privacy-conscious use
 

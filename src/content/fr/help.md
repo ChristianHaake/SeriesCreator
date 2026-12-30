@@ -4,7 +4,7 @@
 2. Créez des saisons et des épisodes.
 3. Si vous le souhaitez, ajoutez des miniatures avec un texte alternatif.
 4. Vérifiez le rendu dans l’aperçu et dans le mode présentation.
-5. Enregistrez une copie modifiable du projet ou imprimez l’aperçu en PDF.
+5. Enregistrez une copie modifiable du projet ou téléchargez la planification en PDF.
 
 Le bouton **Exemples** permet de charger des projets scolaires complets. Le
 brouillon actuel est remplacé uniquement après votre confirmation.
@@ -32,7 +32,7 @@ de taille des images imposée par le format du projet.
 
 Pour chaque bloc d’image, décrivez l’image dans le champ « Texte alternatif ».
 Sans cette description, le mode présentation, l’exportation en HTML et
-l’impression sont indisponibles. Vous pouvez toujours enregistrer le projet
+le PDF sont indisponibles. Vous pouvez toujours enregistrer le projet
 modifiable dans un fichier.
 
 Si l’application signale une modification dans un autre onglet, l’enregistrement
@@ -51,8 +51,7 @@ présentation dans un fichier `.html` utilisable hors ligne. Vous pouvez le
 transmettre aux élèves ou au personnel enseignant, qui pourront visionner la
 présentation dans leur navigateur, sans connexion Internet et sans SeriesCreator.
 
-**Imprimer / Enregistrer en PDF** utilise la fonction d’impression du
-navigateur. Avant de partager le résultat, vérifiez-le dans le navigateur prévu.
+**Télécharger le PDF** crée directement un document A4 clair avec du texte sélectionnable, la couverture, les saisons, tous les épisodes et blocs de contenu, la réflexion, la rubrique personnalisée et les sources. Aucune boîte de dialogue d’impression ne s’ouvre. Les textes longs continuent sur les pages suivantes ; les images conservent leurs proportions. Le document reprend le projet au lancement de l’export. Les polices sont chargées depuis le serveur de l’application au premier export. Les caractères non pris en charge et les images défectueuses sont signalés. Le PDF n’est pas un document accessible balisé ; utilisez le fichier de projet pour le modifier.
 
 ## Protéger les données personnelles
 

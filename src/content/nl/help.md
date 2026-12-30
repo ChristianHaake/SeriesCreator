@@ -4,7 +4,7 @@
 2. Maak seizoenen en afleveringen aan.
 3. Voeg desgewenst miniaturen met alternatieve tekst toe.
 4. Controleer de voorvertoning en de presentatiemodus.
-5. Sla een bewerkbare reservekopie van je project op of druk de voorvertoning af als PDF.
+5. Sla een bewerkbare reservekopie van je project op of download de planning als PDF.
 
 Met **Voorbeelden** kun je complete schoolprojecten openen. Je huidige concept
 wordt pas vervangen nadat je dit hebt bevestigd.
@@ -51,9 +51,7 @@ presentatie op als `.html`-bestand. Je kunt het bestand delen met leerlingen of
 leerkrachten. Zij kunnen het rechtstreeks in hun browser afspelen, zonder
 internetverbinding of SeriesCreator.
 
-Met **Afdrukken / opslaan als PDF** gebruik je de afdrukfunctie van je browser.
-Controleer het resultaat in de browser waarin je het gaat gebruiken voordat je
-het deelt.
+**PDF downloaden** maakt direct een lichte A4-planning met selecteerbare tekst, omslag, seizoenen, alle afleveringen en inhoudsblokken, reflectie, eigen rubriek en bronnen. Er verschijnt geen afdrukvenster. Lange teksten lopen door op volgende pagina’s; afbeeldingen behouden hun verhoudingen. Het document bevat de projectstand bij het starten van de export. Lettertypen worden bij de eerste export vanaf de appserver geladen. Niet-ondersteunde tekens en kapotte afbeeldingen worden gemeld. De PDF is geen toegankelijk getagd document; gebruik het projectbestand om verder te bewerken.
 
 ## Privacybewust gebruik
 

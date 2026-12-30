@@ -50,6 +50,8 @@ function App() {
   const exampleLoadRevision = useRef(0);
   const [exampleLoad, setExampleLoad] = useState<{ id: ExampleProjectId; phase: 'loading' | 'error' } | null>(null);
   const [isPrinting, setIsPrinting] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const pdfRunning = useRef(false);
   const missingImageAlt = useMemo(() => data.seasons.some((season) => season.episodes.some((episode) =>
     episode.contentBlocks?.some((block) => block.type === 'image' && !block.altText.trim()),
   )), [data.seasons]);
@@ -228,18 +230,27 @@ function App() {
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
   };
 
-  const handleExport = () => {
+  const handlePdfExport = async () => {
+    if (pdfRunning.current) return;
     if (missingImageAlt) { showStatus('msgMissingImageAlt', 'error'); return; }
+    pdfRunning.current = true;
+    setPdfBusy(true);
+    showStatus('msgPdfPreparing', 'info');
+    const snapshot = structuredClone(data);
     try {
-      flushSync(() => setIsPrinting(true));
-      window.print();
-      showStatus('msgPrintStarted', 'info');
-    } catch {
-      setIsPrinting(false);
-      showStatus('msgExportFailed', 'error');
+      const { exportProjectToPdf } = await import('./domain/exportPdf');
+      const bytes = await exportProjectToPdf(snapshot, t, locale);
+      downloadBlob(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }), `${makeExportBaseName(snapshot.title, 'SeriesCreator')}.pdf`);
+      showStatus('msgPdfSuccess');
+    } catch (error) {
+      const code = error instanceof Error && 'code' in error ? error.code : null;
+      showStatus(code === 'characters' ? 'msgPdfCharacters' : code === 'image' ? 'msgPdfImageFailed' : 'msgExportFailed', 'error');
+    } finally {
+      pdfRunning.current = false;
+      setPdfBusy(false);
     }
   };
 
@@ -380,7 +391,8 @@ function App() {
           }
         }}
         onHtmlExport={handleHtmlExport}
-        onPrint={handleExport}
+        onPdfExport={handlePdfExport}
+        pdfBusy={pdfBusy}
         onImportValidated={(importedData) => {
           setImportStatus(null);
           setPendingAction({

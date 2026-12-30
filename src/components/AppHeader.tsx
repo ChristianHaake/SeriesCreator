@@ -1,7 +1,7 @@
 import { CreatorHeader } from '../creator/CreatorShell';
 import { creatorCopy } from '../creator/creator-copy';
 import React, { useRef, useState } from 'react';
-import { CheckCircle2, Menu, Download, Trash2, Upload, Printer } from "lucide-react";
+import { CheckCircle2, Menu, Download, Trash2, Upload, FileDown } from "lucide-react";
 import type { ProjectData } from "../types";
 import { useTranslation } from "../i18n";
 import { PROJECT_FILE_EXTENSION } from '../domain/projectCodec';
@@ -26,7 +26,8 @@ interface Props {
   onImportFailure?: (failure: ProjectImportFailure) => void;
   onShowExamples?: () => void;
   onReset?: () => void;
-  onPrint?: () => void;
+  onPdfExport?: () => void;
+  pdfBusy?: boolean;
 }
 
 export function AppHeader({
@@ -39,7 +40,8 @@ export function AppHeader({
   onImportFailure,
   onShowExamples,
   onReset,
-  onPrint,
+  onPdfExport,
+  pdfBusy = false,
 }: Props) {
   const { t, locale, setLocale } = useTranslation();
   const importInputRef = useRef<HTMLInputElement | null>(null);
@@ -85,14 +87,15 @@ export function AppHeader({
               ? <h1 className="brand__tagline">{t.appSubtitle}</h1>
               : <span className="brand__tagline">{t.appSubtitle}</span>}
           </a>
-          <span className="local-badge">
-            <CheckCircle2 aria-hidden="true" size={16} strokeWidth={2.5} />
-            <span>{t.localProcessing}</span>
-          </span>
+
         </div>
       }
       controls={
         <div className="header-meta">
+          <span className="local-badge">
+            <CheckCircle2 aria-hidden="true" size={16} strokeWidth={2.5} />
+            <span>{t.localProcessing}</span>
+          </span>
           <div className="app-header__controls" role="toolbar" aria-label={t.headerControlsLabel}>
             {/* Save stays out of the menu: this app has no accounts and no server
                 copy, so the action that preserves work must never be buried. */}
@@ -148,6 +151,30 @@ export function AppHeader({
                 }
               }}
             >
+              <nav className="header-actions__links" aria-label={t.moreActions}>
+                <a href={localizedPath('/hilfe', locale)}>{t.footerHelp}</a>
+                <a
+                  href={localizedPath('/beispiele', locale)}
+                  onClick={(event) => {
+                    if (!onShowExamples || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    if (dialogTriggerRef) dialogTriggerRef.current = menuToggleRef.current ?? event.currentTarget;
+                    onShowExamples();
+                  }}
+                >
+                  {t.footerExamples}
+                </a>
+                <a href={localizedPath('/ueber', locale)}>{t.footerAbout}</a>
+                <a href={localizedPath('/lehrkraefte', locale)}>{t.footerTeachers}</a>
+                <a href={localizedPath('/kontakt', locale)}>{t.footerContact}</a>
+                <a href={localizedPath('/unterstuetzung', locale)}>{t.footerSupport}</a>
+                <div className="header-actions__legal">
+                <a href={localizedPath('/nutzungsbedingungen', locale)}>{t.footerTerms}</a>
+                <a href={localizedPath('/datenschutz', locale)}>{t.footerPrivacyPolicy}</a>
+                <a href={localizedPath('/impressum', locale)}>{t.footerImprint}</a>
+                </div>
+              </nav>
+              <div className="header-actions__tools">
               {onImportValidated && (
                 <>
                   <button
@@ -183,10 +210,10 @@ export function AppHeader({
                   <span>{t.btnHtml}</span>
                 </button>
               )}
-              {onPrint && (
-                <button type="button" className="btn-header ui-button" onClick={onPrint} aria-label={t.btnPdf} title={t.btnPdf}>
-                  <Printer size={16} />
-                  <span>{t.btnPdf}</span>
+              {onPdfExport && (
+                <button type="button" className="btn-header ui-button" onClick={onPdfExport} disabled={pdfBusy} aria-busy={pdfBusy} aria-label={pdfBusy ? t.msgPdfPreparing : t.btnPdf} title={t.btnPdf}>
+                  <FileDown aria-hidden="true" size={16} />
+                  <span>{pdfBusy ? t.msgPdfPreparing : t.btnPdf}</span>
                 </button>
               )}
               {/* Destructive, so it sits last rather than first as it did before. */}
@@ -205,26 +232,8 @@ export function AppHeader({
                   <span>{t.btnReset}</span>
                 </button>
               )}
-              <nav className="header-actions__links" aria-label={t.moreActions}>
-                <a href={localizedPath('/hilfe', locale)}>{t.footerHelp}</a>
-                <a href={localizedPath('/kontakt', locale)}>{t.footerContact}</a>
-                <a
-                  href={localizedPath('/beispiele', locale)}
-                  onClick={(event) => {
-                    if (!onShowExamples || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                    event.preventDefault();
-                    if (dialogTriggerRef) dialogTriggerRef.current = menuToggleRef.current ?? event.currentTarget;
-                    onShowExamples();
-                  }}
-                >
-                  {t.footerExamples}
-                </a>
-                <a href={localizedPath('/ueber', locale)}>{t.footerAbout}</a>
-                <a href={localizedPath('/lehrkraefte', locale)}>{t.footerTeachers}</a>
-                <a href={localizedPath('/nutzungsbedingungen', locale)}>{t.footerTerms}</a>
-                <a href={localizedPath('/datenschutz', locale)}>{t.footerPrivacyPolicy}</a>
-                <a href={localizedPath('/impressum', locale)}>{t.footerImprint}</a>
-              </nav>
+
+              </div>
             </div>
           </div>
         </div>

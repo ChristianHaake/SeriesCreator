@@ -143,3 +143,19 @@ and invalidates the pending result without replacing the current draft.
 ## Decisions and exceptions
 
 See `docs/standard-conformance.md`.
+
+## Direct planning PDF (10 December 2026)
+
+`src/domain/exportPdf.ts` lazily loads pdf-lib and fontkit and draws a dedicated
+light A4 planning document, independent of screen width, print CSS and browser
+print dialogs. Bundled OFL Noto Sans fonts provide selectable Latin/Greek/Cyrillic
+text, including all five interface languages. Width-based line wrapping preserves
+hard breaks, splits long tokens and paginates without shrinking body text.
+Cover, episode and content-block images preserve their aspect ratio; WebP is
+converted locally to PNG. All visible project fields and ordered content blocks
+are included. Unsupported glyphs and image/font errors abort with localized
+feedback rather than silently dropping content. The PDF is not tagged PDF/UA.
+The operation uses an immutable snapshot, prevents duplicate exports, reports
+busy/success/error state, and downloads a PDF Blob. HTML and project codecs are
+unchanged. Native Ctrl/Cmd+P remains a browser feature, not the PDF export path.
+Fonts load from the app origin on first PDF export; no external PDF service.

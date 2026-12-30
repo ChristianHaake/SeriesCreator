@@ -4,7 +4,7 @@
 2. Crea las temporadas y los episodios.
 3. Si quieres, añade miniaturas con texto alternativo.
 4. Revisa la vista previa y el modo de presentación.
-5. Guarda una copia editable del proyecto o imprime la vista previa como PDF.
+5. Guarda una copia editable del proyecto o descarga la planificación en PDF.
 
 Con **Ejemplos** puedes cargar proyectos escolares completos. El borrador
 actual solo se sustituye cuando confirmas la operación.
@@ -49,9 +49,7 @@ un archivo `.html` que funciona sin conexión. Puedes compartirlo con
 estudiantes o docentes, que podrán abrir la presentación en el navegador sin
 conexión a internet y sin usar SeriesCreator.
 
-**Imprimir / Guardar como PDF** utiliza la función de impresión del navegador.
-Comprueba el resultado en el navegador en el que se vaya a usar antes de
-compartirlo.
+**Descargar PDF** crea directamente una planificación A4 clara con texto seleccionable, portada, temporadas, todos los episodios y bloques de contenido, reflexión, sección personalizada y fuentes. No se abre el diálogo de impresión. Los textos largos continúan en páginas nuevas y las imágenes conservan sus proporciones. El documento recoge el proyecto al iniciar la exportación. Las fuentes tipográficas se cargan desde el servidor de la aplicación en la primera exportación. Los caracteres no compatibles y las imágenes dañadas generan un aviso. El PDF no es un documento accesible etiquetado; usa el archivo de proyecto para editarlo.
 
 ## Uso respetuoso con la privacidad
 

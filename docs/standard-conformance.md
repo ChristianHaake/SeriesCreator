@@ -47,7 +47,7 @@ Resolved: 2026-07-16
 
 - Project backups use a versioned `.seriescreator` JSON file instead of raw
   unversioned `.json` exports.
-- The primary output artifact is currently browser print/PDF, not PNG/JPG.
+- Planning PDFs use a dedicated local pdf-lib renderer with embedded fonts, selectable text and A4 pagination. The PDF action downloads directly; no print dialog. Tagged PDF/UA is outside this renderer’s scope.
 - Cloudflare Web Analytics is the hosting-provider analytics allowed by the
   standard. It is cookieless, documented in the privacy pages and restricted by
   the production CSP; project content is not sent to it.
@@ -72,3 +72,25 @@ Resolved: 2026-07-16
 - Non-German legal pages (`en`, `fr`, `es`, `nl` terms, privacy and imprint)
   carry the required AI-translation disclaimer at the top and link directly to
   the authoritative German route.
+
+
+## Shell alignment — 2026-12-10
+
+Header, footer, information-menu order, contact and support layouts now follow
+SocialMediaCreator's rendered support-page reference. The header measures 92px
+on desktop and 65px on mobile. Reading cards are 800px wide on desktop with
+16px outer gutters at 320px. Contact headings use 32px/20px; the support page
+preserves the operator-selected 32px title, large invitation, warm hero,
+coffee action and separate non-financial feedback section. This visible title
+size intentionally follows the requested live reference over the draft's
+small-title example. App logos, existing routes and product-specific text remain.
+
+Information routes are ordered Help, Examples where available, About,
+Educator guidance where applicable, Contact, Support, followed by separated
+legal routes and secondary tools. The compact footer groups haak3/local
+processing, Support, More apps, then the existing public-repository link.
+
+These are local implementation and browser-verification changes, not a
+production deployment or a claim of full accessibility conformance.
+
+Prerendered pages now use the same header/footer adapters as the interactive app; no-JavaScript language links remain available.

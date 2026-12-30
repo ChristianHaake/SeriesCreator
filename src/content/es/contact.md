@@ -1,18 +1,22 @@
-Para consultas generales, comentarios y solicitudes de privacidad sobre SeriesCreator, puedes escribir a [apps@haak3.de](mailto:apps@haak3.de).
+SeriesCreator es un proyecto gratuito de haak3 para proyectos escolares en formato de serie. Aquí puedes contactarnos para preguntas, informes de errores e ideas.
 
-No envíes datos personales del alumnado ni contenidos confidenciales de proyectos escolares.
+## Consultas generales y privacidad
 
-## Informar de un error o sugerir una función
+[apps@haak3.de](mailto:apps@haak3.de)
 
-Utiliza los formularios asignados a las aplicaciones Creator para notificar errores o proponer mejoras (se abren en una pestaña nueva):
+SeriesCreator procesa todos los datos localmente en tu navegador. Por favor, no adjuntes contenido privado del proyecto ni datos personales del alumnado.
+
+## Comentarios e informes de errores
+
+Para informar de errores (indica tu navegador y los pasos para reproducirlos) y sugerir funciones, utiliza directamente los formularios:
 
 - [Informar de un error](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
 - [Sugerir una función](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
 
-## Perfiles en redes
+## Perfiles
 
 Los perfiles externos de Christian Haake solo se abren en una pestaña nueva al seleccionarlos:
 
-- [LinkedIn: Christian Haake](https://www.linkedin.com/in/christianhaake/)
-- [Instagram: @_haake](https://www.instagram.com/_haake/)
-- [Threads: @_haake](https://www.threads.com/@_haake)
+- [LinkedIn](https://www.linkedin.com/in/christianhaake/)
+- [Instagram](https://www.instagram.com/_haake/)
+- [Threads](https://www.threads.com/@_haake)

@@ -13,6 +13,8 @@ import { fr } from './i18n/fr';
 import { es } from './i18n/es';
 import { nl } from './i18n/nl';
 
+vi.mock('./domain/exportPdf', () => ({ exportProjectToPdf: vi.fn(async () => new Uint8Array([37, 80, 68, 70])) }));
+
 // Episode fields live in a dialog opened from the list row.
 async function openEpisode(user: ReturnType<typeof userEvent.setup>, index = 0) {
   await user.click(screen.getAllByRole('button', { name: /^Episode \d+:/ })[index]);
@@ -293,9 +295,9 @@ describe('App', () => {
 
     // The menu closes when an action is chosen, so reopen it for the next one.
     await openHeaderMenu(user);
-    await user.click(screen.getByRole('button', { name: 'Print / Save as PDF' }));
-    expect(window.print).toHaveBeenCalled();
-    expect(screen.getByText('Print dialog opened. Use it to save as PDF if needed.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Download PDF' }));
+    expect(await screen.findByText('PDF is ready to download.')).toBeInTheDocument();
+    expect(window.print).not.toHaveBeenCalled();
   });
 
   it('translates an existing export status when the language changes', async () => {
@@ -592,7 +594,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Download as HTML' }));
     expect(URL.createObjectURL).not.toHaveBeenCalled();
     await openHeaderMenu(user);
-    await user.click(screen.getByRole('button', { name: 'Print / Save as PDF' }));
+    await user.click(screen.getByRole('button', { name: 'Download PDF' }));
     expect(window.print).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'Save project file' }));
     expect(URL.createObjectURL).toHaveBeenCalledOnce();
